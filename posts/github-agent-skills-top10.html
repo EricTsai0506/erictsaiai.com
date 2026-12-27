@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>本週 GitHub 熱門 AI 技能 Top 10：怎麼裝、怎麼用｜Eric Tsai AI</title>
-<meta name="description" content="這週 GitHub 最熱門的 10 個 AI Agent 技能整理：hyperframes、ponytail、superpowers 等，附安裝方式和適合誰用。">
+<title>10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用｜Eric Tsai AI</title>
+<meta name="description" content="10 個 GitHub 熱門 AI Agent 技能整理：hyperframes、ponytail、superpowers 等，附安裝方式和適合誰用。">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -19,38 +19,70 @@
 <main>
   <article class="post">
     <p class="meta">2026-12-27 · GitHub 熱門工具</p>
-    <h1>本週 GitHub 熱門 AI 技能 Top 10：怎麼裝、怎麼用</h1>
-    <p>現在的 AI 程式助理（像 Claude Code）可以安裝「技能（Skills）」來擴充能力：裝了之後，它就多會一件事。這週 GitHub 上最熱門的技能前十名是這幾個：</p>
+    <h1>10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用</h1>
+    <h2>這是什麼</h2>
+    <p>Claude Code 這類 AI 助理可以加裝「技能（Skills）」，裝了就多會一件事。下面 10 個在 GitHub 上都有 3 萬顆以上的星星（2026-12-27 查詢）：</p>
     <ol>
-      <li><strong>hyperframes</strong>（HeyGen 開源）：AI 影片製作框架，用 HTML/CSS 寫畫面，渲染成 MP4 影片。</li>
-      <li><strong>ponytail</strong>：簡化 AI 產出的程式碼，少寫廢話。</li>
-      <li><strong>mattpocock/skills</strong>：TypeScript 大神整理的實用技能包。</li>
-      <li><strong>cloudflare/security-audit</strong>：幫你檢查網站和程式的安全漏洞。</li>
-      <li><strong>archify</strong>：把系統架構畫成圖，方便看懂專案。</li>
-      <li><strong>superpowers</strong>：一整套讓 AI 做事更有條理的工作流程。</li>
-      <li><strong>awesome-design-md</strong>：設計規範範本，讓 AI 做出好看的介面。</li>
-      <li><strong>ui-ux-pro-max</strong>：進階 UI/UX 設計技能。</li>
-      <li><strong>lemo-opuscar</strong>：用程式做影片的風格庫，99 種現成影片風格，挑一種讓 AI 照著做短片。</li>
-      <li><strong>impeccable</strong>：介面設計品質技能，檢查並改善 AI 做出的網頁介面，去除千篇一律的「AI 味」。</li>
+      <li><strong>superpowers</strong>：讓 AI 先規劃、再動手、最後檢查的一整套工作流程。</li>
+      <li><strong>mattpocock/skills</strong>：工程師 Matt Pocock 每天在用的技能包。</li>
+      <li><strong>ponytail</strong>：要求 AI 只寫必要的程式碼，越少越好。</li>
+      <li><strong>ui-ux-pro-max</strong>：提供配色、字體、版型等介面設計知識。</li>
+      <li><strong>awesome-design-md</strong>：知名網站的設計規範範本，讓 AI 照著風格做網頁。</li>
+      <li><strong>impeccable</strong>：檢查並改善 AI 做的介面，去掉千篇一律的「AI 味」。</li>
+      <li><strong>hyperframes</strong>：HeyGen 開源的影片製作工具，用網頁語法做畫面，輸出 MP4。</li>
+      <li><strong>archify</strong>：把系統、流程或想法畫成互動圖。</li>
+      <li><strong>security-audit</strong>：Cloudflare 出品，檢查程式的安全漏洞。</li>
+      <li><strong>lemo-opuscar</strong>：99 種用程式做影片的現成風格。</li>
     </ol>
-    <h2>怎麼安裝</h2>
-    <p>先確認 Node.js 是 22.20 以上版本（<code>node --version</code>）。通用裝法是用 skills CLI，先看清單、再點名安裝：</p>
-    <pre><code>npx skills add &lt;owner/repo&gt; --list
-npx skills add &lt;owner/repo&gt; --skill &lt;技能名&gt; -a claude-code</code></pre>
-    <p>三個修正重點的實際指令：</p>
-    <pre><code># hyperframes（需 Node.js 22+ 與 FFmpeg）
-npx skills add heygen-com/hyperframes
 
-# impeccable
+    <h2>適合誰</h2>
+    <p>已經在用 Claude Code 做網站、寫程式或做影片的人。還沒用過的話，先把 Claude Code 裝好再回來看。不用全裝，挑一兩個符合需求的就好：想讓 AI 做事更有條理，選 superpowers；常做網頁，選 impeccable；想做影片，選 hyperframes。</p>
+
+    <h2>怎麼裝</h2>
+    <p>先在終端機輸入 <code>node --version</code>，確認 Node.js 是 22.20 以上。</p>
+    <p><strong>在終端機執行：</strong></p>
+    <pre><code># mattpocock/skills
+claude plugin install mattpocock-skills@claude-plugins-official
+
+# impeccable（在專案資料夾裡執行）
 npx impeccable install
 
-# lemo-opuscar（需 Node 20+、ffmpeg、Python 3.11+）
+# hyperframes（另需 FFmpeg；選單裡選 Core Skills）
+npx skills add heygen-com/hyperframes
+
+# archify
+npx skills add https://archify.si --skill archify --agent claude-code
+
+# lemo-opuscar（另需 ffmpeg 7 以上、Python 3.11 以上）
 claude plugin marketplace add lemomo-ai/lemo-opuscar
 claude plugin install lemo-opuscar@lemolab</code></pre>
-    <p>參數注意：<code>--skill '*'</code> 是裝全部技能，<code>--copy</code> 是複製檔案進專案；不要用 <code>--all</code>，那是「裝到所有 AI 工具」的意思，很多人搞混。安裝前先讀該技能的 SKILL.md，技能會繼承 AI 工具的本機執行權限。</p>
-    <h2>適合誰</h2>
-    <p>如果你已經在用 AI 寫程式或做網站，先裝 superpowers，做介面再加 impeccable；做介面的話加 awesome-design-md 和 ui-ux-pro-max；上線前用 cloudflare/security-audit 檢查一次安全。</p>
-    <p>下週我會再挑新的熱門工具來實測，寫成同樣的教學。</p>
+    <p><strong>在 Claude Code 對話裡輸入，一次一行：</strong></p>
+    <pre><code>/plugin install superpowers@claude-plugins-official
+
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</code></pre>
+    <p><strong>另外兩個不用指令：</strong><a href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a> 是挑一份 DESIGN.md 放進專案；<a href="https://github.com/cloudflare/security-audit-skill">security-audit</a> 是把它的 GitHub 網址貼給 AI，請它照說明安裝。</p>
+
+    <h2>實際怎麼用</h2>
+    <p>以 impeccable 為例，裝好後重新開啟 Claude Code：</p>
+    <ol>
+      <li>輸入 <code>/impeccable init</code>，它會看過你的專案，再問幾個問題，例如網站給誰看。</li>
+      <li>直接說要改哪裡，例如 <code>/impeccable redo this hero section</code>，請它重做首頁最上面那一塊。</li>
+      <li>一次只改一個區塊，效果比整頁一起改好。</li>
+    </ol>
+
+    <h2>要注意什麼</h2>
+    <ul>
+      <li>技能會用 AI 助理的權限在你的電腦上做事，安裝前先看作者和說明，公司電腦請先問過資訊人員。</li>
+      <li>用 <code>npx skills add</code> 時不要加 <code>--all</code>，那會把全部技能裝到所有 AI 工具。</li>
+      <li>一次裝一個，用順了再加，出問題才知道是哪一個造成的。</li>
+    </ul>
+
+    <h2>一句話結論</h2>
+    <p>先裝一個最貼近你工作的技能，用一週再決定要不要加下一個。</p>
   </article>
 </main>
 <footer>
