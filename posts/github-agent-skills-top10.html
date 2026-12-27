@@ -22,7 +22,7 @@
     <h1>本週 GitHub 熱門 AI 技能 Top 10：怎麼裝、怎麼用</h1>
     <p>現在的 AI 程式助理（像 Claude Code）可以安裝「技能（Skills）」來擴充能力：裝了之後，它就多會一件事。這週 GitHub 上最熱門的技能前十名是這幾個：</p>
     <ol>
-      <li><strong>hyperframes</strong>：讓 AI 幫你做動畫和影格效果。</li>
+      <li><strong>hyperframes</strong>（HeyGen 開源）：AI 影片製作框架，用 HTML/CSS 寫畫面，渲染成 MP4 影片。</li>
       <li><strong>ponytail</strong>：簡化 AI 產出的程式碼，少寫廢話。</li>
       <li><strong>mattpocock/skills</strong>：TypeScript 大神整理的實用技能包。</li>
       <li><strong>cloudflare/security-audit</strong>：幫你檢查網站和程式的安全漏洞。</li>
@@ -30,13 +30,26 @@
       <li><strong>superpowers</strong>：一整套讓 AI 做事更有條理的工作流程。</li>
       <li><strong>awesome-design-md</strong>：設計規範範本，讓 AI 做出好看的介面。</li>
       <li><strong>ui-ux-pro-max</strong>：進階 UI/UX 設計技能。</li>
-      <li><strong>lemo-opuscar</strong>：本週竄起的新技能，值得觀察。</li>
-      <li><strong>impeccable</strong>：讓 AI 產出品質更穩定、少出錯。</li>
+      <li><strong>lemo-opuscar</strong>：用程式做影片的風格庫，99 種現成影片風格，挑一種讓 AI 照著做短片。</li>
+      <li><strong>impeccable</strong>：介面設計品質技能，檢查並改善 AI 做出的網頁介面，去除千篇一律的「AI 味」。</li>
     </ol>
     <h2>怎麼安裝</h2>
-    <p>以 Claude Code 為例，先確認你的 Node.js 是 22.20 以上版本，然後在專案資料夾執行安裝指令，把技能裝進來。安裝時注意參數：<code>--skill '*'</code> 是裝全部技能，<code>--copy</code> 是複製檔案進專案；不要用 <code>--all</code>，那是「裝到所有 AI 工具」的意思，很多人搞混。</p>
+    <p>先確認 Node.js 是 22.20 以上版本（<code>node --version</code>）。通用裝法是用 skills CLI，先看清單、再點名安裝：</p>
+    <pre><code>npx skills add &lt;owner/repo&gt; --list
+npx skills add &lt;owner/repo&gt; --skill &lt;技能名&gt; -a claude-code</code></pre>
+    <p>三個修正重點的實際指令：</p>
+    <pre><code># hyperframes（需 Node.js 22+ 與 FFmpeg）
+npx skills add heygen-com/hyperframes
+
+# impeccable
+npx impeccable install
+
+# lemo-opuscar（需 Node 20+、ffmpeg、Python 3.11+）
+claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab</code></pre>
+    <p>參數注意：<code>--skill '*'</code> 是裝全部技能，<code>--copy</code> 是複製檔案進專案；不要用 <code>--all</code>，那是「裝到所有 AI 工具」的意思，很多人搞混。安裝前先讀該技能的 SKILL.md，技能會繼承 AI 工具的本機執行權限。</p>
     <h2>適合誰</h2>
-    <p>如果你已經在用 AI 寫程式或做網站，先裝 superpowers 和 impeccable，產出品質最有感；做介面的話加 awesome-design-md 和 ui-ux-pro-max；上線前用 cloudflare/security-audit 檢查一次安全。</p>
+    <p>如果你已經在用 AI 寫程式或做網站，先裝 superpowers，做介面再加 impeccable；做介面的話加 awesome-design-md 和 ui-ux-pro-max；上線前用 cloudflare/security-audit 檢查一次安全。</p>
     <p>下週我會再挑新的熱門工具來實測，寫成同樣的教學。</p>
   </article>
 </main>
