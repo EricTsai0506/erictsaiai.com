@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -38,9 +38,15 @@
 <header class="top">
   <div class="wrap">
     <div>
-      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-27">2026-12-27</time> · 約 5 分鐘讀完</p>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-27">2026-12-27</time> · 約 6 分鐘讀完</p>
       <h1><span>10 個 GitHub 熱門</span> <span>AI 技能：</span><span>怎麼裝、怎麼用</span></h1>
       <p class="lead">技能就像工具，不用一次全裝，先挑一樣最常用得到的。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>技能免費，Claude Code 要付費</dd></div>
+        <div><dt>準備</dt><dd>電腦，先裝好 Claude Code</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
     <p class="poster"><img src="../assets/covers/skills-top10.svg" width="1200" height="675" alt="五金行的工具牆，掛著十樣工具，一樣代表一個 AI 技能"></p>
   </div>
@@ -98,6 +104,7 @@
 </section>
 <section>
 <h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2>
+<p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
 <h3>先準備好</h3>
 <ol class="steps">
 <li>打開終端機。Windows 按開始鍵，輸入 cmd，開「命令提示字元」；Mac 按 Command＋空白鍵，輸入「終端機」。</li>
@@ -147,6 +154,18 @@
 </figure>
 <h3>安全</h3>
 <p class="tip" id="i-security-audit"><strong>security-audit</strong> 也不用指令：把<a href="https://github.com/cloudflare/security-audit-skill">它的 GitHub 網址</a>貼給 AI，請它照說明安裝。電腦要先有 git 和 Node.js。</p>
+<div class="sos">
+<h3>裝不起來？</h3>
+<p>複製這段話，把底線換成你打的指令和看到的訊息，貼給 ChatGPT、Claude 或 Gemini。電腦不是 Windows 11 也改一下；訊息裡有密碼或金鑰，先刪掉。</p>
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c9">複製</button></figcaption>
+<pre><code id="c9">我是新手，第一次打指令，正在照這篇教學安裝 AI 技能：https://erictsaiai.com/posts/github-agent-skills-top10
+我的電腦是：Windows 11
+我輸入的指令：＿＿＿＿
+出現的訊息：＿＿＿＿
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure>
+</div>
 </section>
 <section>
 <h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2>
@@ -191,9 +210,9 @@
   <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
   <div class="wrap">
     <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
-    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a></nav>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>

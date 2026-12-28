@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -38,9 +38,15 @@
 <header class="top">
   <div class="wrap">
     <div>
-      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 3 分鐘讀完 · <a href="#video">影片 9:16</a></p>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 4 分鐘讀完 · <a href="#video">影片 9:16</a></p>
       <h1><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></h1>
       <p class="lead">它每天幫你看完十種來源，替每則消息打分數，早上只留下值得看的。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>工具免費，AI 用量另外付費</dd></div>
+        <div><dt>準備</dt><dd>電腦，和一組 AI 服務的金鑰</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span>要申請金鑰</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
     <p class="poster"><img src="../assets/covers/horizon.svg" width="1200" height="675" alt="清晨的海邊早餐桌，天上飛來很多則消息，桌上只剩一份挑好的簡報"></p>
   </div>
@@ -99,6 +105,7 @@
 </section>
 <section>
 <div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=152s" data-t="152">影片 <time>2:32</time></a></div>
+<p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
 <p>兩種方法選一種。已經在用 Claude Code 的人，選方法一最省事。</p>
 <h3>方法一：請 AI 助理幫你裝</h3>
 <ol class="steps">
@@ -121,14 +128,26 @@
 <pre><code id="c3">git clone https://github.com/Thysrael/Horizon.git&#10;cd Horizon&#10;uv sync&#10;uv run horizon-wizard</code></pre>
 <p>最後一行會問你想看什麼主題，幫你產生設定檔。AI 服務的金鑰另外填：把 <code>.env.example</code> 複製成 <code>.env</code>，填在裡面。</p>
 </figure>
+<div class="sos">
+<h3>裝不起來？</h3>
+<p>複製這段話，把底線換成你打的指令和看到的訊息，貼給 ChatGPT、Claude 或 Gemini。電腦不是 Windows 11 也改一下；訊息裡有密碼或金鑰，先刪掉。</p>
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
+<pre><code id="c4">我是新手，第一次打指令，正在照這篇教學安裝 Horizon：https://erictsaiai.com/posts/horizon-ai-news-radar
+我的電腦是：Windows 11
+我輸入的指令：＿＿＿＿
+出現的訊息：＿＿＿＿
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure>
+</div>
 </section>
 <section>
 <div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=205s" data-t="205">影片 <time>3:25</time></a></div>
 <ol class="steps">
 <li>在 Horizon 的資料夾裡跑一次，它會收最近 24 小時的消息。
 <figure class="cmd">
-<figcaption><b>做一份簡報</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
-<pre><code id="c4">uv run horizon</code></pre>
+<figcaption><b>做一份簡報</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c5">複製</button></figcaption>
+<pre><code id="c5">uv run horizon</code></pre>
 <p>想看兩天份，改成 <code>uv run horizon --hours 48</code>。</p>
 </figure></li>
 <li>打開 <code>data/summaries/</code> 資料夾，今天的簡報就在裡面。</li>
@@ -170,9 +189,9 @@
   <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
   <div class="wrap">
     <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
-    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a></nav>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>

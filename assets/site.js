@@ -1,4 +1,4 @@
-/* 小互動：複製按鈕、首頁點店家、文章裡的影片、目錄跟著捲動。沒有這個檔，內容照樣看得到。 */
+/* 小互動：複製按鈕、首頁點店家、文章裡的影片、傳到電腦、新手頁的練習視窗、目錄跟著捲動。沒有這個檔，內容照樣看得到。 */
 {
   const root = document.documentElement;
   root.classList.add('js');
@@ -67,6 +67,36 @@
       screen.replaceChildren(f); f.focus();
       film.querySelectorAll('.marks a').forEach((m) => m.classList.toggle('on', m.dataset.t === a.dataset.t));
       if (!screen.contains(a)) screen.scrollIntoView({ block: 'center' });
+    });
+  }
+
+  // 用手機看教學：把這篇的網址傳到自己的電腦（有分享選單就用，沒有就複製網址）
+  const send = document.querySelector('.send button');
+  if (send) send.addEventListener('click', async () => {
+    const url = document.querySelector('link[rel=canonical]')?.href || location.href;
+    try { if (navigator.share) { await navigator.share({ title: document.title.split('｜')[0], url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    send.nextElementSibling.textContent = await copyText(url) ? '網址複製好了，貼到 LINE 傳給自己' : url;
+  });
+
+  // 新手頁：練習用的假視窗。只認得 echo 和 whisper，錯誤訊息和真的 Windows 一樣
+  const lab = document.querySelector('.lab');
+  if (lab) {
+    const out = lab.querySelector('.out'), line = lab.querySelector('input'), tell = lab.querySelector('.tell');
+    const ok = (k) => lab.querySelector(`[data-do=${k}]`).classList.add('ok');
+    lab.querySelector('.term').addEventListener('click', (e) => { if (!e.target.closest('button') && !String(getSelection())) line.focus(); });
+    lab.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const typed = line.value.trim(), word = typed.split(/\s+/)[0]; let back = '', say = '';
+      if (!typed) say = '這一行是空的。先複製上面的指令，貼進來再按 Enter。';
+      else if (/^echo$/i.test(word)) {
+        back = typed.slice(5) || 'ECHO 已啟動。';
+        say = '成功了，電腦照你說的做了。又看到 > 出現，就可以打下一行。'; ok('echo');
+      } else if (/^whisper$/i.test(word)) {
+        back = `'${word}' 不是內部或外部命令、可執行的程式或批次檔。`;
+        say = '這句話是說，電腦找不到 whisper 這個工具：可能還沒裝好、名字打錯，或裝好以後還沒重開視窗。怎麼辦？<a href="#stuck">第三站</a>就教。'; ok('whisper');
+      } else say = '這個練習視窗只認得上面兩行，其他指令要到電腦裡真的視窗才有用。';
+      out.append(`\nC:\\Users\\你的名字>${typed}\n${back && back + '\n'}`);
+      tell.innerHTML = say; line.value = ''; out.scrollTop = out.scrollHeight;
     });
   }
 

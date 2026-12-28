@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="../style.css?v=3">
+<link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -38,9 +38,15 @@
 <header class="top">
   <div class="wrap">
     <div>
-      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 3 分鐘讀完 · <a href="#video">影片 10:36</a></p>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 4 分鐘讀完 · <a href="#video">影片 10:36</a></p>
       <h1><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></h1>
       <p class="lead">會議開完，把錄音檔交給它，逐字稿就在你自己的電腦上寫好。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>免費</dd></div>
+        <div><dt>準備</dt><dd>電腦，沒有顯示卡也能跑</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
     <p class="poster"><img src="../assets/covers/whisper.svg" width="1200" height="675" alt="夜裡的辦公桌，紅色錄音機播著錄音帶，聲音一路變成紙上一行一行的字"></p>
   </div>
@@ -97,6 +103,7 @@
 </section>
 <section>
 <div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=188s" data-t="188">影片 <time>3:08</time></a></div>
+<p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
 <p>下面是 Windows 的步驟，從頭到尾做一次就好。</p>
 <ol class="steps">
 <li>安裝 <a href="https://www.python.org/downloads/release/python-3119/">Python 3.11.9</a>。在那一頁最下面選「Windows installer (64-bit)」，安裝時勾選「Add python.exe to PATH」。官方說明寫的範圍是 3.8 到 3.11，不要裝最新版。</li>
@@ -118,6 +125,18 @@
 </figure></li>
 </ol>
 <p class="tip"><strong>Mac：</strong>先裝 <a href="https://brew.sh/zh-tw/">Homebrew</a>，第 2 步改成 <code>brew install ffmpeg</code>。找不到 <code>pip</code> 的話，改打 <code>pip3</code>。Linux 的指令在影片 3:08 那一段。</p>
+<div class="sos">
+<h3>裝不起來？</h3>
+<p>複製這段話，把底線換成你打的指令和看到的訊息，貼給 ChatGPT、Claude 或 Gemini。電腦不是 Windows 11 也改一下；訊息裡有密碼或金鑰，先刪掉。</p>
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
+<pre><code id="c4">我是新手，第一次打指令，正在照這篇教學安裝 Whisper：https://erictsaiai.com/posts/whisper-speech-to-text
+我的電腦是：Windows 11
+我輸入的指令：＿＿＿＿
+出現的訊息：＿＿＿＿
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure>
+</div>
 </section>
 <section>
 <div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=273s" data-t="273">影片 <time>4:33</time></a></div>
@@ -126,8 +145,8 @@
 <li>用檔案總管打開那個資料夾，在上面的網址列輸入 cmd，按 Enter。</li>
 <li>執行這一行，檔名換成你的：
 <figure class="cmd">
-<figcaption><b>轉中文錄音</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
-<pre><code id="c4">whisper meeting.mp3 --language Chinese</code></pre>
+<figcaption><b>轉中文錄音</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c5">複製</button></figcaption>
+<pre><code id="c5">whisper meeting.mp3 --language Chinese</code></pre>
 <p>第一次會先下載模型，約 1.5 GB，之後就不用再下載。</p>
 </figure></li>
 <li>跑完，同一個資料夾會多出五個檔案。<code>meeting.txt</code> 是逐字稿，<code>meeting.srt</code> 是有時間的字幕檔。</li>
@@ -180,9 +199,9 @@
   <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
   <div class="wrap">
     <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
-    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a></nav>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
   </div>
 </footer>
-<script src="../assets/site.js?v=3"></script>
+<script src="../assets/site.js?v=4"></script>
 </body>
 </html>

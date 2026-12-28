@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新手從這裡開始｜Eric Tsai AI</title>
+<meta name="description" content="第一次用 AI、第一次打指令，從這裡開始：先跟 AI 說一次話，再用假的指令視窗練習，最後學會出錯時怎麼問 AI。">
+<meta name="theme-color" content="#06161f">
+<link rel="canonical" href="https://erictsaiai.com/start">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eric Tsai AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="新手從這裡開始">
+<meta property="og:description" content="第一次用 AI、第一次打指令，從這裡開始：先跟 AI 說一次話，再用假的指令視窗練習，最後學會出錯時怎麼問 AI。">
+<meta property="og:url" content="https://erictsaiai.com/start">
+<meta property="og:image" content="https://erictsaiai.com/assets/share/start.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
+<noscript><style>.lab{display:none}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <a class="logo" href="./"><img src="assets/logo.svg" width="38" height="38" alt="">Eric Tsai AI</a>
+  <nav>
+    <a href="./">首頁</a>
+    <a href="./#posts" aria-current="true">教學文章</a>
+    <a href="./#market">市場週報</a>
+  </nav>
+</header>
+<main id="main" class="start">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="meta"><a href="./#posts">教學文章</a> · 約 5 分鐘讀完</p>
+      <h1>新手從這裡開始</h1>
+      <p class="lead">第一次用 AI、第一次打指令都沒關係。走完這三站，就能照著這裡的教學，自己把工具裝起來。</p>
+      <p class="go"><a class="btn" href="#talk">從第一站開始</a></p>
+    </div>
+    <p class="poster"><img src="assets/covers/start.svg" width="1200" height="675" alt="夜裡的公車站，候車亭的路線圖上有三站：跟 AI 說話、指令視窗、救生圈。有人坐在長椅上用電腦，公車剛好開過來"></p>
+  </div>
+  <div class="pavement"></div>
+</header>
+<div class="wrap cols">
+<nav class="toc" aria-label="這一頁的站">
+<ol>
+<li><a href="#talk">跟 AI 說一次話</a></li>
+<li><a href="#window">打開指令視窗</a></li>
+<li><a href="#stuck">出錯了怎麼辦</a></li>
+<li><a href="#words">看懂常見的詞</a></li>
+<li><a href="#pick">挑第一個工具</a></li>
+</ol>
+</nav>
+<article class="post">
+<section>
+<h2 id="talk"><img src="assets/steps/talk.svg" width="44" height="44" alt=""><span><span>第一站：</span><span>跟 AI 說一次話</span></span></h2>
+<p>這一站不用安裝，用手機也可以。</p>
+<ol class="steps">
+<li>打開 <a href="https://chatgpt.com/">ChatGPT</a>、<a href="https://claude.ai/">Claude</a> 或 <a href="https://gemini.google.com/">Gemini</a>，挑一個就好。三個都有免費版。</li>
+<li>按「複製」，貼到對話框，送出。
+<figure class="cmd talk">
+<figcaption><b>整理群組訊息</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c1">複製</button></figcaption>
+<pre><code id="c1">請把下面的群組訊息整理成一張表，只要四列：時間、地點、誰做什麼、還沒決定的事。每一格寫短一點。訊息裡沒講到的就寫「還沒說」，不要自己猜。
+
+小芬：週六聚餐可以嗎？
+阿明：可以，我六點下班，約七點
+小芬：那去上次那家火鍋，我來訂位
+阿明：好，我開車，六點半去接你
+小美：我會到！我不吃牛喔</code></pre>
+</figure></li>
+<li>看完它整理的表，再貼這一句，請它改寫。
+<figure class="cmd talk">
+<figcaption><b>接著說</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c2">複製</button></figcaption>
+<pre><code id="c2">把這張表改成一段可以貼回群組的話，50 個字以內。</code></pre>
+</figure></li>
+</ol>
+<figure class="reply">
+<figcaption><b>Claude 的回答</b>2026-12-28 試的，省略最後的備註。你拿到的會有一點不同。</figcaption>
+<table>
+<tr><th scope="row">時間</th><td>週六約 7 點（阿明 6 點下班；6 點半開車接人）</td></tr>
+<tr><th scope="row">地點</th><td>上次那家火鍋（店名還沒說）</td></tr>
+<tr><th scope="row">誰做什麼</th><td>小芬訂位；阿明開車接「你」（依對話應是接小芬）；小美出席（不吃牛）</td></tr>
+<tr><th scope="row">還沒決定的事</th><td>訊息裡沒有明講待定事項；接人地點、訂位人數還沒說</td></tr>
+</table>
+<p>週六約7點吃上次那家火鍋，小芬訂位；阿明6點半開車接小芬，小美也到（不吃牛）。</p>
+</figure>
+<h3>這段話好用，是因為講清楚四件事</h3>
+<dl class="pick">
+<div><dt>要它做什麼</dt><dd>整理成一張表</dd></div>
+<div><dt>要什麼樣子</dt><dd>只要四列，每一格寫短一點</dd></div>
+<div><dt>不確定怎麼辦</dt><dd>寫「還沒說」，不要自己猜</dd></div>
+<div><dt>給它材料</dt><dd>把訊息整段貼上</dd></div>
+</dl>
+<p>換成你的事也一樣，例如把群組訊息換成會議筆記。姓名、電話和公司機密，先換成代號再貼。時間、金額和人名，自己再對一次。</p>
+</section>
+<section>
+<h2 id="window"><img src="assets/steps/window.svg" width="44" height="44" alt=""><span><span>第二站：</span><span>打開指令視窗</span></span></h2>
+<p>很多免費工具沒有安裝按鈕，要貼一行字，請電腦去裝。看不懂那行字沒關係，會複製、貼上就可以。</p>
+<div class="os">
+<div>
+<h3>Windows</h3>
+<p class="keys"><kbd>開始鍵</kbd><span>輸入</span><kbd>c</kbd><kbd>m</kbd><kbd>d</kbd><kbd>Enter</kbd></p>
+<p>跳出來的黑色視窗叫「命令提示字元」。打出來是注音的話，按一下 Shift 換成英文。</p>
+</div>
+<div>
+<h3>Mac</h3>
+<p class="keys"><kbd>Command</kbd><span>＋</span><kbd>空白鍵</kbd><span>輸入「終端機」</span><kbd>Return</kbd></p>
+<p>跳出來的視窗就叫「終端機」。</p>
+</div>
+</div>
+<figure class="lab" id="lab">
+<figcaption><b>先在這裡練習</b>這是假的視窗，不會動到你的電腦。</figcaption>
+<ol>
+<li data-do="echo"><span>請電腦說一句話</span><code id="k1">echo 你好</code><button type="button" class="copy" data-copy="k1">複製</button></li>
+<li data-do="whisper"><span>故意出錯一次</span><code id="k2">whisper --help</code><button type="button" class="copy" data-copy="k2">複製</button></li>
+</ol>
+<div class="term">
+<p class="tab" aria-hidden="true"><span>命令提示字元</span></p>
+<div class="out" aria-live="polite">Microsoft Windows [版本 10.0.26300.10251]
+(c) Microsoft Corporation. 著作權所有，並保留一切權利。
+</div>
+<form><label for="line">C:\Users\你的名字&gt;</label><input id="line" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="在這裡貼上" aria-label="在這裡貼上指令"><button type="submit">Enter</button></form>
+</div>
+<p class="tell" aria-live="polite">先複製第一行，貼到黑色視窗裡，再按 Enter。用手機的話，長按就會出現「貼上」。</p>
+</figure>
+<h3>到了真的視窗，記住這三件事</h3>
+<ul>
+<li><strong>貼上：</strong>按 Ctrl＋V，或按滑鼠右鍵。Mac 按 Command＋V。</li>
+<li><strong>跑完了沒：</strong>又看到 <code>&gt;</code> 就是跑完了，Mac 是 <code>%</code>。下載大檔案會等比較久，先別關掉。</li>
+<li><strong>想停下來：</strong>按 Ctrl＋C。Mac 也是按 Control，不是 Command。</li>
+</ul>
+<ul class="care">
+<li><b>只貼你知道出處的指令</b>例如官方網站、官方 GitHub，或你信得過的教學。網頁叫你按 Windows 鍵＋R、貼上一段字，來證明「我不是機器人」，那是騙人的，直接關掉。<a href="https://www.mirrormedia.mg/story/20261223edi022">嘉義市警方 2026 年 12 月提醒過</a>。</li>
+</ul>
+</section>
+<section>
+<h2 id="stuck"><img src="assets/steps/stuck.svg" width="44" height="44" alt=""><span><span>第三站：</span><span>出錯了怎麼辦</span></span></h2>
+<p>看到一串英文，或是「不是內部或外部命令」，不用緊張。多半是少裝一樣東西、名字打錯，或裝好以後還沒重開視窗。不用自己看懂，整段拿去問 AI。</p>
+<ol class="steps">
+<li>用滑鼠把出錯的那幾行選起來，按 Ctrl＋C 複製。Mac 按 Command＋C。</li>
+<li>把這段話貼給第一站用的 AI。裡面先放剛剛練習的錯誤，以後換成你自己的。
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c3">複製</button></figcaption>
+<pre><code id="c3">我是新手，第一次打指令，正在安裝 Whisper。
+我的電腦是：Windows 11
+我輸入的指令：whisper --help
+出現的訊息：'whisper' 不是內部或外部命令、可執行的程式或批次檔。
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure></li>
+<li>照它說的做一步，把結果告訴它，再做下一步。</li>
+</ol>
+<p class="tip">每篇教學的「怎麼裝」最後都有這段話，工具名稱和網址已經填好。</p>
+<ul class="care">
+<li><b>貼之前先看一眼</b>訊息裡有密碼、金鑰、姓名或電話，先刪掉。</li>
+<li><b>叫你刪東西，先停一下</b>要刪檔案、關掉防毒或改系統設定，先問它會影響什麼，看懂了再做。</li>
+</ul>
+</section>
+<section>
+<h2 id="words"><img src="assets/steps/words.svg" width="44" height="44" alt=""><span><span>看懂常見的詞</span></span></h2>
+<dl class="words">
+<div><dt>GitHub</dt><dd>放程式和說明書的網站，很多免費工具的官方頁就在這裡。</dd></div>
+<div><dt>開源</dt><dd>作者把程式公開，大家都能看、能用。多半免費，要拿來做生意，先看它的授權。</dd></div>
+<div><dt>指令視窗</dt><dd>用打字叫電腦做事的視窗。Windows 叫「命令提示字元」，Mac 叫「終端機」。</dd></div>
+<div><dt>Python、Node.js</dt><dd>很多工具要先有它才能跑。裝一次，之後的工具共用。文章會寫要哪一版。</dd></div>
+<div><dt>模型</dt><dd>AI 的腦袋，有大有小。大的通常比較準，也比較慢、比較吃電腦。</dd></div>
+<div><dt>金鑰（API key）</dt><dd>AI 服務發給你的一串密碼。工具靠它使用 AI，費用算在你的帳上，不要給別人看。</dd></div>
+<div><dt>Claude Code、Codex</dt><dd>裝在電腦裡的 AI 助手，可以替你打指令、改檔案。</dd></div>
+<div><dt>技能（Skills）</dt><dd>加裝在 AI 助手上的說明書，裝了就多會一件事。</dd></div>
+</dl>
+</section>
+<section>
+<h2 id="pick"><img src="assets/steps/pick.svg" width="44" height="44" alt=""><span><span>挑第一個工具</span></span></h2>
+<p>每篇教學的開頭都標了花費和難度。第一次先挑免費、難度兩格以內的。</p>
+<ul class="levels">
+<li><span class="lv" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>不用安裝</li>
+<li><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</li>
+<li><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span>要申請金鑰</li>
+</ul>
+<div class="picks">
+<article class="card">
+<a class="pic" href="./#ask" tabindex="-1" aria-hidden="true"><img src="assets/share/home.jpg" width="1200" height="630" alt=""></a>
+<div class="txt"><p class="tags"><span>免費</span><span><span class="lv" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>不用安裝</span></p><h3><a href="./#ask"><span>點一家店，</span><span>看 AI 能幫什麼忙</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="posts/whisper-speech-to-text" tabindex="-1" aria-hidden="true"><img src="assets/covers/whisper.svg" width="1200" height="675" alt=""></a>
+<div class="txt"><p class="tags"><span>免費</span><span><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</span></p><h3><a href="posts/whisper-speech-to-text"><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="posts/github-agent-skills-top10" tabindex="-1" aria-hidden="true"><img src="assets/covers/skills-top10.svg" width="1200" height="675" alt=""></a>
+<div class="txt"><p class="tags"><span>技能免費，Claude Code 要付費</span><span><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</span></p><h3><a href="posts/github-agent-skills-top10"><span>10 個 GitHub 熱門</span> <span>AI 技能：</span><span>怎麼裝、怎麼用</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="posts/horizon-ai-news-radar" tabindex="-1" aria-hidden="true"><img src="assets/covers/horizon.svg" width="1200" height="675" alt=""></a>
+<div class="txt"><p class="tags"><span>工具免費，AI 用量另外付費</span><span><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span>要申請金鑰</span></p><h3><a href="posts/horizon-ai-news-radar"><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+</article>
+</div>
+</section>
+</article>
+</div>
+</main>
+<footer>
+  <div class="kerb"><img src="assets/cat.svg" width="60" height="44" alt=""></div>
+  <div class="wrap">
+    <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
+    <nav aria-label="頁尾"><a href="./">首頁</a><a href="./#posts">教學文章</a><a href="./#market">市場週報</a><a href="start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
+  </div>
+</footer>
+<script src="assets/site.js?v=4"></script>
+</body>
+</html>
