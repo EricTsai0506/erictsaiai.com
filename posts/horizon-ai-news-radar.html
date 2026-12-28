@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -38,7 +38,7 @@
 <header class="top">
   <div class="wrap">
     <div>
-      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 4 分鐘讀完 · <a href="#video">影片 9:16</a></p>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 5 分鐘讀完 · <a href="#video">影片 9:16</a></p>
       <h1><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></h1>
       <p class="lead">它每天幫你看完十種來源，替每則消息打分數，早上只留下值得看的。</p>
       <dl class="facts">
@@ -151,23 +151,35 @@
 <p>想看兩天份，改成 <code>uv run horizon --hours 48</code>。</p>
 </figure></li>
 <li>打開 <code>data/summaries/</code> 資料夾，今天的簡報就在裡面。</li>
-<li>太多或太少，就調分數門檻（設定檔的 <code>threshold</code>）。官方的科技新聞範例用 7 分。</li>
+<li>太多或太少，就調分數門檻：<code>data/config.json</code> 裡 <code>tech-news</code> 底下的 <code>threshold</code>，數字越小留得越多。</li>
 <li>用順了，再請 AI 助理設定每天自動跑，送到 Email、Slack 或 Discord。</li>
 </ol>
+<h3>我實際跑一次的結果</h3>
+<ol class="flow three">
+<li><b>收到 24 則</b>12 月 28 日在 Windows 11 跑，放了七個科技新聞來源，大約 90 秒。</li>
+<li><b>7 分：0 則</b>官方範例的門檻是 7 分，那天沒有一則過關，簡報是空的。</li>
+<li><b>6 分：6 則</b>門檻降到 6 分，才有東西看。第一次建議從 6 分開始。</li>
+</ol>
+<h3>換成自己的主題</h3>
+<p>來源和評分標準都可以改。我改成只收 ChatGPT、Claude、Gemini 這些官方公告，標準改成「新手用不用得到」，兩週 85 則挑出 10 則。這個網站的<a href="ai-features-2026-12-28">本週 AI 新功能</a>，就是從那 10 則開始挑的。</p>
+<figure class="cmd talk">
+<figcaption><b>請 AI 助理改設定</b><span class="where cc">貼給 Claude Code</span><button type="button" class="copy" data-copy="c6">複製</button></figcaption>
+<pre><code id="c6">在 Horizon 的資料夾裡，幫我改兩件事。一、來源換成這些網站的 RSS：＿＿＿＿。二、照 docs/profiles.md 新增一組評分標準：＿＿＿＿的人用得到就給高分，用不到就給低分。語言用 zh-TW，門檻用 6 分。改之前先備份原本的設定，改好先檢查設定，不要直接開始跑。</code></pre>
+</figure>
 </section>
 <section>
 <div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=449s" data-t="449">影片 <time>7:29</time></a></div>
 <ul class="care">
-<li><b>工具免費，AI 要另外付費</b>它要用 AI 讀文章，用量由你選的 AI 服務計費。符合資格的 ChatGPT Plus、Pro 用戶可以改用帳號登入。</li>
+<li><b>工具免費，AI 要另外付費</b>它要用 AI 讀文章，用量由你選的 AI 服務計費。我用 Claude Haiku 5.5 跑那 24 則，大約 0.01 美元；換別的模型，價錢會差很多。符合資格的 ChatGPT Plus、Pro 用戶可以改用帳號登入。</li>
 <li><b>金鑰不要外流</b>金鑰等於 AI 服務的密碼，只放在 <code>.env</code>，不要貼到聊天室，也不要上傳到 GitHub。</li>
-<li><b>繁體中文要自己指定</b>內建的中文（<code>zh</code>）是簡體。語言改填 <code>zh-TW</code>，照官方說明內文會用你指定的語言，標題、日期等固定文字會變英文。這點我還沒實際跑過。</li>
+<li><b>繁體中文要自己指定</b>內建的中文（<code>zh</code>）是簡體。語言改填 <code>zh-TW</code>，我跑出來的內文是繁體中文，只有大標題、日期這些固定文字是英文。偶爾會留下 <code>[tool-2-1]</code> 這種記號，不用理它。</li>
 <li><b>摘要只適合掃過一遍</b>AI 會寫錯，重要的事請點原文確認。</li>
 </ul>
 </section>
 <section>
 <div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=513s" data-t="513">影片 <time>8:33</time></a></div>
 <p class="say">先看官方示範頁，喜歡再裝。裝好先跑一次，滿意了才設定每天自動跑。</p>
-<p class="fine" style="margin-top:26px">指令和規格照 2026-12-28 的官方文件核對。來源：<a href="https://github.com/Thysrael/Horizon">Horizon 的 GitHub</a>、<a href="https://thysrael.github.io/Horizon/configuration">設定說明</a>、<a href="https://reporadar.spreix.com/reports/daily/2026-12-27">RepoRadar 12/27 日榜</a>。</p>
+<p class="fine" style="margin-top:26px">2026-12-28 更新：補上實際跑過的結果。我用方法二安裝，設定檔請 Claude Code 寫；方法一、設定精靈和每天自動跑還沒試過。指令和規格照同一天的官方文件核對。來源：<a href="https://github.com/Thysrael/Horizon">Horizon 的 GitHub</a>、<a href="https://thysrael.github.io/Horizon/configuration">設定說明</a>、<a href="https://reporadar.spreix.com/reports/daily/2026-12-27">RepoRadar 12/27 日榜</a>。</p>
 </section>
 </article>
 </div>
@@ -189,7 +201,7 @@
   <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
   <div class="wrap">
     <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
-    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#market">市場週報</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#news">本週 AI 新功能</a><a href="../#market">市場週報</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
   </div>
 </footer>
 <script src="../assets/site.js?v=4"></script>
