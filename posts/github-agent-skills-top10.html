@@ -4,89 +4,196 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用｜Eric Tsai AI</title>
-<meta name="description" content="10 個 GitHub 熱門 AI Agent 技能整理：hyperframes、ponytail、superpowers 等，附安裝方式和適合誰用。">
-<link rel="stylesheet" href="../style.css">
+<meta name="description" content="10 個 GitHub 熱門 AI 技能整理：superpowers、impeccable、hyperframes 等，附連結、安裝指令、適合誰用和費用提醒。">
+<meta name="theme-color" content="#06161f">
+<link rel="canonical" href="https://erictsaiai.com/posts/github-agent-skills-top10.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eric Tsai AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用">
+<meta property="og:description" content="10 個 GitHub 熱門 AI 技能整理：superpowers、impeccable、hyperframes 等，附連結、安裝指令、適合誰用和費用提醒。">
+<meta property="og:url" content="https://erictsaiai.com/posts/github-agent-skills-top10.html">
+<meta property="og:image" content="https://erictsaiai.com/assets/share/skills-top10.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="../style.css?v=2">
 </head>
 <body>
+<a class="skip" href="#main">跳到內容</a>
 <header class="site-header">
-  <a class="logo" href="../index.html">Eric Tsai <span>AI</span></a>
+  <a class="logo" href="../index.html"><img src="../assets/logo.svg" width="38" height="38" alt="">Eric Tsai AI</a>
   <nav>
     <a href="../index.html">首頁</a>
-    <a href="../index.html#posts">教學文章</a>
+    <a href="../index.html#posts" aria-current="true">教學文章</a>
     <a href="../index.html#market">市場週報</a>
   </nav>
 </header>
-<main>
-  <article class="post">
-    <p class="meta">2026-12-27 · GitHub 熱門工具</p>
-    <h1>10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用</h1>
-    <h2>這是什麼</h2>
-    <p>Claude Code 這類 AI 助理可以加裝「技能（Skills）」，裝了就多會一件事。下面 10 個在 GitHub 上都有 3 萬顆以上的星星（2026-12-27 查詢）：</p>
-    <ol>
-      <li><strong>superpowers</strong>：讓 AI 先規劃、再動手、最後檢查的一整套工作流程。</li>
-      <li><strong>mattpocock/skills</strong>：工程師 Matt Pocock 每天在用的技能包。</li>
-      <li><strong>ponytail</strong>：要求 AI 只寫必要的程式碼，越少越好。</li>
-      <li><strong>ui-ux-pro-max</strong>：提供配色、字體、版型等介面設計知識。</li>
-      <li><strong>awesome-design-md</strong>：知名網站的設計規範範本，讓 AI 照著風格做網頁。</li>
-      <li><strong>impeccable</strong>：檢查並改善 AI 做的介面，去掉千篇一律的「AI 味」。</li>
-      <li><strong>hyperframes</strong>：HeyGen 開源的影片製作工具，用網頁語法做畫面，輸出 MP4。</li>
-      <li><strong>archify</strong>：把系統、流程或想法畫成互動圖。</li>
-      <li><strong>security-audit</strong>：Cloudflare 出品，檢查程式的安全漏洞。</li>
-      <li><strong>lemo-opuscar</strong>：99 種用程式做影片的現成風格。</li>
-    </ol>
-
-    <h2>適合誰</h2>
-    <p>已經在用 Claude Code 做網站、寫程式或做影片的人。還沒用過的話，先把 Claude Code 裝好再回來看。不用全裝，挑一兩個符合需求的就好：想讓 AI 做事更有條理，選 superpowers；常做網頁，選 impeccable；想做影片，選 hyperframes。</p>
-
-    <h2>怎麼裝</h2>
-    <p>先在終端機輸入 <code>node --version</code>，確認 Node.js 是 22.20 以上。</p>
-    <p><strong>在終端機執行：</strong></p>
-    <pre><code># mattpocock/skills
-claude plugin install mattpocock-skills@claude-plugins-official
-
-# impeccable（在專案資料夾裡執行）
-npx impeccable install
-
-# hyperframes（另需 FFmpeg；選單裡選 Core Skills）
-npx skills add heygen-com/hyperframes
-
-# archify
-npx skills add https://archify.si --skill archify --agent claude-code
-
-# lemo-opuscar（另需 ffmpeg 7 以上、Python 3.11 以上）
-claude plugin marketplace add lemomo-ai/lemo-opuscar
-claude plugin install lemo-opuscar@lemolab</code></pre>
-    <p><strong>在 Claude Code 對話裡輸入，一次一行：</strong></p>
-    <pre><code>/plugin install superpowers@claude-plugins-official
-
-/plugin marketplace add DietrichGebert/ponytail
-/plugin install ponytail@ponytail
-
-/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
-/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</code></pre>
-    <p><strong>另外兩個不用指令：</strong><a href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a> 是挑一份 DESIGN.md 放進專案；<a href="https://github.com/cloudflare/security-audit-skill">security-audit</a> 是把它的 GitHub 網址貼給 AI，請它照說明安裝。</p>
-
-    <h2>實際怎麼用</h2>
-    <p>以 impeccable 為例，裝好後重新開啟 Claude Code：</p>
-    <ol>
-      <li>輸入 <code>/impeccable init</code>，它會看過你的專案，再問幾個問題，例如網站給誰看。</li>
-      <li>直接說要改哪裡，例如 <code>/impeccable redo this hero section</code>，請它重做首頁最上面那一塊。</li>
-      <li>一次只改一個區塊，效果比整頁一起改好。</li>
-    </ol>
-
-    <h2>要注意什麼</h2>
-    <ul>
-      <li>技能會用 AI 助理的權限在你的電腦上做事，安裝前先看作者和說明，公司電腦請先問過資訊人員。</li>
-      <li>用 <code>npx skills add</code> 時不要加 <code>--all</code>，那會把全部技能裝到所有 AI 工具。</li>
-      <li>一次裝一個，用順了再加，出問題才知道是哪一個造成的。</li>
-    </ul>
-
-    <h2>一句話結論</h2>
-    <p>先裝一個最貼近你工作的技能，用一週再決定要不要加下一個。</p>
-  </article>
+<main id="main">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="meta"><a href="../index.html#posts">教學文章</a> · <time datetime="2026-12-27">2026-12-27</time> · 約 5 分鐘讀完</p>
+      <h1><span>10 個 GitHub 熱門</span> <span>AI 技能：</span><span>怎麼裝、怎麼用</span></h1>
+      <p class="lead">技能就像工具，不用一次全裝，先挑一樣最常用得到的。</p>
+    </div>
+    <p class="poster"><img src="../assets/covers/skills-top10.svg" width="1200" height="675" alt="五金行的工具牆，掛著十樣工具，一樣代表一個 AI 技能"></p>
+  </div>
+  <div class="pavement"></div>
+</header>
+<div class="wrap cols">
+<nav class="toc" aria-label="這篇的段落">
+<ol>
+<li><a href="#what">這是什麼</a></li>
+<li><a href="#who">適合誰</a></li>
+<li><a href="#install">怎麼裝</a></li>
+<li><a href="#use">實際怎麼用</a></li>
+<li><a href="#care">要注意什麼</a></li>
+<li><a href="#say">一句話結論</a></li>
+</ol>
+</nav>
+<article class="post">
+<section>
+<h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">這是什麼</h2>
+<p>Claude Code 這類 AI 助理可以加裝「技能（Skills）」，裝了就多會一件事。下面 10 個在 GitHub 上都有 3 萬顆以上的星星，按用途分成四類。點名字可以看原作者的說明。</p>
+<h3>做事更有條理</h3>
+<ul class="shelf">
+<li><img src="../assets/tools/superpowers.svg" width="104" height="104" alt=""><div><a href="https://github.com/obra/superpowers">superpowers</a><span class="stars">★ 34.5 萬</span><p>讓 AI 先規劃、再動手、最後檢查的一整套工作流程。</p></div></li>
+<li><img src="../assets/tools/mattpocock.svg" width="104" height="104" alt=""><div><a href="https://github.com/mattpocock/skills">mattpocock/skills</a><span class="stars">★ 35.9 萬</span><p>工程師 Matt Pocock 每天在用的技能包。</p></div></li>
+<li><img src="../assets/tools/ponytail.svg" width="104" height="104" alt=""><div><a href="https://github.com/DietrichGebert/ponytail">ponytail</a><span class="stars">★ 22.1 萬</span><p>要求 AI 只寫必要的程式碼，越少越好。</p></div></li>
+</ul>
+<h3>網頁和介面</h3>
+<ul class="shelf">
+<li><img src="../assets/tools/uiux.svg" width="104" height="104" alt=""><div><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max</a><span class="stars">★ 17.4 萬</span><p>提供配色、字體、版型等介面設計知識。</p></div></li>
+<li><img src="../assets/tools/designmd.svg" width="104" height="104" alt=""><div><a href="https://github.com/VoltAgent/awesome-design-md">awesome-design-md</a><span class="stars">★ 14.7 萬</span><p>知名網站的設計規範範本，讓 AI 照著風格做網頁。</p></div></li>
+<li><img src="../assets/tools/impeccable.svg" width="104" height="104" alt=""><div><a href="https://github.com/pbakaus/impeccable">impeccable</a><span class="stars">★ 13.2 萬</span><p>檢查並改善 AI 做的介面，去掉千篇一律的「AI 味」。</p></div></li>
+</ul>
+<h3>影片和圖</h3>
+<ul class="shelf">
+<li><img src="../assets/tools/hyperframes.svg" width="104" height="104" alt=""><div><a href="https://github.com/heygen-com/hyperframes">hyperframes</a><span class="stars">★ 11.5 萬</span><p>HeyGen 開源的影片製作工具，用網頁語法做畫面，輸出 MP4。</p></div></li>
+<li><img src="../assets/tools/opuscar.svg" width="104" height="104" alt=""><div><a href="https://github.com/lemomo-ai/lemo-opuscar">lemo-opuscar</a><span class="stars">★ 3.4 萬</span><p>99 種用程式做影片的現成風格。</p></div></li>
+<li><img src="../assets/tools/archify.svg" width="104" height="104" alt=""><div><a href="https://github.com/tt-a1i/archify">archify</a><span class="stars">★ 11.5 萬</span><p>把系統、流程或想法畫成互動圖。</p></div></li>
+</ul>
+<h3>安全</h3>
+<ul class="shelf one">
+<li><img src="../assets/tools/security.svg" width="104" height="104" alt=""><div><a href="https://github.com/cloudflare/security-audit-skill">security-audit</a><span class="stars">★ 9.1 萬</span><p>Cloudflare 出品，檢查程式的安全漏洞。</p></div></li>
+</ul>
+<p class="fine">星星數是 2026-12-28 早上在 GitHub 查的，四捨五入。</p>
+</section>
+<section>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">適合誰</h2>
+<p>已經在用 Claude Code 做網站、寫程式或做影片的人。還沒用過的話，先照<a href="https://code.claude.com/docs/zh-TW/quickstart">官方快速入門</a>裝好 Claude Code，再回來看。</p>
+<p>不用全裝，挑一兩個符合需求的就好：</p>
+<dl class="pick">
+<div><dt>想讓 AI 做事更有條理</dt><dd><a href="#i-superpowers">superpowers</a></dd></div>
+<div><dt>常做網頁</dt><dd><a href="#i-impeccable">impeccable</a></dd></div>
+<div><dt>想做影片</dt><dd><a href="#i-hyperframes">hyperframes</a></dd></div>
+<div><dt>程式上線前想檢查安全</dt><dd><a href="#i-security-audit">security-audit</a></dd></div>
+</dl>
+</section>
+<section>
+<h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2>
+<h3>先準備好</h3>
+<ol class="steps">
+<li>打開終端機。Windows 按開始鍵，輸入 cmd，開「命令提示字元」；Mac 按 Command＋空白鍵，輸入「終端機」。</li>
+<li>輸入 <code>node --version</code>，確認 Node.js 是 22.20 以上。沒有的話，到 <a href="https://nodejs.org/zh-tw/download">Node.js 官網</a>下載。</li>
+<li>從下面挑一個，按「複製」貼上執行。藍色標籤的貼到終端機，黃色標籤的貼到 Claude Code 的對話裡，一次一行。</li>
+</ol>
+<h3>做事更有條理</h3>
+<figure class="cmd" id="i-superpowers">
+<figcaption><b>superpowers</b><span class="where cc">在 Claude Code 裡輸入</span><button type="button" class="copy" data-copy="c5">複製</button></figcaption>
+<pre><code id="c5">/plugin install superpowers@claude-plugins-official</code></pre>
+</figure>
+<figure class="cmd" id="i-mattpocock">
+<figcaption><b>mattpocock/skills</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c6">複製</button></figcaption>
+<pre><code id="c6">claude plugin install mattpocock-skills@claude-plugins-official</code></pre>
+</figure>
+<figure class="cmd" id="i-ponytail">
+<figcaption><b>ponytail</b><span class="where cc">在 Claude Code 裡輸入</span><button type="button" class="copy" data-copy="c7">複製</button></figcaption>
+<pre><code id="c7">/plugin marketplace add DietrichGebert/ponytail&#10;/plugin install ponytail@ponytail</code></pre>
+<p>作者提醒：只從這個官方專案安裝。</p>
+</figure>
+<h3>網頁和介面</h3>
+<figure class="cmd" id="i-impeccable">
+<figcaption><b>impeccable</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c8">複製</button></figcaption>
+<pre><code id="c8">npx impeccable install</code></pre>
+<p>要在你的專案資料夾裡執行。Windows 可以在檔案總管打開那個資料夾，在網址列輸入 cmd 再按 Enter。</p>
+</figure>
+<figure class="cmd" id="i-ui-ux-pro-max">
+<figcaption><b>ui-ux-pro-max</b><span class="where cc">在 Claude Code 裡輸入</span><button type="button" class="copy" data-copy="c9">複製</button></figcaption>
+<pre><code id="c9">/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill&#10;/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</code></pre>
+<p>另外要裝 <a href="https://www.python.org/downloads/">Python 3</a>。</p>
+</figure>
+<p class="tip"><strong>awesome-design-md</strong> 不用指令：到<a href="https://github.com/VoltAgent/awesome-design-md">它的 GitHub</a> 挑一份 DESIGN.md，放進專案資料夾，再請 AI 照著做。</p>
+<h3>影片和圖</h3>
+<figure class="cmd" id="i-hyperframes">
+<figcaption><b>hyperframes</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c10">複製</button></figcaption>
+<pre><code id="c10">npx skills add heygen-com/hyperframes</code></pre>
+<p>選單裡選 Core Skills。另外要裝 <a href="https://ffmpeg.org/download.html">FFmpeg</a>。</p>
+</figure>
+<figure class="cmd" id="i-lemo-opuscar">
+<figcaption><b>lemo-opuscar</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c11">複製</button></figcaption>
+<pre><code id="c11">claude plugin marketplace add lemomo-ai/lemo-opuscar&#10;claude plugin install lemo-opuscar@lemolab</code></pre>
+<p>另外要裝 FFmpeg 7 以上、Python 3.11 以上。</p>
+</figure>
+<figure class="cmd" id="i-archify">
+<figcaption><b>archify</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c12">複製</button></figcaption>
+<pre><code id="c12">npx skills add https://archify.si --skill archify --agent claude-code</code></pre>
+</figure>
+<h3>安全</h3>
+<p class="tip" id="i-security-audit"><strong>security-audit</strong> 也不用指令：把<a href="https://github.com/cloudflare/security-audit-skill">它的 GitHub 網址</a>貼給 AI，請它照說明安裝。電腦要先有 git 和 Node.js。</p>
+</section>
+<section>
+<h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2>
+<p>以 impeccable 為例，裝好後重新開啟 Claude Code：</p>
+<ol class="steps">
+<li>輸入 <code>/impeccable init</code>，它會看過你的專案，再問幾個問題，例如網站給誰看。</li>
+<li>直接說要改哪裡，例如 <code>/impeccable redo this hero section</code>，請它重做首頁最上面那一塊。</li>
+<li>一次只改一個區塊，效果比整頁一起改好。</li>
+</ol>
+</section>
+<section>
+<h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2>
+<ul class="care">
+<li><b>先看作者是誰</b>技能會用 AI 助理的權限在你的電腦上做事，安裝前先看作者和說明。公司電腦請先問過資訊人員。</li>
+<li><b>不要加 --all</b>用 <code>npx skills add</code> 時加上 <code>--all</code>，會把全部技能裝到所有 AI 工具。</li>
+<li><b>有些很花時間和額度</b>security-audit 官方估計中型專案要 1 到 2.5 小時、約 17 到 51 美元；lemo-opuscar 做一支影片大約 30 到 60 分鐘。</li>
+<li><b>一次裝一個</b>用順了再加，出問題才知道是哪一個造成的。</li>
+</ul>
+</section>
+<section>
+<h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2>
+<p class="say">先裝一個最貼近你工作的技能，用一週再決定要不要加下一個。</p>
+<p class="fine" style="margin-top:26px">2026-12-28 更新：補上每個工具的連結和星星數、另外要裝的東西，以及時間和費用提醒。指令已照各專案的官方說明重新核對。</p>
+</section>
+</article>
+</div>
+<aside class="more"><div class="wrap">
+<h2>接著看</h2>
+<div>
+<article class="card">
+<a class="pic" href="horizon-ai-news-radar.html" tabindex="-1" aria-hidden="true"><img src="../assets/covers/horizon.svg" width="1200" height="675" alt=""></a>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar.html"><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="market-weekly-2026-12-27.html" tabindex="-1" aria-hidden="true"><img src="../assets/covers/market-2026-12-27.svg" width="1200" height="675" alt=""></a>
+<div class="txt"><p class="meta">2026-12-27 · 市場週報</p><h3><a href="market-weekly-2026-12-27.html"><span>市場週報 12/27：</span><span>美股連二紅、</span><span>台股劇震、</span><span>比特幣站不穩 5 萬</span></a></h3></div>
+</article>
+</div>
+</div></aside>
 </main>
 <footer>
-  <p>© 2026 Eric Tsai · erictsaiai.com</p>
+  <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
+  <div class="wrap">
+    <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
+    <nav aria-label="頁尾"><a href="../index.html">首頁</a><a href="../index.html#posts">教學文章</a><a href="../index.html#market">市場週報</a></nav>
+  </div>
 </footer>
+<script src="../assets/site.js?v=2"></script>
 </body>
 </html>

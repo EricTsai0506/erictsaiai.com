@@ -1,0 +1,68 @@
+/* 小互動：複製按鈕、首頁點店家、文章目錄跟著捲動。沒有這個檔，內容照樣看得到。 */
+{
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  // 複製：按鈕的 data-copy 是要複製的那個元素的 id
+  const copyText = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch { /* 改用舊方法 */ }
+    const box = document.createElement('textarea');
+    box.value = text; box.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(box); box.select();
+    const ok = document.execCommand('copy'); box.remove(); return ok;
+  };
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('.copy');
+    if (!b) return;
+    const ok = await copyText(document.getElementById(b.dataset.copy).innerText.trim());
+    const old = b.dataset.old ??= b.textContent;
+    b.textContent = ok ? '複製好了' : '請手動選取';
+    setTimeout(() => { b.textContent = old; }, 1800);
+  });
+
+  // 首頁：點店家換例子
+  const tabs = [...document.querySelectorAll('.tabs [role=tab]')];
+  const street = document.querySelector('.street');
+  const middle = [.2, .27, .42, .56, .69, .79]; // 手機版：每家店在街景裡的位置
+  const show = (i, focus) => {
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    street.style.setProperty('--c', middle[i]);
+    document.querySelectorAll('.street [data-i]').forEach((g) => g.classList.toggle('on', +g.dataset.i === i));
+    if (focus) tabs[i].focus();
+  };
+  if (tabs.length) {
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) { e.preventDefault(); show((i + step + tabs.length) % tabs.length, true); }
+      });
+    });
+    street.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-i]');
+      if (!g) return;
+      show(+g.dataset.i);
+      const box = document.querySelector('.ask').getBoundingClientRect();
+      if (box.top > innerHeight - 260) document.querySelector('.ask').scrollIntoView({ block: 'end' });
+    });
+    show(innerWidth < 1000 ? 4 : 0); // 手機先停在民宿，看得到月亮
+  }
+
+  // 文章目錄：目前讀到哪一段
+  const links = [...document.querySelectorAll('.toc a')];
+  if (links.length) {
+    const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+    const mark = () => {
+      let now = 0;
+      heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 140) now = i; });
+      if (innerHeight + scrollY >= document.body.scrollHeight - 4) now = links.length - 1;
+      links.forEach((a, i) => a.classList.toggle('now', i === now));
+    };
+    addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
+}
