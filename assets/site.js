@@ -1,4 +1,4 @@
-/* 小互動：複製按鈕、首頁點店家、文章目錄跟著捲動。沒有這個檔，內容照樣看得到。 */
+/* 小互動：複製按鈕、首頁點店家、文章裡的影片、目錄跟著捲動。沒有這個檔，內容照樣看得到。 */
 {
   const root = document.documentElement;
   root.classList.add('js');
@@ -50,6 +50,24 @@
       if (box.top > innerHeight - 260) document.querySelector('.ask').scrollIntoView({ block: 'end' });
     });
     show(innerWidth < 1000 ? 4 : 0); // 手機先停在民宿，看得到月亮
+  }
+
+  // 影片：按了才載入 YouTube 播放器。帶 data-t 的連結（章節、段落旁邊的時間）從那一秒開始播；
+  // 沒有這個檔，或按著 Ctrl 點，就照一般連結打開 YouTube。
+  const film = document.querySelector('.film');
+  if (film) {
+    const screen = film.querySelector('.screen');
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-t]');
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${film.dataset.id}?autoplay=1&rel=0&playsinline=1&start=${a.dataset.t}`;
+      f.title = '影片教學'; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+      screen.replaceChildren(f); f.focus();
+      film.querySelectorAll('.marks a').forEach((m) => m.classList.toggle('on', m.dataset.t === a.dataset.t));
+      if (!screen.contains(a)) screen.scrollIntoView({ block: 'center' });
+    });
   }
 
   // 文章目錄：目前讀到哪一段
