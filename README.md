@@ -7,8 +7,8 @@ Eric Tsai 的個人網站：教人如何應用 AI。用白話整理 GitHub 熱�
 - 樣式：`style.css`（全站共用）、`assets/site.js`（複製按鈕、點店家、目錄）
 - 圖：`assets/covers/`（文章封面）、`assets/share/`（分享用的圖）、`assets/tools/`、`assets/steps/`
 - 找不到頁面：`404.html`
-- 部署：推到 `main` 就會自動更新網站。目前由 GitHub Pages 服務，正在搬到 Cloudflare
-- Cloudflare 的設定：`wrangler.jsonc`；不放上網的檔案列在 `.assetsignore`
+- 部署：推到 `main`，Cloudflare Pages 就會自動更新網站。專案叫 `erictsaiai`，沒有建置指令，整個資料夾直接上線
+- 備份：GitHub Pages 也還開著，內容一樣，所以 `CNAME` 要留著
 
 ## 新增一篇文章
 

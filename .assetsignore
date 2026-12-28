@@ -1,6 +1,0 @@
-# 這些檔案留在 GitHub，不放到網站上（寫法和 .gitignore 一樣）
-.*
-CNAME
-README.md
-wrangler.jsonc
-node_modules
