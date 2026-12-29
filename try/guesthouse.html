@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>貓睡午覺｜後面就是海的民宿</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="民宿「貓睡午覺」，後面就是海。有雙人房、四人房，也可以包棟。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="貓睡午覺｜後面就是海的民宿">
+<meta property="og:description" content="有雙人房、四人房，也可以包棟。">
+<meta name="theme-color" content="#cfe6da">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 158 152'%3E%3Cpath fill='%23f0913a' d='M12 84L6 18C6 8 16 4 24 11L68 46ZM90 46L134 11C142 4 152 8 152 18L146 84ZM2 96C0 60 36 36 79 36C122 36 158 60 156 96C154 136 122 152 79 152C36 152 4 136 2 96Z'/%3E%3Cpath fill='none' stroke='%2317324a' stroke-width='11' stroke-linecap='round' d='M28 92Q46 112 64 92M94 92Q112 112 130 92'/%3E%3C/svg%3E">
+
+<!--
+  還沒填的資料，頁面上都用紅色虛線框標出來，共 3 個地方（從上到下）：
+    1 縣市和鄉鎮　2 路名（○○）　3 民宿登記證編號
+  在這個檔案裡搜尋 class="todo" 就找得到。填的時候，把那一整段 span 換成真正的資料。
+
+  換電話：號碼出現在好幾個地方，把 02-0000-0000 全部取代成新的就好。
+-->
+
+<style>
+/* 價錢、時間、門牌用的圓筆數字，配合店名畫的。0 到 9 都有，要改價錢直接打字就好。 */
+@font-face{font-family:"Nap Num";font-weight:100 900;src:url(data:font/woff2;base64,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) format("woff2")}
+
+:root{
+  --num:"Nap Num","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --ink:#17324a;
+  --sea:#1f74a8;
+  --sky:#ffe39a;
+  --cat:#f0913a;
+  --cat-dark:#c4611a;
+  --wall:#cfe6da;
+  --wall-shade:#a6ccbb;
+  --dado:#1e5c55;
+  --morning:#d9f0f3;
+  --asphalt:#34434d;
+  --plate:#0b57a4;
+  --todo:#c4122f;
+  --gut:clamp(20px,5vw,64px);
+  --sill:16px;
+}
+*{box-sizing:border-box}
+html{color-scheme:only light;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--wall);color:var(--ink);
+  font-family:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei UI","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:18px;line-height:1.7;overflow-x:hidden;
+}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}
+ul{list-style:none}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.25;font-weight:700;letter-spacing:.02em}
+svg{display:block;overflow:visible}
+.ln{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nb{white-space:nowrap}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:4px;box-shadow:0 0 0 8px var(--ink)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+
+/* 還沒填的資料 */
+.todo{
+  display:inline-block;background:#fff;color:var(--todo);
+  border:2px dashed var(--todo);border-radius:6px;
+  padding:.05em .5em;font-weight:700;line-height:1.5;
+}
+
+/* ── 窗：店名、海、貓 ── */
+.hero{position:relative;max-width:1280px;margin:0 auto;padding:14px 14px 0}
+.window{
+  position:relative;height:clamp(372px,107vw,460px);overflow:hidden;
+  background:var(--sky);border:10px solid #fff;border-bottom:0;border-radius:6px 6px 0 0;
+}
+.name{position:absolute;left:6.5%;top:6%;width:66%;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 5%}
+.name svg{width:100%;height:auto}
+.name .ln{stroke:var(--ink)}
+.sun{position:absolute;right:-20px;top:26px;width:88px;height:88px;border-radius:50%;background:#fff6d8}
+.sea{position:absolute;left:0;right:0;bottom:0;height:35%;background:var(--sea)}
+.sea .waves{position:absolute;left:0;top:0;width:100%;height:100%}
+.sea .glint{position:absolute;right:-48px;top:0;width:144px}
+.sea .boat{position:absolute;left:9%;top:-19px;width:40px}
+.sillbar{position:relative;height:var(--sill);margin:0 -7px;background:#fff;border-radius:3px;box-shadow:0 7px 0 var(--wall-shade)}
+.cat{
+  --cw:min(90vw,352px);
+  position:absolute;z-index:3;right:12px;width:var(--cw);
+  bottom:calc(var(--sill) - var(--cw) * .2845);
+}
+.cat{pointer-events:none;-webkit-tap-highlight-color:transparent}
+.cat #napcat{pointer-events:auto;cursor:pointer}
+.open{visibility:hidden}
+.peek .open{visibility:visible}
+.peek .shut{visibility:hidden}
+
+.under{padding-top:36px}
+.lead{font-size:clamp(27px,3.5vw,40px);line-height:1.4;font-weight:700;padding-right:84px}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(12px,5vw,24px);margin-top:18px}
+.go{display:inline-flex;align-items:center;min-height:48px;color:inherit;font-weight:700;text-underline-offset:.35em;text-decoration-thickness:2px}
+.main{background:var(--ink);color:#fff;text-decoration:none;padding:0 26px;border-radius:8px}
+@media (hover:hover){.go:hover{text-decoration-thickness:4px}.main:hover{background:#0c2236}}
+
+/* 打電話的按鈕：只在手機上出現，電腦上看到的是大大的號碼 */
+.call{
+  display:none;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 20px;
+  background:var(--cat);color:var(--ink);border-radius:12px;box-shadow:0 5px 0 var(--cat-dark);
+  font-size:19px;font-weight:700;line-height:1.3;text-decoration:none;
+}
+.call:active{transform:translateY(3px);box-shadow:0 2px 0 var(--cat-dark)}
+.call svg{flex:none;width:23px;height:23px;fill:currentColor}
+.float{
+  position:fixed;z-index:9;left:20px;right:20px;bottom:18px;max-width:420px;margin:0 auto;
+  box-shadow:0 5px 0 var(--cat-dark),0 10px 22px rgba(23,50,74,.35);
+  visibility:hidden;transform:translateY(110px);transition:transform .25s,visibility .25s;
+}
+.float.on{visibility:visible;transform:none}
+
+.times{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.times svg{width:104px;height:auto;margin-bottom:12px}
+.times dt{font-weight:700}
+.times dd{font-size:clamp(25px,6.9vw,34px);font-weight:700;line-height:1.3;white-space:nowrap}
+.times time{font-family:var(--num);font-size:1.08em}
+
+/* ── 牆上的層板：三種住法 ── */
+.rooms{padding-top:72px;padding-bottom:84px}
+.rooms .note{margin-top:4px}
+.shelf{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:8px;padding-top:36px}
+.shelf::after{content:"";grid-column:1/-1;height:12px;margin:0 -8px;background:#fff;border-radius:3px;box-shadow:0 6px 0 var(--wall-shade)}
+.shelf .txt{padding-bottom:12px}
+.shelf h3{font-size:22px;line-height:1.3;font-weight:700}
+.shelf .price{font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap}
+.shelf .price b{font-family:var(--num);font-size:38px}
+.shelf .cap{margin-top:2px}
+.shelf svg{height:auto}
+.two{width:132px}
+.four{width:min(100vw - 176px,206px)}
+.whole{width:min(100vw - 180px,200px)}
+
+/* ── 牆的下半截：怎麼訂 ── */
+.book{background:var(--dado);color:#fff;border-top:10px solid #fff}
+.book .wrap{padding-top:44px;padding-bottom:60px;display:grid;grid-template-columns:1fr auto;align-items:end}
+.book .phone{width:136px;height:auto}
+.how,.say{grid-column:1/-1}
+.how{margin-top:18px;font-size:20px;font-weight:700}
+.number,.call .no{font-family:var(--num);line-height:1.2;white-space:nowrap}
+.number{margin-top:6px;font-size:clamp(46px,6vw,76px)}
+.how .call{gap:16px;margin-top:12px;padding:14px 18px;justify-content:flex-start}
+.how .call svg{width:38px;height:38px}
+.how .call .no{display:block;font-size:clamp(27px,8vw,34px)}
+.say{margin-top:26px;max-width:30em}
+
+/* ── 走到外面：在哪裡 ── */
+.place{background:var(--morning);overflow:hidden}
+.place .wrap{position:relative;z-index:1;padding-top:56px}
+.back{margin-top:6px}
+.plate{
+  display:inline-block;margin-top:20px;padding:17px 24px 19px;
+  background:var(--plate);color:#fff;border-radius:10px;font-weight:700;line-height:1.3;
+  box-shadow:inset 0 0 0 5px var(--plate),inset 0 0 0 7px #fff,0 5px 0 rgba(23,50,74,.18);
+}
+.plate .big{display:block;margin-top:8px;font-size:clamp(28px,8vw,40px)}
+.plate .big b{font-family:var(--num);font-size:1.8em;line-height:1;margin-right:-.06em}
+.plate .big .todo{padding:0 .22em;margin-right:.18em;line-height:1.25}
+.scene{--h:clamp(250px,72vw,330px);position:relative;left:50%;height:var(--h);width:calc(var(--h) * 2.8571);margin-top:14px;transform:translateX(-50%)}
+
+/* ── 馬路 ── */
+.road{position:relative;margin-top:-2px;background:var(--asphalt);color:#fff}
+.road .stripe{height:7px;background:repeating-linear-gradient(90deg,var(--sky) 0 46px,transparent 46px 84px)}
+.road .wrap{padding-top:24px;padding-bottom:36px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;justify-content:space-between}
+.road p{font-size:16px}
+.road strong{font-size:20px}
+
+/* ── 手機：可以按了就打電話 ── */
+@media (max-width:699px),(pointer:coarse) and (max-width:959px){
+  .call{display:flex}
+  .main,.number{display:none}
+  .road .wrap{padding-bottom:104px}
+}
+@media (max-width:359px){
+  .jump .call{padding:0 14px;font-size:18px}
+  .jump .call svg{display:none}
+}
+/* 小手機：標語排成一行，打開第一眼就看得到按鈕 */
+@media (min-width:341px) and (max-width:379px){
+  .under{padding-top:32px}
+  .lead{font-size:min(22px,calc((100vw - 124px) / 11.1));padding-right:0;white-space:nowrap}
+  .lead br{display:none}
+  .jump{margin-top:14px}
+}
+
+/* ── 平板、電腦 ── */
+@media (min-width:600px){
+  .two{width:172px}
+  .four{width:300px}
+  .whole{width:268px}
+}
+@media (min-width:700px){
+  .hero{padding:24px 28px 0}
+  .window{height:clamp(400px,46vw,540px);border-width:14px;border-bottom:0}
+  .name{left:4.5%;top:9%;width:min(62%,840px);grid-template-columns:repeat(4,1fr);gap:0 3.2%}
+  .sun{right:11%;top:11%;width:108px;height:108px}
+  .sea{height:44%}
+  .sea .glint{right:calc(11% + 54px);width:190px;transform:translateX(50%)}
+  .sea .boat{left:16%;top:-26px;width:56px}
+  .cat{--cw:clamp(360px,42vw,540px);right:6%}
+  .under{padding-top:48px}
+  .times{grid-template-columns:auto auto;justify-content:start;gap:60px}
+}
+@media (min-width:900px){
+  .under{display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:40px;padding-right:calc(var(--gut) + 130px)}
+  .lead{padding-right:0}
+  .times{margin-top:8px;gap:44px}
+}
+@media (min-width:960px){
+  body{font-size:19px}
+  .rooms{padding-top:100px;padding-bottom:104px}
+  .shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px;align-items:end;margin-top:-84px}
+  .shelf{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .shelf svg{order:1;justify-self:center}
+  .shelf::after{order:2}
+  .shelf .txt{order:3;padding:24px 0 0;min-height:140px}
+  .shelf:nth-child(2){padding-bottom:60px}
+  .shelf:nth-child(3){padding-bottom:120px}
+  .shelf .two{width:54%}
+  .shelf .four{width:100%}
+  .shelf .whole{width:88%}
+  .shelf h3{font-size:25px}
+  .shelf .price b{font-size:50px}
+  .book .wrap{grid-template-columns:minmax(0,1fr) auto;column-gap:64px;align-items:start;padding-top:76px;padding-bottom:84px}
+  .book h2,.how,.say{grid-column:1}
+  .book .phone{grid-area:1/2/4/3;width:340px;align-self:center;margin-right:3%}
+  .place .wrap{padding-top:76px}
+  .scene{--h:clamp(420px,36vw,500px);margin-top:-150px}
+  .scene .mid{transform:translateX(230px)}
+  .scene .far{transform:translateX(190px)}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  .cat .belly{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 4.4s ease-in-out infinite}
+  .cat .tail{transform-origin:466px 238px;animation:sway 6.5s ease-in-out infinite}
+  .glint path{animation:shine 5s ease-in-out infinite}
+  .glint path:nth-child(2){animation-delay:-2.5s}
+}
+@keyframes breathe{50%{transform:scale(1.006,1.03)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(4deg)}}
+@keyframes shine{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transition:none}}
+</style>
+</head>
+<body>
+<div id="demo" style="all:initial;display:block;grid-column:1/-1;box-sizing:border-box;width:100%;padding:9px 16px 10px;background:#0b2533;color:#fff;font:16px/1.6 system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;text-align:center">示範網頁：店是編的，電話打不通。<a href="../posts/one-page-website-with-ai" style="all:initial;display:inline-block;font:inherit;color:#ffc662;text-decoration:underline;cursor:pointer">看它怎麼做出來的</a></div>
+
+<!-- 重複用到的圖：話筒、四種貓頭、被子花色 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <path id="handset" d="M4.1 3.2L7.2 2.2C8.2 1.9 9.2 2.4 9.6 3.3L11 6.9C11.3 7.8 11.1 8.7 10.4 9.3L8.7 10.7C9.8 12.9 11.3 14.5 13.5 15.5L14.9 13.7C15.5 13 16.4 12.7 17.3 13L20.9 14.4C21.8 14.8 22.3 15.7 22 16.7L21.1 19.8C20.8 20.9 19.9 21.6 18.8 21.6C10 21.2 2.9 14.2 2.4 5.4C2.4 4.4 3.1 3.5 4.1 3.2Z"/>
+  <path id="h-ears" d="M12 84L6 18C6 8 16 4 24 11L68 46ZM90 46L134 11C142 4 152 8 152 18L146 84Z"/>
+  <path id="h-in" d="M22 60L19 29L46 50ZM136 60L139 29L112 50Z"/>
+  <path id="h-face" d="M2 96C0 60 36 36 79 36C122 36 158 60 156 96C154 136 122 152 79 152C36 152 4 136 2 96Z"/>
+  <path id="h-eyes" class="ln" stroke-width="7" d="M30 93Q46 110 62 93M96 93Q112 110 128 93"/>
+  <path id="h-nose" d="M70 109H88C90 109 91 111 89 113L81 120C80 121 78 121 77 120L69 113C67 111 68 109 70 109Z"/>
+  <path id="h-mouth" class="ln" stroke-width="5.5" d="M79 120Q72 131 60 126M79 120Q86 131 98 126"/>
+  <clipPath id="in-face"><use href="#h-face"/></clipPath>
+  <clipPath id="in-ears"><use href="#h-ears"/></clipPath>
+  <g id="orange">
+    <use href="#h-ears" fill="#f0913a"/><use href="#h-in" fill="#ffc9a0"/><use href="#h-face" fill="#f0913a"/>
+    <path clip-path="url(#in-face)" fill="#d66d1c" d="M69 30C70 46 74 58 77 68Q79 72 81 68C84 58 87 46 89 30ZM45 30C48 46 53 55 58 62Q62 65 62 60V30ZM113 30C110 46 105 55 100 62Q96 65 96 60V30ZM-6 84C8 87 18 90 26 95Q29 98 25 99C16 100 6 100-6 99ZM164 84C150 87 140 90 132 95Q129 98 133 99C142 100 152 100 164 99Z"/>
+    <ellipse cx="79" cy="127" rx="35" ry="22" fill="#fff1d6"/>
+    <g stroke="#17324a"><use href="#h-eyes"/><use href="#h-mouth"/></g><use href="#h-nose" fill="#17324a"/>
+  </g>
+  <g id="black">
+    <use href="#h-ears" fill="#2c3943"/><use href="#h-in" fill="#e8a6a0"/><use href="#h-face" fill="#2c3943"/>
+    <use href="#h-eyes" stroke="#ffe39a"/><use href="#h-mouth" stroke="#8fa0ab"/><use href="#h-nose" fill="#e8a6a0"/>
+  </g>
+  <g id="gray">
+    <use href="#h-ears" fill="#8a9aa5"/><use href="#h-in" fill="#ffc9c0"/><use href="#h-face" fill="#fff"/>
+    <path clip-path="url(#in-face)" fill="#8a9aa5" d="M-6 20H164V100C140 104 112 100 100 82C94 72 88 60 79 44C70 60 64 72 58 82C46 100 18 104-6 100Z"/>
+    <g stroke="#17324a"><use href="#h-eyes"/><use href="#h-mouth"/></g><use href="#h-nose" fill="#e58f86"/>
+  </g>
+  <g id="calico">
+    <g clip-path="url(#in-ears)"><path d="M0 0H79V90H0Z" fill="#f0913a"/><path d="M79 0H160V90H79Z" fill="#2c3943"/></g>
+    <use href="#h-in" fill="#ffc9c0"/><use href="#h-face" fill="#fff8ea"/>
+    <g clip-path="url(#in-face)"><path d="M-6 20H70C74 50 62 74 40 80C24 84 10 82-6 88Z" fill="#f0913a"/><path d="M96 20H164V96C146 98 128 90 116 74C106 60 98 44 96 20Z" fill="#2c3943"/></g>
+    <g stroke="#17324a"><use href="#h-eyes"/><use href="#h-mouth"/></g><use href="#h-nose" fill="#e58f86"/>
+  </g>
+  <pattern id="quilt" width="34" height="34" patternUnits="userSpaceOnUse"><path fill="#1f74a8" d="M0 0H34V34H0Z"/><path fill="#5aa5cc" d="M12 0H21V34H12Z"/></pattern>
+</defs></svg>
+
+<header class="hero">
+  <div class="window">
+    <div class="sun"></div>
+    <div class="sea" aria-hidden="true">
+      <svg class="waves"><defs><pattern id="wave" width="430" height="140" patternUnits="userSpaceOnUse"><path class="ln" stroke="#4794c2" stroke-width="3.5" d="M18 22H52M150 14H176M262 30H310M372 18H400M84 46H128M204 58H232M330 62H372M30 78H60M136 92H186M270 96H300M396 88H420M72 118H112M222 126H262M344 120H376"/></pattern></defs><rect width="100%" height="100%" fill="url(#wave)"/></svg>
+      <svg class="glint" viewBox="0 0 150 150"><g class="ln" stroke="#ffe9ae" stroke-width="5"><path d="M58 10H92M52 38H104M46 68H92M108 68H128M40 98H110"/><path d="M44 24H70M84 24H112M30 53H62M78 53H120M22 83H66M82 83H124M18 114H58M74 114H136"/></g></svg>
+      <svg class="boat" viewBox="0 0 56 40"><path fill="#fff" d="M4 27H52L44 39H12ZM20 25V5L6 21Z"/><path fill="#f0913a" d="M24 25V0L44 21Z"/></svg>
+    </div>
+
+    <!-- 店名是畫出來的：「貓」有耳朵，「睡」閉著眼，「覺」拖著尾巴 -->
+    <h1 class="name"><span class="sr">貓睡午覺</span>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><g class="ln" stroke-width="12.5"><path d="M72 8C58 21 38 30 14 35M25 50C30 57 34 65 36 73M50 26C68 54 77 96 76 138C75 164 66 173 42 171M84 44C67 66 43 83 14 94M68 92C53 108 35 121 14 130M75 122C59 142 39 157 14 168"/><path fill="#17324a" d="M100 47L109 12L133 47ZM157 47L181 12L190 47Z"/><rect x="99" y="69" width="92" height="103" rx="10"/><path d="M145 69V172M99 121H191"/></g></svg>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><g class="ln" stroke-width="12.5"><rect x="10" y="14" width="52" height="156" rx="10"/><path d="M10 60Q36 80 62 60M10 112Q36 132 62 112"/><path d="M182 9C160 17 126 22 94 23M84 52H190M78 92H196M84 131H190M92 170H184M137 21V170M108 52V131M166 52V131"/></g></svg>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><path class="ln" stroke-width="15" d="M68 9C60 36 42 60 16 78M56 46H180M9 104H191M112 46V172"/></svg>
+      <svg viewBox="0 0 200 180" aria-hidden="true"><g class="ln" stroke-width="11"><path d="M70 7C58 13 45 17 29 18V74M29 38H64M29 56H64M136 13H172V74M139 35H172M139 56H172"/><path d="M86 7L117 31M117 7L86 31M85 43L119 66M119 43L85 66"/><path d="M12 102V77H188V102"/><rect x="50" y="97" width="100" height="55" rx="7"/><path d="M50 115.5H150M50 133.5H150"/><path d="M84 152C80 166 56 173 14 174M116 152V160C116 171 124 174 136 174H176C200 174 212 156 206 139C201 125 184 128 186 141"/></g></svg>
+    </h1>
+  </div>
+  <div class="sillbar"></div>
+
+  <svg class="cat" viewBox="-10 96 580 328" role="img" aria-label="一隻橘貓趴在窗台上睡覺，窗外是海">
+    <defs>
+      <path id="c-belly" d="M150 260C146 206 170 160 214 136C254 113 302 100 352 100C432 100 494 148 502 218C504 236 502 250 497 260Z"/>
+      <path id="c-head" d="M52 196C50 160 86 136 129 136C172 136 208 160 206 196C204 236 172 252 129 252C86 252 54 236 52 196Z"/>
+      <clipPath id="in-belly"><use href="#c-belly"/></clipPath>
+      <clipPath id="in-head"><use href="#c-head"/></clipPath>
+      <clipPath id="in-paw"><path d="M152 226C152 246 154 268 152 298C151 320 116 322 114 300C112 272 110 250 110 226Z"/></clipPath>
+    </defs>
+    <g id="napcat">
+      <g class="tail ln" stroke-width="28">
+        <path stroke="#f0913a" d="M462 236C498 238 516 262 514 300C512 334 486 352 490 388C493 414 522 420 538 400"/>
+        <path stroke="#d66d1c" style="stroke-linecap:butt" stroke-dasharray="0 66 11 24 11 24 11 24 11 400" d="M462 236C498 238 516 262 514 300C512 334 486 352 490 388C493 414 522 420 538 400"/>
+      </g>
+      <g class="belly">
+        <use href="#c-belly" fill="#f0913a"/>
+        <g clip-path="url(#in-belly)">
+          <path fill="#d66d1c" d="M256 90C254 118 256 140 259 160Q262 167 265 160C270 140 274 118 284 90ZM300 84C298 116 300 146 303 168Q306 175 309 168C314 146 320 116 326 84ZM344 84C344 114 348 140 352 160Q355 167 358 160C363 140 368 114 370 84ZM388 84C390 114 398 138 407 156Q412 162 413 154C414 136 414 112 414 84ZM430 100C438 124 450 142 464 156Q470 160 469 152C466 136 460 120 456 100Z"/>
+          <path class="ln" stroke="#d66d1c" stroke-width="7" d="M388 236C374 205 406 172 454 188"/>
+        </g>
+        <path fill="#fff1d6" d="M346 260C341 241 355 231 374 231H386C397 239 397 251 390 260Z"/>
+      </g>
+      <path fill="#fff1d6" d="M40 260C25 260 24 237 42 235H130V260Z"/>
+      <g clip-path="url(#in-paw)"><path fill="#f0913a" d="M100 220H160V330H100Z"/><path fill="#fff1d6" d="M100 292Q132 278 164 292V330H100Z"/></g>
+      <path fill="#f0913a" d="M62 184L56 118C56 108 66 104 74 111L118 146ZM140 146L184 111C192 104 202 108 202 118L196 184Z"/>
+      <path fill="#ffc9a0" d="M72 160L69 129L96 150ZM186 160L189 129L162 150Z"/>
+      <use href="#c-head" fill="#f0913a"/>
+      <path clip-path="url(#in-head)" fill="#d66d1c" d="M120 130C121 146 124 158 127 168Q129 172 131 168C134 158 137 146 138 130ZM96 130C99 146 104 155 109 162Q112 165 112 160V130ZM162 130C159 146 154 155 149 162Q146 165 146 160V130ZM46 186C58 188 68 191 76 195Q79 198 75 199C66 200 56 200 46 199ZM46 207C56 207 64 208 71 210Q74 213 70 214C62 217 54 219 46 220ZM212 186C200 188 190 191 182 195Q179 198 183 199C192 200 202 200 212 199ZM212 207C202 207 194 208 187 210Q184 213 188 214C196 217 204 219 212 220Z"/>
+      <ellipse cx="129" cy="227" rx="35" ry="23" fill="#fff1d6"/>
+      <g class="ln" stroke="#17324a" stroke-width="5">
+        <path d="M82 194Q97 209 112 194"/>
+        <path class="shut" d="M146 194Q161 209 176 194"/>
+        <path d="M129 220Q122 231 110 226M129 220Q136 231 148 226"/>
+        <g class="open"><circle cx="161" cy="196" r="12" fill="#ffe39a" stroke-width="4"/><path d="M161 190V202" stroke-width="6"/></g>
+      </g>
+      <path fill="#17324a" d="M120 209H138C140 209 141 211 139 213L131 220C130 221 128 221 127 220L119 213C117 211 118 209 120 209Z"/>
+      <path class="ln" stroke="#fff" stroke-width="3" d="M58 217L16 210M58 227L20 232M200 217L242 210M200 227L238 232"/>
+    </g>
+  </svg>
+</header>
+
+<main>
+  <div class="wrap under">
+    <div>
+      <p class="lead">一間民宿，<br>後面就是海。</p>
+      <nav class="jump" aria-label="本頁內容"><a class="call" href="tel:02-0000-0000"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#handset"/></svg>打電話訂房</a><a class="go main" href="#book">怎麼訂</a><a class="go" href="#rooms">看價錢</a><a class="go" href="#place">在哪裡</a></nav>
+    </div>
+    <dl class="times">
+      <div>
+        <dt><svg viewBox="0 0 120 126" aria-hidden="true"><circle cx="60" cy="66" r="58" fill="#a6ccbb"/><circle cx="60" cy="60" r="58" fill="#fff"/><circle cx="60" cy="60" r="47" fill="#ffe39a"/><g class="ln" stroke="#17324a"><path stroke-width="4" d="M60 21V25M60 95V99M21 60H25M95 60H99"/><path stroke-width="7" d="M60 60V32M60 60H81"/></g><circle cx="60" cy="60" r="5.5" fill="#f0913a"/></svg>入住</dt>
+        <dd>下午 <time datetime="15:00">3:00</time></dd>
+      </div>
+      <div>
+        <dt><svg viewBox="0 0 120 126" aria-hidden="true"><circle cx="60" cy="66" r="58" fill="#a6ccbb"/><circle cx="60" cy="60" r="58" fill="#fff"/><circle cx="60" cy="60" r="47" fill="#d9f0f3"/><g class="ln" stroke="#17324a"><path stroke-width="4" d="M60 21V25M60 95V99M21 60H25M95 60H99"/><path stroke-width="7" d="M60 60V32M60 60L49.5 41.8"/></g><circle cx="60" cy="60" r="5.5" fill="#f0913a"/></svg>退房</dt>
+        <dd>早上 <time datetime="11:00">11:00</time></dd>
+      </div>
+    </dl>
+  </div>
+
+  <section class="wrap rooms" id="rooms">
+    <h2>三種住法</h2>
+    <p class="note">下面都是住一晚的價錢。</p>
+    <ul class="shelves">
+      <li class="shelf">
+        <div class="txt"><h3>雙人房</h3><p class="price"><b>2,200</b> 元</p></div>
+        <svg class="two" viewBox="0 0 300 186" aria-hidden="true">
+          <g fill="#ffe39a"><rect x="6" y="48" width="140" height="92" rx="28"/><rect x="154" y="48" width="140" height="92" rx="28"/></g>
+          <use href="#orange" transform="translate(13 6) scale(.8)"/><use href="#black" transform="translate(161 6) scale(.8)"/>
+          <path fill="url(#quilt)" d="M0 186V142C0 124 12 118 28 117C70 108 110 108 150 120C190 108 230 108 272 117C288 118 300 124 300 142V186Z"/>
+          <path fill="#fff" d="M0 146V142C0 124 12 118 28 117C70 108 110 108 150 120C190 108 230 108 272 117C288 118 300 124 300 142V146C300 138 290 137 272 136C230 127 190 127 150 139C110 127 70 127 28 136C10 137 0 138 0 146Z"/>
+          <rect x="28" y="112" width="28" height="23" rx="11.5" fill="#fff1d6"/><rect x="244" y="112" width="28" height="23" rx="11.5" fill="#2c3943"/>
+        </svg>
+      </li>
+      <li class="shelf">
+        <div class="txt"><h3>四人房</h3><p class="price"><b>3,600</b> 元</p></div>
+        <svg class="four" viewBox="0 0 592 186" aria-hidden="true">
+          <g fill="#ffe39a"><rect x="6" y="48" width="140" height="92" rx="28"/><rect x="153" y="48" width="140" height="92" rx="28"/><rect x="299" y="48" width="140" height="92" rx="28"/><rect x="446" y="48" width="140" height="92" rx="28"/></g>
+          <use href="#gray" transform="translate(13 6) scale(.8)"/><use href="#orange" transform="translate(160 6) scale(.8)"/><use href="#calico" transform="translate(306 6) scale(.8)"/><use href="#black" transform="translate(453 6) scale(.8)"/>
+          <path fill="url(#quilt)" d="M0 186V142C0 124 12 118 28 117C70 108 110 108 149 120C186 108 258 108 296 120C334 108 406 108 443 120C482 108 522 108 564 117C580 118 592 124 592 142V186Z"/>
+          <path fill="#fff" d="M0 146V142C0 124 12 118 28 117C70 108 110 108 149 120C186 108 258 108 296 120C334 108 406 108 443 120C482 108 522 108 564 117C580 118 592 124 592 142V146C592 138 582 137 564 136C522 127 482 127 443 139C406 127 334 127 296 139C258 127 186 127 149 139C110 127 70 127 28 136C10 137 0 138 0 146Z"/>
+        </svg>
+      </li>
+      <li class="shelf">
+        <div class="txt"><h3>包棟</h3><p class="price"><b>9,800</b> 元</p><p class="cap">最多住 10 個人</p></div>
+        <svg class="whole" viewBox="0 18 420 222" aria-hidden="true">
+          <defs><path id="g-body" d="M56 240C40 156 76 82 150 46C212 16 300 20 348 76C382 116 396 180 390 240Z"/><clipPath id="in-g"><use href="#g-body"/></clipPath><path id="g-tail" d="M368 150C420 176 416 225 350 225H190"/><clipPath id="in-front"><path d="M150 190H430V250H150Z"/></clipPath></defs>
+          <use href="#g-tail" class="ln" stroke="#f0913a" stroke-width="29"/>
+          <use href="#g-body" fill="#e5832e"/>
+          <path clip-path="url(#in-g)" fill="#c4611a" d="M106 44C116 66 128 84 141 96Q147 99 146 91C143 72 139 54 137 32ZM162 18C168 42 177 58 186 68Q192 71 192 64C192 46 192 32 194 14ZM232 8C234 32 238 46 243 56Q247 62 250 56C256 42 258 26 260 8ZM302 16C300 38 298 52 300 62Q302 68 308 63C318 51 326 42 334 32ZM354 64C344 80 336 90 332 100Q331 107 338 105C352 100 364 96 376 94Z"/>
+          <path fill="#fff" d="M188 88H310V240H188Z"/><rect x="180" y="76" width="138" height="15" rx="3" fill="#fff"/><path fill="#c9dbdc" d="M188 91H310V97H188Z"/>
+          <g fill="#1f74a8"><rect x="202" y="108" width="40" height="34" rx="3"/><rect x="256" y="108" width="40" height="34" rx="3"/><rect x="202" y="160" width="40" height="34" rx="3"/><path d="M258 159Q258 156 261 156H293Q296 156 296 159V214H258Z"/></g>
+          <path fill="#bfe3ee" d="M206 112H220V138H206ZM224 112H238V138H224ZM260 112H274V138H260ZM278 112H292V138H278ZM206 164H220V190H206ZM224 164H238V190H224Z"/><circle cx="288" cy="190" r="3" fill="#ffe39a"/>
+          <g clip-path="url(#in-front)" class="ln" stroke-width="29"><use href="#g-tail" stroke="#f0913a"/><use href="#g-tail" stroke="#d66d1c" style="stroke-linecap:butt" stroke-dasharray="0 118 12 25 12 25 12 25 12 200"/></g>
+          <use href="#orange" transform="translate(8 94) scale(.962)"/>
+        </svg>
+      </li>
+    </ul>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap">
+      <h2>怎麼訂</h2>
+      <svg class="phone" viewBox="-4 18 216 154" aria-hidden="true">
+        <path fill="#dcb957" d="M62 62H76V82H62ZM126 62H140V82H126Z"/>
+        <path class="ln" stroke="#8a9aa5" stroke-width="13" d="M170 66C196 78 184 104 194 122C200 132 207 128 206 120"/>
+        <path fill="#ffe39a" d="M54 78H148C156 78 161 82 163 90L180 156C182 166 178 172 169 172H33C24 172 20 166 22 156L39 90C41 82 46 78 54 78Z"/>
+        <path fill="#dcb957" d="M22 158C21 167 25 172 33 172H169C177 172 181 167 180 158Z"/>
+        <circle cx="101" cy="122" r="33" fill="#fff"/><circle cx="101" cy="122" r="23" fill="none" stroke="#1e5c55" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 18.06"/><circle cx="101" cy="122" r="10" fill="#f0913a"/>
+        <path class="ln" stroke="#fff" stroke-width="42" d="M48 58C66 40 136 38 158 60"/>
+        <path fill="#8a9aa5" d="M82 25C98 19 122 19 138 25C136 40 126 48 110 48C94 48 84 40 82 25ZM160 39C174 43 182 56 178 68C166 66 156 54 160 39Z"/>
+        <path fill="#fff" d="M66 66H82V92C82 104 66 104 66 92ZM146 70H162V90C162 102 146 102 146 90Z"/>
+        <use href="#gray" transform="rotate(-7 35 60) translate(-2 24) scale(.468)"/>
+      </svg>
+      <div class="how">
+        <p>打電話來訂就好。</p>
+        <p class="number">02-0000-0000</p>
+        <a class="call" href="tel:02-0000-0000"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#handset"/></svg><span>打電話訂房<span class="no">02-0000-0000</span></span></a>
+      </div>
+      <p class="say">打來的時候，先告訴我們<span class="nb">哪天來、</span><span class="nb">住幾晚、</span><span class="nb">幾個人、</span><span class="nb">要哪一種。</span></p>
+    </div>
+  </section>
+
+  <section class="place" id="place">
+    <div class="wrap">
+      <h2>在哪裡</h2>
+      <p class="back">房子後面就是海。</p>
+      <p class="plate"><span class="todo">待補：縣市、鄉鎮</span><span class="big"><span class="todo">○○</span>路 <span class="nb"><b>8</b> 號</span></span></p>
+    </div>
+    <svg class="scene" viewBox="0 0 1200 420" role="img" aria-label="從馬路看過去：8 號的房子，後面就是海">
+      <path class="far" fill="#fff" d="M330 78C330 64 344 58 354 62C358 46 384 44 390 60C404 54 418 64 416 78Z"/>
+      <path fill="#fff" d="M930 58C930 42 946 36 958 41C964 22 994 20 1002 39C1018 33 1034 42 1032 58Z"/>
+      <defs><pattern id="ripple" x="-20" y="150" width="600" height="120" patternUnits="userSpaceOnUse"><path class="ln" stroke="#bfe3ee" stroke-width="4" d="M60 22H112M140 46H180M220 32H282M84 76H148M196 88H236M270 64H312M360 26H392M450 40H486M350 62H376M424 76H472M450 100H478M520 26H560M540 54H580M30 104H76M316 104H352"/></pattern></defs>
+      <path fill="#2e8bbb" d="M-1400 150H2600V300H-1400Z"/><path fill="url(#ripple)" d="M-1400 150H2600V270H-1400Z"/>
+      <g class="far"><path fill="#fff" d="M378 144H420L412 156H388ZM394 142V122L382 138Z"/><path fill="#f0913a" d="M397 142V118L415 138Z"/></g>
+      <path fill="#a5d0ae" d="M-1400 304H2600V354H-1400Z"/>
+      <path fill="#eef5f2" d="M-1400 270H2600V304H-1400Z"/><path fill="#fff" d="M-1400 270H2600V276H-1400Z"/><path fill="#bcd3ca" d="M-1400 298H2600V306H-1400Z"/>
+      <use href="#napcat" transform="translate(338 206) scale(.25)"/>
+      <path fill="#dfe6e2" d="M-1400 352H2600V374H-1400Z"/><path fill="#f4f8f6" d="M-1400 352H2600V357H-1400Z"/>
+      <path fill="#34434d" d="M-1400 374H2600V422H-1400Z"/>
+      <g class="mid">
+        <path stroke="#8fa3ad" stroke-width="5" d="M664 100V70M700 100V70"/><rect x="656" y="44" width="52" height="46" rx="9" fill="#c3d2d9"/><path stroke="#9db0ba" stroke-width="3" d="M656 58H708M656 74H708"/><rect x="670" y="36" width="24" height="9" rx="3" fill="#9db0ba"/>
+        <path fill="#eef5f2" d="M496 46H558V106H496Z"/><rect x="490" y="38" width="74" height="11" rx="3" fill="#fff"/><path fill="#1f74a8" d="M514 62H540V106H514Z"/>
+        <path stroke="#8fa3ad" stroke-width="4" d="M648 104V50"/><path class="ln" stroke="#17324a" stroke-width="2.5" d="M560 56Q604 64 648 54"/>
+        <path fill="url(#quilt)" d="M568 58L604 60V98C594 102 580 94 568 98Z"/><path fill="#ffe39a" d="M610 60L640 57V90C630 94 620 86 610 90Z"/>
+        <path fill="#fff" d="M480 116H720V354H480Z"/><rect x="466" y="100" width="268" height="20" rx="4" fill="#fff"/><path fill="#cfe0df" d="M480 120H720V128H480ZM480 232H720V239H480Z"/>
+        <g fill="#1f74a8"><rect x="502" y="148" width="76" height="60" rx="4"/><rect x="622" y="148" width="76" height="60" rx="4"/><rect x="502" y="262" width="84" height="60" rx="4"/><rect x="614" y="262" width="54" height="92" rx="4"/></g>
+        <path fill="#bfe3ee" d="M508 154H537V202H508ZM543 154H572V202H543ZM628 154H657V202H628ZM663 154H692V202H663ZM508 268H541V316H508ZM547 268H580V316H547ZM624 272H658V302H624Z"/><circle cx="659" cy="318" r="3.5" fill="#ffe39a"/>
+        <path fill="#f0913a" d="M604 248H678L688 266H594Z"/><path fill="#fff" d="M622 248H637L634 266H615ZM652 248H665L672 266H655Z"/>
+        <rect x="678" y="280" width="30" height="21" rx="3" fill="#0b57a4"/><path class="ln" stroke="#fff" stroke-width="2.6" d="M693 290.5a3.3 3.3 0 1 0-.01 0a3.8 3.8 0 1 0 .02 0Z"/>
+        <path fill="#c96a3b" d="M516 354L511 332H547L542 354ZM692 354L688 336H716L712 354Z"/><path fill="#2f7d5b" d="M529 334C518 326 512 314 514 302C526 306 532 318 529 334ZM530 334C530 318 536 306 548 302C550 314 542 328 530 334ZM529 332C524 318 526 304 531 294C537 304 537 320 530 332Z"/><circle cx="702" cy="326" r="15" fill="#2f7d5b"/><circle cx="693" cy="331" r="9" fill="#3f936c"/>
+        <path fill="#f0913a" d="M795 190H805V374H795Z"/><circle cx="800" cy="186" r="37" fill="#f0913a"/><circle cx="800" cy="186" r="29" fill="#d9f0f3"/><path fill="#34434d" d="M774 199A29 29 0 0 0 826 199Q800 188 774 199Z"/><path class="ln" stroke="#ffe39a" stroke-width="2.5" d="M800 196V201M800 206V211"/><path class="ln" stroke="#fff" stroke-width="5" d="M783 177A20 20 0 0 1 796 168"/>
+      </g>
+    </svg>
+  </section>
+</main>
+
+<footer class="road">
+  <div class="stripe"></div>
+  <div class="wrap"><p><strong>貓睡午覺</strong></p><p>民宿登記證編號 <span class="todo">待補</span></p></div>
+</footer>
+
+<a class="call float" href="tel:02-0000-0000"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#handset"/></svg>打電話訂房</a>
+
+<script>
+// 手機：往下滑、看不到「打電話訂房」的時候，同一顆按鈕會浮在畫面下面
+(function(){
+  var float=document.querySelector('.float'),first=document.querySelector('.jump .call'),big=document.querySelector('.how .call');
+  function check(){
+    var a=first.getBoundingClientRect(),b=big.getBoundingClientRect();
+    var bigInView=b.bottom>0&&b.top<window.innerHeight-50;
+    float.classList.toggle('on',a.bottom<0&&!bigInView);
+  }
+  window.addEventListener('scroll',check,{passive:true});
+  window.addEventListener('resize',check);
+  check();
+})();
+
+// 點一下窗台上的貓，牠會睜開一隻眼，再睡回去
+(function(){
+  var cat=document.querySelector('.cat'),t;
+  cat.addEventListener('click',function(){
+    cat.classList.add('peek');clearTimeout(t);
+    t=setTimeout(function(){cat.classList.remove('peek')},1100);
+  });
+})();
+</script>
+</body>
+</html>

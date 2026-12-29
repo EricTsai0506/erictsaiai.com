@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#C2DBCE">
+<meta name="format-detection" content="telephone=no">
+<title>慢慢剪｜麵包店樓上的理髮店</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="慢慢剪理髮店在 2 樓，樓下是麵包店，樓梯在麵包店右邊。早上 10:00 到晚上 8:00，星期二休息。剪髮 500 元、洗髮 250 元、燙髮 2,500 元起。電話預約 02-0000-0000。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232B4593'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M11 5l8.5 16M21 5l-8.5 16'/%3E%3Ccircle cx='10' cy='24' r='3.4'/%3E%3Ccircle cx='22' cy='24' r='3.4'/%3E%3C/g%3E%3C/svg%3E">
+
+<!--
+  還沒填的資料有 2 格，在這個檔案裡搜尋「待補」就找得到：
+    1. 縣市和區
+    2. 街名（○○街）
+
+  要換電話時，把這兩種寫法全部換掉：02-0000-0000 和 tel:0200000000
+-->
+
+<style>
+:root{
+  color-scheme:only light;
+  --tile:#C2DBCE; --ink:#1E2C40; --indigo:#2B4593; --butter:#FAE1A0; --room:#FDEFC3; --paper:#F8FBF9;
+  --blank:#A90F48; --blank-line:#D8306C; --blank-bg:#FFE8F0;
+  --gutter:clamp(18px,5.2vw,4.5rem);
+  --sans:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 1.0625rem/1.75 var(--sans);color:var(--ink);background:var(--paper)}
+ul,ol{list-style:none}
+i{font-style:normal}
+b,h2,h3{font-weight:700}
+.nb{display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 還沒填的資料：整頁只有這裡用粉紅色虛線 */
+.blank{
+  display:inline-block;padding:.1em .5em;margin:.12em .18em .12em 0;
+  background:var(--blank-bg);color:var(--blank);
+  border:2px dashed var(--blank-line);border-radius:4px;
+  font-size:.68em;font-weight:700;line-height:1.5;vertical-align:.14em;white-space:nowrap;
+}
+
+/* 街景 */
+.front{position:relative;overflow:hidden;background:var(--tile)}
+.front svg{display:block;width:100%;height:auto;overflow:visible}
+.front figcaption{position:absolute;right:12px;bottom:2px;font-size:.75rem;line-height:1.6}
+.front text{font-family:var(--sans);font-weight:700;text-anchor:middle}
+.ink{stroke:var(--ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.line{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.zi{fill:none;stroke:var(--indigo);stroke-width:7.4;stroke-linejoin:round;stroke-linecap:round}
+
+/* 各區塊 */
+.band{padding:clamp(34px,9vw,3.75rem) var(--gutter)}
+.band>*{max-width:40rem}
+h2{font-size:1.3125rem;line-height:1.4;color:var(--indigo);letter-spacing:.04em}
+
+.lead{font-size:clamp(22px,7.6vw,2.625rem);font-weight:700;line-height:1.4;letter-spacing:.01em}
+.where h2{margin-top:1.625rem}
+address{margin-top:2px;font-style:normal;font-weight:700;font-size:clamp(20px,6.6vw,2rem);line-height:1.65}
+.btn{
+  display:inline-block;margin-top:1.375rem;padding:.75rem 1.875rem;border-radius:4px;
+  background:var(--indigo);color:#fff;text-decoration:none;font-weight:700;font-size:1.1875rem;
+}
+.btn:hover{background:#1F3578}
+.way{margin-top:.375rem;font-size:1.1875rem;font-weight:700}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+.hours{background:var(--butter)}
+.time{margin-top:4px;font-size:clamp(22px,7.4vw,2.5rem);font-weight:700;line-height:1.4}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:2.5rem;max-width:28.75rem}
+.week li{position:relative;text-align:center}
+.week b{
+  display:grid;place-items:center;width:min(2.4375rem,92%);aspect-ratio:1;margin:auto;border-radius:50%;
+  background:#fff;font-size:1.125rem;line-height:1;
+}
+.week .off b{background:var(--ink);color:#fff}
+.week i,.week .today::before{display:block;font-size:1rem;font-weight:700;line-height:1.4}
+.week i{margin-top:.375rem}
+.week .today::before{content:"今天";position:absolute;left:0;right:0;bottom:100%;margin-bottom:.375rem}
+.week .today b{box-shadow:0 0 0 2px var(--butter),0 0 0 5px var(--indigo)}
+
+.menu{
+  overflow:hidden;background-color:var(--tile);background-size:21vw;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84' width='84' height='84'%3E%3Cpath fill='%23C2DBCE' d='M0 0h84v84H0z'/%3E%3Cpath fill='%23B5D2C3' d='M14 14h14v14H14zM56 28h14v14H56zM28 56h14v14H28zM70 70h14v14H70z'/%3E%3Cpath fill='%23CDE2D7' d='M42 0h14v14H42zM0 42h14v14H0zM56 56h14v14H56z'/%3E%3Cpath fill='none' stroke='%23D4E6DC' stroke-width='1.6' d='M0 0H84M0 14H84M0 28H84M0 42H84M0 56H84M0 70H84M0 0V84M14 0V84M28 0V84M42 0V84M56 0V84M70 0V84'/%3E%3C/svg%3E");
+}
+.signs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(9px,2.6vw,1.25rem);margin-top:1.125rem;padding-top:23px}
+.signs::before{content:"";position:absolute;top:0;left:-100vw;right:-100vw;height:5px;background:var(--ink)}
+.signs li{position:relative;background:#fff;border:3px solid var(--ink);border-radius:4px;text-align:center}
+.signs li::before,.signs li::after{content:"";position:absolute;top:-22px;width:4px;height:20px;background:var(--ink)}
+.signs li::before{left:20%}
+.signs li::after{right:20%}
+.signs svg{display:block;width:100%;height:auto;background:var(--room);border-bottom:3px solid var(--ink)}
+.signs h3{
+  writing-mode:vertical-rl;margin:.875rem auto .625rem;color:var(--indigo);
+  font-size:min(11.4vw,3.75rem);line-height:1;letter-spacing:.08em;
+}
+.price{padding-bottom:.75rem;font-size:min(4.6vw,1.25rem);font-weight:700;line-height:1.4;white-space:nowrap}
+.price b{display:block;font-size:min(7.6vw,2.625rem);line-height:1.15}
+.note{margin-top:1.125rem;font-weight:700}
+
+.book{background:var(--indigo);color:#fff}
+.book h2{color:#fff}
+.how{margin-top:.25rem}
+.tel{
+  display:inline-block;margin:.25rem 0 .5rem;color:#fff;text-decoration:none;white-space:nowrap;
+  font-size:clamp(32px,12vw,4rem);font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums;
+}
+.book a:focus-visible{outline-color:#fff}
+
+/* 手機和平板：打電話的按鈕跟在畫面最下面，捲到底就停在「怎麼訂」下方 */
+.callbar{
+  position:sticky;bottom:0;z-index:2;background:var(--indigo);
+  padding:.625rem var(--gutter) calc(.625rem + env(safe-area-inset-bottom));
+}
+.call{
+  display:flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.5rem;border-radius:4px;
+  background:#F9BE46;color:var(--ink);text-decoration:none;font-size:1.375rem;font-weight:700;line-height:1.3;
+}
+.call:active{background:#EBA92B}
+.call:focus-visible{outline-color:#fff}
+.call svg{width:1.875rem;height:auto}
+@media (max-width:959px){
+  .where .btn{display:none}
+  .book{padding-bottom:1.25rem}
+}
+
+/* 剪刀慢慢開合 */
+.blade{transform-origin:0 0;animation:snip 5s ease-in-out infinite}
+.blade.b{animation-name:snip-b}
+@keyframes snip{0%,30%,60%,100%{transform:rotate(11deg)}15%,45%{transform:rotate(2deg)}}
+@keyframes snip-b{0%,30%,60%,100%{transform:rotate(-11deg)}15%,45%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blade,.blade.b{animation:none}
+  .blade{transform:rotate(11deg)}
+  .blade.b{transform:rotate(-11deg)}
+}
+
+/* 平板：街景置中 */
+@media (min-width:600px) and (max-width:959px){
+  .front{height:620px}
+  .front svg{height:100%}
+  .menu{background-size:95px}
+}
+/* 電腦：街景固定在左邊，右邊捲動 */
+@media (min-width:960px){
+  html{font-size:clamp(100%,1.05vw,137.5%)}
+  body{display:grid;grid-template-columns:min(46vw,73vh) 1fr}
+  .front{position:sticky;top:0;height:100vh}
+  .front svg{height:100%}
+  main{display:flex;flex-direction:column;min-height:100vh}
+  .lead{font-size:clamp(28px,3.1vw,2.625rem)}
+  .time{font-size:clamp(26px,3vw,2.5rem)}
+  .menu{background-size:calc(.21*min(46vw,73vh))}
+  .book{flex:1}
+  .callbar{display:none}
+}
+</style>
+</head>
+<body>
+<div id="demo" style="all:initial;display:block;grid-column:1/-1;box-sizing:border-box;width:100%;padding:9px 16px 10px;background:#0b2533;color:#fff;font:16px/1.6 system-ui,'PingFang TC','Microsoft JhengHei',sans-serif;text-align:center">示範網頁：店是編的，電話打不通。<a href="../posts/one-page-website-with-ai" style="all:initial;display:inline-block;font:inherit;color:#ffc662;text-decoration:underline;cursor:pointer">看它怎麼做出來的</a></div>
+
+<figure class="front">
+  <h1 class="sr">慢慢剪</h1>
+  <svg viewBox="0 0 400 548" preserveAspectRatio="xMidYMax meet" role="img" aria-label="插圖：一棟街屋，1 樓左邊是麵包店，右邊是上樓的樓梯，2 樓窗戶裡有人在剪頭髮，旁邊掛著直式招牌，寫著慢慢剪、2 樓。">
+    <defs>
+      <pattern id="tile" width="84" height="84" patternUnits="userSpaceOnUse">
+        <rect width="84" height="84" fill="#C2DBCE"/>
+        <path fill="#B5D2C3" d="M14 14h14v14H14zM56 28h14v14H56zM28 56h14v14H28zM70 70h14v14H70z"/>
+        <path fill="#CDE2D7" d="M42 0h14v14H42zM0 42h14v14H0zM56 56h14v14H56z"/>
+        <path fill="none" stroke="#D4E6DC" stroke-width="1.6" d="M0 0H84M0 14H84M0 28H84M0 42H84M0 56H84M0 70H84M0 0V84M14 0V84M28 0V84M42 0V84M56 0V84M70 0V84"/>
+      </pattern>
+      <clipPath id="glass"><rect x="38" y="58" width="212" height="244"/></clipPath>
+
+      <!-- 招牌字：慢 -->
+      <symbol id="zi-man" viewBox="0 0 100 100" overflow="visible">
+        <g class="zi">
+          <path d="M17 7V95M6 31C7 39 6 45 3 51M28 28C31 33 32 37 33 42"/>
+          <path d="M47 7H89V31H47ZM47 19H89"/>
+          <path d="M41 43H95V61H41ZM59 43V61M77 43V61"/>
+          <path d="M46 73H87C80 86 64 94 41 97M55 75C64 88 78 95 97 97"/>
+        </g>
+      </symbol>
+      <!-- 招牌字：剪 -->
+      <symbol id="zi-jian" viewBox="0 0 100 100" overflow="visible">
+        <g class="zi">
+          <path d="M33 3L40 12M67 3L60 12M5 20H95"/>
+          <path d="M21 31V52C21 58 19 62 15 66M21 31H48V59C48 63 46 65 40 65M21 42H48M21 53H48"/>
+          <path d="M65 33V53M85 30V59C85 64 82 65 75 65"/>
+          <path d="M14 76H85C84 86 82 91 80 94C78 98 74 98 65 97M50 76C46 87 34 94 13 98"/>
+        </g>
+      </symbol>
+
+      <!-- 同一位客人的臉，整頁共用 -->
+      <g id="face">
+        <circle class="ink" cx="-26" cy="4" r="6" fill="#F4CBA8"/>
+        <circle class="ink" cx="26" cy="4" r="6" fill="#F4CBA8"/>
+        <path class="ink" fill="#F4CBA8" d="M-26 -4C-26 -23 -14 -29 0 -29C14 -29 26 -23 26 -4C26 18 14 29 0 29C-14 29 -26 18 -26 -4Z"/>
+        <circle cx="-17" cy="13" r="4.6" fill="#EE9F86"/><circle cx="17" cy="13" r="4.6" fill="#EE9F86"/>
+        <path class="line" d="M-16 4q5 5 10 0M6 4q5 5 10 0M-5 15q5 4.5 10 0"/>
+      </g>
+
+      <!-- 剪刀的一半：刀尖朝左，轉軸在 0,0 -->
+      <g id="half">
+        <path d="M2 2L13 7" stroke="#2B4593" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="20" cy="10" r="6.5" fill="none" stroke="#2B4593" stroke-width="4.6"/>
+        <path fill="#fff" stroke="#1E2C40" stroke-width="2.2" stroke-linejoin="round" d="M3 -2L-29 -.5C-28 2 -25 4 -21 4.5L3 5.5Z"/>
+      </g>
+
+      <!-- 麵包，底部對齊 y=0 -->
+      <g id="bolo">
+        <path class="ink" fill="#F2BC5C" d="M-17 0C-21 -5 -19 -21 0 -21C19 -21 21 -5 17 0Z"/>
+        <path fill="none" stroke="#8C5430" stroke-width="2" stroke-linecap="round" d="M-11 -14L3 -3M-2 -18L13 -6M11 -14L-3 -3M2 -18L-13 -6"/>
+      </g>
+      <g id="croissant">
+        <path class="ink" fill="#DB9747" d="M-22 0C-24 -13 -12 -21 0 -21C12 -21 24 -13 22 0C17 2 13 0 11 -4C6 -8 -6 -8 -11 -4C-13 0 -17 2 -22 0Z"/>
+        <path fill="none" stroke="#8C5430" stroke-width="2.2" stroke-linecap="round" d="M-13 -16L-8 -8M0 -19V-9M13 -16L8 -8"/>
+      </g>
+      <g id="scallion">
+        <path class="ink" fill="#F2BC5C" d="M-19 0C-23 -6 -19 -18 0 -18C19 -18 23 -6 19 0Z"/>
+        <path fill="none" stroke="#3F8A5C" stroke-width="3" stroke-linecap="round" d="M-12 -7l3 -3M-5 -12l4 1M5 -11l3 -2M-3 -5l4 -1M7 -5l4 -2"/>
+      </g>
+
+      <!-- 燙髮捲 -->
+      <g id="rod">
+        <rect class="ink" x="-13" y="-6.5" width="26" height="13" rx="5"/>
+        <path d="M-7 -6V6M7 -6V6" stroke="#1E2C40" stroke-width="2"/>
+      </g>
+    </defs>
+
+    <!-- 2 樓的牆 -->
+    <rect x="-1400" y="-1400" width="3200" height="1770" fill="url(#tile)"/>
+
+    <!-- 窗 -->
+    <rect x="35" y="57" width="232" height="266" rx="4" fill="#1E2C40" opacity=".13"/>
+    <rect class="ink" x="28" y="48" width="232" height="264" rx="4" fill="#fff"/>
+    <g clip-path="url(#glass)">
+      <rect x="38" y="58" width="212" height="244" fill="#FDEFC3"/>
+      <!-- 層架 -->
+      <path class="ink" fill="#CFE0F7" d="M50 100h12v26H50zM68 108h12v18H68z"/>
+      <path class="ink" fill="#fff" d="M53 92h6v8h-6z"/>
+      <path class="line" d="M38 127H92"/>
+      <!-- 吊燈 -->
+      <path class="line" d="M218 58V84"/>
+      <path class="ink" fill="#2B4593" d="M198 106C198 92 206 84 218 84C230 84 238 92 238 106Z"/>
+
+      <!-- 設計師 -->
+      <path class="ink" fill="#fff" d="M92 250C92 190 104 164 132 157H156C184 164 196 190 196 250Z"/>
+      <path class="ink" fill="#2B4593" d="M121 176H167L172 250H116Z"/>
+      <path d="M126 176L133 158M162 176L155 158" stroke="#2B4593" stroke-width="6"/>
+      <path class="ink" fill="#F4CBA8" d="M134 140V158C138 166 150 166 154 158V140Z"/>
+      <g transform="translate(0 7)">
+        <ellipse class="ink" cx="144" cy="114" rx="23" ry="26" fill="#F4CBA8"/>
+        <path class="ink" fill="#1E2C40" d="M120 117C113 85 128 77 145 77C165 77 176 89 168 117C167 109 164 102 159 98C148 104 135 103 129 98C124 103 121 110 120 117Z"/>
+        <path class="line" d="M130 118q5 4 10 0M148 118q5 4 10 0M139 129q5 4 10 0"/>
+      </g>
+
+      <!-- 客人 -->
+      <path class="ink" fill="#7A4629" d="M107 241C101 192 116 171 144 171C172 171 187 192 181 241Z"/>
+      <path class="ink" fill="#A9C0EA" d="M62 306C64 268 96 252 126 247H162C192 252 224 268 226 306Z"/>
+      <path class="line" d="M106 272C102 284 101 294 101 304M184 280C187 289 187 296 187 304"/>
+      <path class="ink" fill="#7A4629" d="M160 222C161 246 158 262 163 279C170 284 181 281 185 273C189 258 184 246 182 222Z"/>
+      <path d="M170 246C170 258 169 266 171 274M177 246C179 256 179 262 178 269" fill="none" stroke="#5A3019" stroke-width="2.2" stroke-linecap="round"/>
+      <use href="#face" transform="translate(144 214)"/>
+      <path class="ink" fill="#7A4629" d="M116 214C114 188 126 178 144 178C162 178 174 188 172 214C166 208 160 200 157 192C148 202 130 206 116 214Z"/>
+
+      <!-- 手和工具 -->
+      <path d="M110 182C92 192 74 206 76 217C78 226 94 218 107 208" fill="none" stroke="#1E2C40" stroke-width="21" stroke-linecap="round"/>
+      <path d="M110 182C92 192 74 206 76 217C78 226 94 218 107 208" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+      <path d="M178 182C200 192 220 210 219 224C218 236 210 240 204 242" fill="none" stroke="#1E2C40" stroke-width="21" stroke-linecap="round"/>
+      <path d="M178 182C200 192 220 210 219 224C218 236 210 240 204 242" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+      <g transform="translate(122 189) rotate(-27)">
+        <path d="M-13 3V11M-7 3V11M-1 3V11M5 3V11M11 3V11M17 3V11" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+        <rect class="ink" x="-24" y="-5" width="46" height="9" rx="3" fill="#fff"/>
+      </g>
+      <circle class="ink" cx="104" cy="205" r="9" fill="#F4CBA8"/>
+      <circle class="ink" cx="207" cy="243" r="9" fill="#F4CBA8"/>
+      <g transform="translate(188 243)">
+        <g class="blade" transform="rotate(11)"><use href="#half"/></g>
+        <g class="blade b" transform="rotate(-11)"><use href="#half" transform="scale(1 -1)"/></g>
+        <circle r="2.6" fill="#1E2C40"/>
+      </g>
+      <path d="M150 287q5 3 9 -1M196 284q4 -4 8 -1M172 296q4 3 9 1M131 292q4 -3 8 0" fill="none" stroke="#7A4629" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path class="ink" fill="#fff" d="M20 311h248v13H20z"/>
+
+    <!-- 直式招牌 -->
+    <g transform="translate(284 24)">
+      <path d="M-14 58H0M-14 262H0" stroke="#1E2C40" stroke-width="6"/>
+      <rect x="8" y="10" width="96" height="322" rx="4" fill="#1E2C40" opacity=".13"/>
+      <rect class="ink" width="96" height="322" rx="4" fill="#fff"/>
+      <path fill="#2B4593" d="M1.5 1.5H94.5V34H1.5ZM1.5 288H94.5V320.5H1.5Z"/>
+      <text x="49.5" y="24" font-size="18" letter-spacing="3" fill="#fff">理髮店</text>
+      <use href="#zi-man" x="12" y="45" width="72" height="72"/>
+      <use href="#zi-man" x="12" y="125" width="72" height="72"/>
+      <use href="#zi-jian" x="12" y="207" width="72" height="72"/>
+      <text x="48" y="311" font-size="19" fill="#fff">2 樓</text>
+    </g>
+
+    <!-- 1 樓：左邊麵包店，右邊樓梯 -->
+    <rect x="-1400" y="366" width="3200" height="160" fill="#EFD3A2"/>
+    <path d="M-1400 366H1800" stroke="#1E2C40" stroke-width="3"/>
+    <path fill="#fff" d="M-1400 354H1800V366H-1400Z"/>
+    <path d="M-1400 354H1800" stroke="#1E2C40" stroke-width="3"/>
+    <rect x="-1400" y="522" width="3200" height="30" fill="#C6D1D5"/>
+    <path d="M-1400 522H1800" stroke="#1E2C40" stroke-width="3"/>
+
+    <!-- 麵包店的櫥窗 -->
+    <rect class="ink" x="26" y="410" width="156" height="98" fill="#FFF8E4"/>
+    <path class="line" d="M26 468H182"/>
+    <use href="#bolo" x="54" y="467"/>
+    <use href="#croissant" x="104" y="467"/>
+    <use href="#scallion" x="154" y="467"/>
+    <path class="ink" fill="#DB9747" d="M40 507V489C33 486 35 475 45 475H84C94 475 96 486 89 489V507Z"/>
+    <path class="ink" fill="#FDEFC3" d="M66 507V489C59 486 61 475 71 475H84C94 475 96 486 89 489V507Z"/>
+    <g class="ink">
+      <rect x="109" y="494" width="58" height="13" rx="6.5" fill="#DB9747"/>
+      <rect x="115" y="481" width="54" height="13" rx="6.5" fill="#F2BC5C"/>
+    </g>
+    <path d="M120 503l6 -6M132 503l6 -6M144 503l6 -6M156 503l4 -5M126 490l6 -6M138 490l6 -6M150 490l6 -6" fill="none" stroke="#8C5430" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- 麵包店的門 -->
+    <rect class="ink" x="194" y="410" width="66" height="112" fill="#8C5430"/>
+    <rect class="ink" x="203" y="418" width="48" height="78" fill="#DCEAF0"/>
+    <use href="#croissant" transform="translate(222 464) scale(.7)"/>
+    <path d="M245 452V476" stroke="#1E2C40" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- 雨棚 -->
+    <g class="ink">
+      <path fill="#DB9747" d="M16 372h42v40a21 13 0 0 1-42 0zM100 372h42v40a21 13 0 0 1-42 0zM184 372h42v40a21 13 0 0 1-42 0z"/>
+      <path fill="#fff" d="M58 372h42v40a21 13 0 0 1-42 0zM142 372h42v40a21 13 0 0 1-42 0zM226 372h42v40a21 13 0 0 1-42 0z"/>
+    </g>
+    <rect class="ink" x="86" y="378" width="112" height="30" rx="3" fill="#fff"/>
+    <text x="144" y="400" font-size="20" letter-spacing="4" fill="#1E2C40">麵包店</text>
+
+    <!-- 樓梯，在招牌正下方 -->
+    <g transform="translate(284 372)">
+      <rect class="ink" width="96" height="150" fill="#2B4593"/>
+      <text x="39" y="23" font-size="19" letter-spacing="2" fill="#fff">樓梯</text>
+      <path d="M76 24V9M69 15L76 8L83 15" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path fill="#B5D2C3" d="M10 32H86V150H10Z"/>
+      <path fill="#FDEFC3" d="M28 32H68V68H28Z"/>
+      <path class="line" d="M28 32V68M68 32V68"/>
+      <g fill="#fff" stroke="#1E2C40" stroke-width="2.4" stroke-linejoin="round">
+        <path d="M28 66H68V76H28Z"/>
+        <path d="M25 75H71V86H25Z"/>
+        <path d="M22 85H74V97H22Z"/>
+        <path d="M19 96H77V109H19Z"/>
+        <path d="M16 108H80V122H16Z"/>
+        <path d="M13 121H83V136H13Z"/>
+        <path d="M10 135H86V150H10Z"/>
+      </g>
+      <path class="ink" fill="none" d="M10 150V32H86V150"/>
+    </g>
+  </svg>
+  <figcaption>示意圖</figcaption>
+</figure>
+
+<main>
+  <section class="band where" aria-labelledby="h-where">
+    <p class="lead"><span class="nb">第一次來，</span><span class="nb">先找麵包店，</span><br><span class="nb">我們就在它樓上。</span></p>
+    <h2 id="h-where">地址</h2>
+    <address>
+      <span class="blank">待補：縣市和區</span><br>
+      <span class="blank">待補：街名</span>街 25 號 2 樓
+    </address>
+    <p class="way">樓梯在麵包店右邊。</p>
+    <a class="btn" href="#book">怎麼訂</a>
+  </section>
+
+  <section class="band hours" aria-labelledby="h-hours">
+    <h2 id="h-hours">營業時間</h2>
+    <p class="time">早上 10:00 到晚上 8:00</p>
+    <p>星期二休息，其他六天都開。</p>
+    <ol class="week">
+      <li data-d="Mon"><b><span class="sr">星期</span>一</b></li>
+      <li data-d="Tue" class="off"><b><span class="sr">星期</span>二</b><i>休息</i></li>
+      <li data-d="Wed"><b><span class="sr">星期</span>三</b></li>
+      <li data-d="Thu"><b><span class="sr">星期</span>四</b></li>
+      <li data-d="Fri"><b><span class="sr">星期</span>五</b></li>
+      <li data-d="Sat"><b><span class="sr">星期</span>六</b></li>
+      <li data-d="Sun"><b><span class="sr">星期</span>日</b></li>
+    </ol>
+  </section>
+
+  <section class="band menu" aria-labelledby="h-menu">
+    <h2 id="h-menu">三樣招牌</h2>
+    <ul class="signs">
+      <li>
+        <svg viewBox="-60 -56 120 116" aria-hidden="true">
+          <g transform="translate(-14 0)">
+            <path class="ink" fill="#7A4629" d="M-37 27C-43 -18 -28 -44 0 -44C28 -44 43 -18 37 27Z"/>
+            <path class="ink" fill="#A9C0EA" d="M-54 64C-52 45 -34 37 -14 32H14C34 37 52 45 54 64Z"/>
+            <path class="ink" fill="#7A4629" d="M16 8C17 30 14 46 17 70H42C45 46 40 30 38 8Z"/>
+            <path d="M25 38C24 46 24 54 25 62M33 38C35 46 35 54 34 62" fill="none" stroke="#5A3019" stroke-width="2.2" stroke-linecap="round"/>
+            <use href="#face"/>
+            <path class="ink" fill="#7A4629" d="M-28 0C-31 -27 -18 -37 0 -37C18 -37 31 -27 28 0C22 -5 16 -13 13 -22C4 -12 -13 -8 -28 0Z"/>
+          </g>
+          <g transform="translate(29 30) scale(.95)">
+            <use href="#half" transform="rotate(12)"/>
+            <use href="#half" transform="rotate(-12) scale(1 -1)"/>
+            <circle r="2.6" fill="#1E2C40"/>
+          </g>
+          <path d="M-26 52q4 3 8 0M-10 45q4 -3 7 0" fill="none" stroke="#7A4629" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h3>剪髮</h3>
+        <p class="price"><b>500</b>元</p>
+      </li>
+      <li>
+        <svg viewBox="-60 -56 120 116" aria-hidden="true">
+          <path class="ink" fill="#A9C0EA" d="M-54 64C-52 45 -34 37 -14 32H14C34 37 52 45 54 64Z"/>
+          <use href="#face"/>
+          <g fill="#fff">
+            <g stroke="#1E2C40" stroke-width="6">
+              <circle cx="-27" cy="-14" r="10"/><circle cx="-20" cy="-29" r="12"/><circle cx="-3" cy="-38" r="13"/><circle cx="15" cy="-32" r="12"/><circle cx="27" cy="-17" r="10"/><circle cx="-31" cy="-1" r="6"/><circle cx="31" cy="-4" r="6"/><circle cx="10" cy="-19" r="8"/><circle cx="-8" cy="-19" r="9"/>
+            </g>
+            <circle cx="-27" cy="-14" r="10"/><circle cx="-20" cy="-29" r="12"/><circle cx="-3" cy="-38" r="13"/><circle cx="15" cy="-32" r="12"/><circle cx="27" cy="-17" r="10"/><circle cx="-31" cy="-1" r="6"/><circle cx="31" cy="-4" r="6"/><circle cx="10" cy="-19" r="8"/><circle cx="-8" cy="-19" r="9"/>
+          </g>
+          <path class="line" d="M-26 -31q1 -6 7 -7M17 -39q6 1 7 7M-33 -15q0 -4 4 -6"/>
+          <g class="ink" fill="#fff"><circle cx="-47" cy="-30" r="5"/><circle cx="46" cy="-36" r="6.5"/><circle cx="50" cy="-16" r="3.5"/><circle cx="-49" cy="-10" r="3"/></g>
+        </svg>
+        <h3>洗髮</h3>
+        <p class="price"><b>250</b>元</p>
+      </li>
+      <li>
+        <svg viewBox="-60 -56 120 116" aria-hidden="true">
+          <path class="ink" fill="#7A4629" d="M-34 18C-42 -18 -28 -42 0 -42C28 -42 42 -18 34 18Z"/>
+          <path class="ink" fill="#A9C0EA" d="M-54 64C-52 45 -34 37 -14 32H14C34 37 52 45 54 64Z"/>
+          <use href="#face"/>
+          <path class="ink" fill="#7A4629" d="M-28 -2C-31 -27 -18 -36 0 -36C18 -36 31 -27 28 -2C20 -12 10 -15 0 -15C-10 -15 -20 -12 -28 -2Z"/>
+          <use href="#rod" fill="#F2BC5C" transform="translate(-38 12) rotate(-84)"/>
+          <use href="#rod" fill="#8FC3A8" transform="translate(38 12) rotate(84)"/>
+          <use href="#rod" fill="#8FC3A8" transform="translate(-35 -15) rotate(-66)"/>
+          <use href="#rod" fill="#F2BC5C" transform="translate(35 -15) rotate(66)"/>
+          <use href="#rod" fill="#7FA0DF" transform="translate(-20 -36) rotate(-34)"/>
+          <use href="#rod" fill="#7FA0DF" transform="translate(20 -36) rotate(34)"/>
+          <use href="#rod" fill="#F2BC5C" transform="translate(0 -44)"/>
+          <use href="#rod" fill="#8FC3A8" transform="translate(0 -26)"/>
+        </svg>
+        <h3>燙髮</h3>
+        <p class="price"><b>2,500</b>元起</p>
+      </li>
+    </ul>
+    <p class="note">燙髮看頭髮長短，2,500 元起。</p>
+  </section>
+
+  <section class="band book" id="book" aria-labelledby="h-book">
+    <h2 id="h-book">怎麼訂</h2>
+    <p class="how">打電話來預約就好。</p>
+    <a class="tel" href="tel:0200000000">02-0000-0000</a>
+    <p>星期二休息，請選其他天。</p>
+  </section>
+</main>
+
+<p class="callbar">
+  <a class="call" href="tel:0200000000">
+    <svg viewBox="0 0 32 26" aria-hidden="true">
+      <path fill="#1E2C40" d="M10 10H22L28 23Q28.5 25.5 26 25.5H6Q3.5 25.5 4 23Z"/>
+      <path fill="#1E2C40" d="M1.5 9.5C1.5 -1 30.5 -1 30.5 9.5V11Q30.5 12.5 29 12.5H24Q22.5 12.5 22.5 11V8.5C19 7 13 7 9.5 8.5V11Q9.5 12.5 8 12.5H3Q1.5 12.5 1.5 11Z"/>
+      <circle cx="16" cy="17.5" r="4.2" fill="#F9BE46"/>
+    </svg>打電話預約</a>
+</p>
+
+<script>
+/* 在星期列標出「今天」（一律用台灣時間） */
+(function(){
+  var day=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',weekday:'short'}).format(new Date());
+  var li=document.querySelector('.week [data-d="'+day+'"]');
+  if(li){li.classList.add('today');li.setAttribute('aria-current','date');}
+})();
+</script>
+</body>
+</html>
