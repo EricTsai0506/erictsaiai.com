@@ -1,10 +1,11 @@
 # erictsaiai.com
 
-Eric Tsai 的個人網站：教人如何應用 AI。用白話整理 GitHub 熱門工具，另有每週市場週報。
+Eric Tsai 的個人網站：教人如何應用 AI。用白話整理 GitHub 熱門工具，另有市場日報和週報。
 
 - 首頁：`index.html`
 - 新手頁：`start.html`（三站、練習用的假指令視窗、常見的詞、挑第一個工具）
 - 文章：`posts/`
+- 市場日報：`posts/market-daily-日期.html`，有新的收盤才有一篇，首頁的「市場報告」只放最新一篇。封面照當天的漲跌自動畫
 - 樣式：`style.css`（全站共用）、`assets/site.js`（複製按鈕、點店家、傳到電腦、練習視窗、目錄）
 - 圖：`assets/covers/`（文章封面）、`assets/share/`（分享用的圖）、`assets/video/`（影片封面）、`assets/tools/`、`assets/steps/`
 - 影片：YouTube「小白AI日常」的長影片。`_redirects` 是影片說明欄用的短網址，`/v/作者-專案` 會轉到那一篇，還沒寫的先到教學文章清單。由 Cloudflare 讀，新增文章時多加一行
