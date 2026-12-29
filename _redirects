@@ -1,4 +1,5 @@
 # 影片說明欄的短網址 → 文章。這個檔由 art/build.py 產生
 /v/thysrael-horizon /posts/horizon-ai-news-radar 302
 /v/openai-whisper /posts/whisper-speech-to-text 302
+/v/opendatalab-mineru /posts/mineru-pdf-to-markdown 302
 /v/* /#posts 302

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MinerU：PDF 先轉乾淨，再拿去問 AI｜Eric Tsai AI</title>
+<meta name="description" content="用免費的 MinerU 把 PDF、掃描檔和 Office 檔轉成 AI 好讀的 Markdown 文字檔。先用線上版試，再裝到自己的電腦，附 Windows 安裝步驟、提問範例、注意事項和影片。">
+<meta name="theme-color" content="#06161f">
+<link rel="canonical" href="https://erictsaiai.com/posts/mineru-pdf-to-markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eric Tsai AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="MinerU：PDF 先轉乾淨，再拿去問 AI">
+<meta property="og:description" content="用免費的 MinerU 把 PDF、掃描檔和 Office 檔轉成 AI 好讀的 Markdown 文字檔。先用線上版試，再裝到自己的電腦，附 Windows 安裝步驟、提問範例、注意事項和影片。">
+<meta property="og:url" content="https://erictsaiai.com/posts/mineru-pdf-to-markdown">
+<meta property="og:image" content="https://erictsaiai.com/assets/share/mineru.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="../style.css?v=5">
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <a class="logo" href="../"><img src="../assets/logo.svg" width="38" height="38" alt="">Eric Tsai AI</a>
+  <nav>
+    <a href="../">首頁</a>
+    <a href="../#posts" aria-current="true">教學文章</a>
+    <a href="../#market">市場週報</a>
+  </nav>
+</header>
+<main id="main">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-29">2026-12-29</time> · 約 5 分鐘讀完 · <a href="#video">影片 10:28</a></p>
+      <h1><span>MinerU：</span><span>PDF 先轉乾淨，</span><span>再拿去問 AI</span></h1>
+      <p class="lead">表格擠成一團、掃描檔選不到字，AI 就容易答錯。先花一分鐘把檔案整理好。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>免費</dd></div>
+        <div><dt>準備</dt><dd>瀏覽器就能試；裝在電腦上，沒有顯示卡也能跑</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
+    </div>
+    <p class="poster"><img src="../assets/covers/mineru.svg" width="1200" height="675" alt="書桌上，一疊皺掉、歪斜的文件送進紅色的整理機，另一邊出來一張排得整整齊齊、有標題和表格的紙"></p>
+  </div>
+  <div class="pavement"></div>
+</header>
+<div class="wrap cols">
+<nav class="toc" aria-label="這篇的段落">
+<ol>
+<li><a href="#video">影片教學</a></li>
+<li><a href="#what">這是什麼</a></li>
+<li><a href="#who">適合誰</a></li>
+<li><a href="#install">怎麼裝</a></li>
+<li><a href="#use">實際怎麼用</a></li>
+<li><a href="#care">要注意什麼</a></li>
+<li><a href="#say">一句話結論</a></li>
+</ol>
+</nav>
+<article class="post">
+<figure class="film" id="video" data-id="lP5RprKxrlk">
+<div class="screen"><a href="https://www.youtube.com/watch?v=lP5RprKxrlk" data-t="0"><img src="../assets/video/opendatalab-mineru.jpg" width="1280" height="720" alt="影片封面：PDF 變乾淨，轉好再丟給 AI"><span class="play">看影片教學 <small>10:28</small></span></a></div>
+<figcaption>
+<p><b>邊看邊做</b>影片和這篇講同一個工具，點時間就從那一段開始播。</p>
+<ol class="marks">
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=44s" data-t="44"><time>0:44</time>這是什麼</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=108s" data-t="108"><time>1:48</time>事前準備</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=193s" data-t="193"><time>3:13</time>安裝步驟</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=272s" data-t="272"><time>4:32</time>第一次使用</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=347s" data-t="347"><time>5:47</time>實用範例</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=428s" data-t="428"><time>7:08</time>進階技巧</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=514s" data-t="514"><time>8:34</time>注意事項</a></li>
+<li><a href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=574s" data-t="574"><time>9:34</time>總結</a></li>
+</ol>
+<p class="fine">影片在 YouTube 頻道<a href="https://www.youtube.com/@xiaobaotwdaily">小白AI日常</a>，旁白是 AI 語音。按了播放才會連到 YouTube。</p>
+</figcaption>
+</figure>
+<section>
+<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">這是什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=44s" data-t="44">影片 <time>0:44</time></a></div>
+<p>MinerU 會讀懂一份文件的版面，把標題、段落、表格和公式分清楚，存成 Markdown。Markdown 就是加了簡單記號的文字檔，例如用 <code>#</code> 標出標題，人和 AI 都好讀。</p>
+<ol class="flow three">
+<li><b>放進去</b>PDF、照片、掃描檔，或 Word、Excel、PowerPoint。</li>
+<li><b>整理好</b>掃描檔裡的字也會認出來，歪掉的頁面會自動轉正。</li>
+<li><b>拿去問</b>把轉好的檔案交給你常用的 AI，做摘要或問答。</li>
+</ol>
+<p>它只負責整理，摘要和回答還是靠你的 AI。12 月 29 日在 GitHub 上查，約 8.8 萬顆星。</p>
+</section>
+<section>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">適合誰</h2>
+<ul>
+<li>常要看報告、合約、標案文件的上班族。</li>
+<li>手上有一堆掃描檔，想搜尋或複製裡面文字的人。</li>
+<li>要讀論文、整理講義的學生。</li>
+</ul>
+<p>PDF 只有幾頁文字、沒有表格，直接傳給 AI 通常就夠了。</p>
+</section>
+<section>
+<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=193s" data-t="193">影片 <time>3:13</time></a></div>
+<p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
+<p>想先看看效果，不用裝。官方有免登入的線上版，跳到下面的<a href="#use">實際怎麼用</a>。檔案不方便上傳，或常常要轉，再裝到自己的電腦。</p>
+<p>下面是 Windows 的步驟，不用先裝 Python，第 2 步缺了會自動下載。</p>
+<ol class="steps">
+<li>按開始鍵，輸入 cmd，打開「命令提示字元」，安裝 uv。它是幫你裝 Python 工具的小幫手。
+<figure class="cmd">
+<figcaption><b>安裝 uv</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c1">複製</button></figcaption>
+<pre><code id="c1">winget install --id=astral-sh.uv  -e</code></pre>
+<p>問你同不同意條款時，輸入 Y 再按 Enter。</p>
+</figure></li>
+<li>關掉視窗，重新打開一次，幫 MinerU 開一個專用的資料夾，才不會和其他工具打架：
+<figure class="cmd">
+<figcaption><b>開專用資料夾</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c2">複製</button></figcaption>
+<pre><code id="c2">uv venv .mineru --python 3.12</code></pre>
+</figure></li>
+<li>進到這個專用環境。最前面出現 <code>(.mineru)</code> 就對了：
+<figure class="cmd">
+<figcaption><b>進入 MinerU</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c3">複製</button></figcaption>
+<pre><code id="c3">.mineru\Scripts\activate</code></pre>
+</figure></li>
+<li>安裝 MinerU 和它的網頁畫面：
+<figure class="cmd">
+<figcaption><b>安裝 MinerU</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
+<pre><code id="c4">uv pip install -U "mineru[webui]&gt;=4.0,&lt;5"</code></pre>
+<p>要下載的東西不少，跑完再關視窗。</p>
+</figure></li>
+</ol>
+<p class="tip"><strong>Mac：</strong>先裝 <a href="https://brew.sh/zh-tw/">Homebrew</a>，第 1 步改成 <code>brew install uv</code>，第 3 步改成 <code>source .mineru/bin/activate</code>，其他一樣。</p>
+<div class="sos">
+<h3>裝不起來？</h3>
+<p>複製這段話，把底線換成你打的指令和看到的訊息，貼給 ChatGPT、Claude 或 Gemini。電腦不是 Windows 11 也改一下；訊息裡有密碼或金鑰，先刪掉。</p>
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c5">複製</button></figcaption>
+<pre><code id="c5">我是新手，第一次打指令，正在照這篇教學安裝 MinerU：https://erictsaiai.com/posts/mineru-pdf-to-markdown
+我的電腦是：Windows 11
+我輸入的指令：＿＿＿＿
+出現的訊息：＿＿＿＿
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure>
+</div>
+</section>
+<section>
+<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=272s" data-t="272">影片 <time>4:32</time></a></div>
+<h3>先用線上版轉一份</h3>
+<ol class="steps">
+<li>打開 <a href="https://huggingface.co/spaces/opendatalab/MinerU">MinerU 線上版</a>，不用登入。畫面是簡體中文。</li>
+<li>放進一份 20 頁以內、不怕別人看到的 PDF。手邊沒有，就按下面「示例」裡的 <code>demo1.pdf</code>。</li>
+<li>按「转换」，等到出現「已完成」。我用 13 頁的範例試，大約 13 秒。</li>
+<li>往下捲，按右邊的「下载」，選 Markdown，會拿到一個壓縮檔。想要 Word 檔，就選 DOCX。</li>
+<li>解壓縮，用記事本打開裡面的 <code>.md</code> 檔，和原本的 PDF 比一比：標題在不在、段落順序對不對、表格有沒有錯位。</li>
+</ol>
+<h3>再拿去問 AI</h3>
+<p>把 <code>.md</code> 檔傳給你常用的 AI。不能傳檔案，就把文字複製貼上。接著貼這一段：</p>
+<figure class="cmd talk">
+<figcaption><b>問報告的重點</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c6">複製</button></figcaption>
+<pre><code id="c6">請只根據我給的文件回答，不要用其他資料。
+1. 用三點說明這份文件的重點。
+2. 列出所有的金額和日期，做成表格。
+3. 每一點都附上原文的句子，讓我回去核對。
+文件裡沒有寫的，就說「文件沒有寫」。</code></pre>
+<p>要它附原文，是因為 AI 有時會自己補內容。有原文，你才知道去哪裡查。</p>
+</figure>
+<h3>在自己的電腦上轉</h3>
+<ol class="steps">
+<li>打開「命令提示字元」，每次都先執行「進入 MinerU」那一行，再打開它的網頁畫面：
+<figure class="cmd">
+<figcaption><b>打開網頁畫面</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c7">複製</button></figcaption>
+<pre><code id="c7">mineru-kit webui --tier basic</code></pre>
+<p>basic 是比較輕的等級，第一次會先下載約 430 MB 的模型。</p>
+</figure></li>
+<li>視窗會印出一個 <code>http://</code> 開頭的網址，貼到瀏覽器。接下來的操作和線上版一樣，只是檔案留在你的電腦裡。用完回到視窗，按 Ctrl＋C 關掉。</li>
+</ol>
+<h3>一次轉一整個資料夾</h3>
+<p>在 <code>C:\Users\你的名字</code> 裡新增一個資料夾，取名 <code>pdfs</code>，把檔案放進去。先放兩三份試試看：</p>
+<figure class="cmd">
+<figcaption><b>轉整個資料夾</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c8">複製</button></figcaption>
+<pre><code id="c8">mineru-kit parse ./pdfs -o ./output --format zip --tier basic</code></pre>
+<p>也要先執行「進入 MinerU」。轉好的壓縮檔會放在旁邊的 output 資料夾。</p>
+</figure>
+<p class="tip"><strong>表格還是很亂：</strong>把 <code>basic</code> 改成 <code>standard</code>。它比較準，第一次總共要下載約 2 到 3 GB，沒有顯示卡會比較慢。</p>
+</section>
+<section>
+<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=514s" data-t="514">影片 <time>8:34</time></a></div>
+<ul class="care">
+<li><b>線上版會把檔案傳出去</b>合約、病歷、客戶資料不要放上去，改在自己的電腦轉。轉好的文字再貼給雲端的 AI，內容一樣會離開你的電腦。</li>
+<li><b>它會認錯字</b>官方自己的測試也不是滿分，拍照和掃描的檔案分數更低。金額、日期和合併儲存格的表格，一定要對照原檔。</li>
+<li><b>影片的指令會下載比較多</b>影片 4:32 那一行沒有寫等級，用的是 standard。想省空間，在後面加上 <code>--tier basic</code>。</li>
+<li><b>影片 7:08 的「文件庫」會回傳使用統計</b>官方說不包含文件內容和檔名，但預設是開著的。不想傳，就執行 <code>mineru telemetry disable</code>。只照這篇做，不會用到文件庫。</li>
+<li><b>公司使用先看授權</b>一般公司可以免費用在工作上。用它做成線上服務給別人用，要標明用了 MinerU。每月營收超過 2000 萬美元，或每月使用者超過 1 億人，要另外取得授權。</li>
+</ul>
+</section>
+<section>
+<div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=574s" data-t="574">影片 <time>9:34</time></a></div>
+<p class="say"><span>先整理文件，再問 AI。</span><span>今天先用線上版轉一份，</span><span>好用再裝到電腦。</span></p>
+<p class="fine" style="margin-top:26px">指令和規格照 2026-12-29 的官方文件核對。線上版我用官方範例轉過一次，有跑完，沒有逐字核對結果；電腦版我還沒有實際裝過。來源：<a href="https://github.com/opendatalab/MinerU">MinerU 的 GitHub</a>、<a href="https://opendatalab.github.io/MinerU/quick_start/">官方安裝說明</a>、<a href="https://opendatalab.github.io/MinerU/usage/webui/">網頁畫面說明</a>、<a href="https://opendatalab.github.io/MinerU/usage/tiers/">等級說明</a>、<a href="https://opendatalab.github.io/MinerU/usage/model_source/">模型下載說明</a>、<a href="https://github.com/opendatalab/MinerU/blob/master/LICENSE.md">授權條款</a>、<a href="https://docs.astral.sh/uv/getting-started/installation/">uv 安裝說明</a>。</p>
+</section>
+</article>
+</div>
+<aside class="more"><div class="wrap">
+<h2>接著看</h2>
+<div>
+<article class="card">
+<a class="pic" href="whisper-speech-to-text" tabindex="-1" aria-hidden="true"><img src="../assets/covers/whisper.svg" width="1200" height="675" alt=""><span class="clip">影片 10:36</span></a>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="horizon-ai-news-radar" tabindex="-1" aria-hidden="true"><img src="../assets/covers/horizon.svg" width="1200" height="675" alt=""><span class="clip">影片 9:16</span></a>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+</article>
+</div>
+</div></aside>
+</main>
+<footer>
+  <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
+  <div class="wrap">
+    <p>© 2026 Eric Tsai · erictsaiai.com<br>市場內容是資訊整理與個人觀點，不是投資建議。</p>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#news">本週 AI 新功能</a><a href="../#market">市場週報</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=4"></script>
+</body>
+</html>
