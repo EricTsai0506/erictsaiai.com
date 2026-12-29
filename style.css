@@ -569,6 +569,7 @@ kbd{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 
 .three.short{gap:0;margin:16px 0 22px}
 .three.short li{padding:11px 0 11px 46px;border-radius:0;background:none;border-top:1px solid #2b4769;font:400 19px/1.5 var(--round)}
 .three.short li::before{left:0;top:10px;width:30px;height:30px;font-size:18px;line-height:30px}
+.flow.three{gap:12px;margin:22px 0}.flow.three li{padding:16px 16px 14px;border-radius:14px}.flow.three li::before{content:none} /* 教學的三格卡片也叫 three，不要編號 */
 .ways{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px;padding:0!important;max-width:none!important}
 .ways li{display:grid;justify-items:center;margin:0;padding:18px 16px 15px;border-radius:16px;background:var(--panel)}
 .post .ways h3{margin:0;font-size:20px}
