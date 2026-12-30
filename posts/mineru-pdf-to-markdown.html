@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MinerU：PDF 先轉乾淨，再拿去問 AI｜Eric Tsai AI</title>
+<title>MinerU 是什麼？PDF、掃描檔免費轉成文字，再拿去問 AI｜Eric Tsai AI</title>
 <meta name="description" content="用免費的 MinerU 把 PDF、掃描檔和 Office 檔轉成 AI 好讀的 Markdown 文字檔。先用線上版試，再裝到自己的電腦，附 Windows 安裝步驟、提問範例、注意事項和影片。">
 <meta name="theme-color" content="#06161f">
 <link rel="canonical" href="https://erictsaiai.com/posts/mineru-pdf-to-markdown">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Eric Tsai AI">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="MinerU：PDF 先轉乾淨，再拿去問 AI">
+<meta property="og:title" content="MinerU 是什麼？PDF、掃描檔免費轉成文字，再拿去問 AI">
 <meta property="og:description" content="用免費的 MinerU 把 PDF、掃描檔和 Office 檔轉成 AI 好讀的 Markdown 文字檔。先用線上版試，再裝到自己的電腦，附 Windows 安裝步驟、提問範例、注意事項和影片。">
 <meta property="og:url" content="https://erictsaiai.com/posts/mineru-pdf-to-markdown">
 <meta property="og:image" content="https://erictsaiai.com/assets/share/mineru.jpg">
@@ -23,6 +23,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -38,13 +63,15 @@
 <header class="top">
   <div class="wrap">
     <div>
-      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-29">2026-12-29</time> · 約 5 分鐘讀完 · <a href="#video">影片 10:28</a></p>
-      <h1><span>MinerU：</span><span>PDF 先轉乾淨，</span><span>再拿去問 AI</span></h1>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-29">2026-12-29</time> · 約 6 分鐘讀完 · <a href="#video">影片 10:28</a></p>
+      <h1><span>MinerU 是什麼？</span><span>PDF、掃描檔</span><span>免費轉成文字，</span><span>再拿去問 AI</span></h1>
       <p class="lead">表格擠成一團、掃描檔選不到字，AI 就容易答錯。先花一分鐘把檔案整理好。</p>
       <dl class="facts">
         <div><dt>花費</dt><dd>免費</dd></div>
         <div><dt>準備</dt><dd>瀏覽器就能試；裝在電腦上，沒有顯示卡也能跑</dd></div>
         <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+        <div><dt>實測</dt><dd>13 頁的 PDF，線上版約 13 秒轉完<small>電腦版還沒有實際裝過</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>線上版會把檔案傳出去，合約、病歷不要放</dd></div>
       </dl>
       <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
@@ -61,6 +88,7 @@
 <li><a href="#install">怎麼裝</a></li>
 <li><a href="#use">實際怎麼用</a></li>
 <li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
 <li><a href="#say">一句話結論</a></li>
 </ol>
 </nav>
@@ -83,7 +111,7 @@
 </figcaption>
 </figure>
 <section>
-<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">這是什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=44s" data-t="44">影片 <time>0:44</time></a></div>
+<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">MinerU 是什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=44s" data-t="44">影片 <time>0:44</time></a></div>
 <p>MinerU 會讀懂一份文件的版面，把標題、段落、表格和公式分清楚，存成 Markdown。Markdown 就是加了簡單記號的文字檔，例如用 <code>#</code> 標出標題，人和 AI 都好讀。</p>
 <ol class="flow three">
 <li><b>放進去</b>PDF、照片、掃描檔，或 Word、Excel、PowerPoint。</li>
@@ -93,7 +121,7 @@
 <p>它只負責整理，摘要和回答還是靠你的 AI。12 月 29 日在 GitHub 上查，約 8.8 萬顆星。</p>
 </section>
 <section>
-<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">適合誰</h2>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 MinerU？</h2>
 <ul>
 <li>常要看報告、合約、標案文件的上班族。</li>
 <li>手上有一堆掃描檔，想搜尋或複製裡面文字的人。</li>
@@ -102,9 +130,20 @@
 <p>PDF 只有幾頁文字、沒有表格，直接傳給 AI 通常就夠了。</p>
 </section>
 <section>
-<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=193s" data-t="193">影片 <time>3:13</time></a></div>
+<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">MinerU 怎麼裝？</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=193s" data-t="193">影片 <time>3:13</time></a></div>
 <p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
-<p>想先看看效果，不用裝。官方有免登入的線上版，跳到下面的<a href="#use">實際怎麼用</a>。檔案不方便上傳，或常常要轉，再裝到自己的電腦。</p>
+<h3>先選一種用法</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">線上版</th><th scope="col">裝在電腦</th></tr></thead>
+<tbody>
+<tr><th scope="row">安裝</th><td class="good">不用，打開網頁就好</td><td>照著貼 4 行指令</td></tr>
+<tr><th scope="row">檔案</th><td>會傳到網路上</td><td class="good">留在自己的電腦</td></tr>
+<tr><th scope="row">份量</th><td>一次 20 頁以內</td><td class="good">可以一次轉整個資料夾</td></tr>
+<tr><th scope="row">適合</th><td>先試試看效果</td><td>常常要轉，或檔案不能外流</td></tr>
+</tbody>
+</table>
+<p>用線上版的話，直接跳到<a href="#use">MinerU 怎麼用</a>。</p>
+<h3>裝在電腦的步驟</h3>
 <p>下面是 Windows 的步驟，不用先裝 Python，第 2 步缺了會自動下載。</p>
 <ol class="steps">
 <li>按開始鍵，輸入 cmd，打開「命令提示字元」，安裝 uv。它是幫你裝 Python 工具的小幫手。
@@ -145,7 +184,7 @@
 </div>
 </section>
 <section>
-<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=272s" data-t="272">影片 <time>4:32</time></a></div>
+<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">MinerU 怎麼用？</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=272s" data-t="272">影片 <time>4:32</time></a></div>
 <h3>先用線上版轉一份</h3>
 <ol class="steps">
 <li>打開 <a href="https://huggingface.co/spaces/opendatalab/MinerU">MinerU 線上版</a>，不用登入。畫面是簡體中文。</li>
@@ -185,14 +224,22 @@
 <p class="tip"><strong>表格還是很亂：</strong>把 <code>basic</code> 改成 <code>standard</code>。它比較準，第一次總共要下載約 2 到 3 GB，沒有顯示卡會比較慢。</p>
 </section>
 <section>
-<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=514s" data-t="514">影片 <time>8:34</time></a></div>
+<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=514s" data-t="514">影片 <time>8:34</time></a></div>
 <ul class="care">
-<li><b>線上版會把檔案傳出去</b>合約、病歷、客戶資料不要放上去，改在自己的電腦轉。轉好的文字再貼給雲端的 AI，內容一樣會離開你的電腦。</li>
+<li><b>線上版會把檔案傳出去</b>合約、病歷、客戶資料不要放上去，改在自己的電腦轉。</li>
 <li><b>它會認錯字</b>官方自己的測試也不是滿分，拍照和掃描的檔案分數更低。金額、日期和合併儲存格的表格，一定要對照原檔。</li>
 <li><b>影片的指令會下載比較多</b>影片 4:32 那一行沒有寫等級，用的是 standard。想省空間，在後面加上 <code>--tier basic</code>。</li>
 <li><b>影片 7:08 的「文件庫」會回傳使用統計</b>官方說不包含文件內容和檔名，但預設是開著的。不想傳，就執行 <code>mineru telemetry disable</code>。只照這篇做，不會用到文件庫。</li>
-<li><b>公司使用先看授權</b>一般公司可以免費用在工作上。用它做成線上服務給別人用，要標明用了 MinerU。每月營收超過 2000 萬美元，或每月使用者超過 1 億人，要另外取得授權。</li>
 </ul>
+</section>
+<section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>直接把 PDF 丟給 AI 不行嗎？</dt><dd>只有文字的 PDF 可以直接丟。表格多，或是掃描檔選不到字，AI 就容易答錯，先轉過比較好。</dd></div>
+<div><dt>MinerU 要錢嗎？</dt><dd>免費，一般公司用在工作上也可以。做成線上服務給別人用，要標明用了 MinerU；每月營收超過 2000 萬美元，或每月使用者超過 1 億人，要另外取得授權。</dd></div>
+<div><dt>沒有顯示卡可以用嗎？</dt><dd>可以。線上版只要瀏覽器；裝在電腦的話，用 basic 等級就好，standard 會比較慢。</dd></div>
+<div><dt>我的檔案會被傳出去嗎？</dt><dd>線上版會，裝在自己的電腦就不會。轉好的文字再貼給雲端的 AI，內容一樣會離開你的電腦。</dd></div>
+</dl>
 </section>
 <section>
 <div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=lP5RprKxrlk&amp;t=574s" data-t="574">影片 <time>9:34</time></a></div>
@@ -206,11 +253,11 @@
 <div>
 <article class="card">
 <a class="pic" href="whisper-speech-to-text" tabindex="-1" aria-hidden="true"><img src="../assets/covers/whisper.svg" width="1200" height="675" alt=""><span class="clip">影片 10:36</span></a>
-<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper 怎麼用？</span><span>會議錄音</span><span>免費變成逐字稿，</span><span>不用上傳雲端</span></a></h3></div>
 </article>
 <article class="card">
 <a class="pic" href="horizon-ai-news-radar" tabindex="-1" aria-hidden="true"><img src="../assets/covers/horizon.svg" width="1200" height="675" alt=""><span class="clip">影片 9:16</span></a>
-<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon 是什麼？</span><span>用 AI 做自己的</span><span>每日新聞簡報</span></a></h3></div>
 </article>
 </div>
 </div></aside>

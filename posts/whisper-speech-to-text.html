@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Whisper：把會議錄音變成逐字稿，怎麼裝、怎麼用｜Eric Tsai AI</title>
+<title>Whisper 怎麼用？會議錄音免費變成逐字稿，不用上傳雲端｜Eric Tsai AI</title>
 <meta name="description" content="用 OpenAI 公開的 Whisper，在自己的電腦上把會議、訪談、課程錄音轉成逐字稿和字幕檔。附 Windows 安裝步驟、中文指令、注意事項和影片。">
 <meta name="theme-color" content="#06161f">
 <link rel="canonical" href="https://erictsaiai.com/posts/whisper-speech-to-text">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Eric Tsai AI">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="Whisper：把會議錄音變成逐字稿，怎麼裝、怎麼用">
+<meta property="og:title" content="Whisper 怎麼用？會議錄音免費變成逐字稿，不用上傳雲端">
 <meta property="og:description" content="用 OpenAI 公開的 Whisper，在自己的電腦上把會議、訪談、課程錄音轉成逐字稿和字幕檔。附 Windows 安裝步驟、中文指令、注意事項和影片。">
 <meta property="og:url" content="https://erictsaiai.com/posts/whisper-speech-to-text">
 <meta property="og:image" content="https://erictsaiai.com/assets/share/whisper.jpg">
@@ -23,6 +23,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -39,12 +64,14 @@
   <div class="wrap">
     <div>
       <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 4 分鐘讀完 · <a href="#video">影片 10:36</a></p>
-      <h1><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></h1>
+      <h1><span>Whisper 怎麼用？</span><span>會議錄音</span><span>免費變成逐字稿，</span><span>不用上傳雲端</span></h1>
       <p class="lead">會議開完，把錄音檔交給它，逐字稿就在你自己的電腦上寫好。</p>
       <dl class="facts">
         <div><dt>花費</dt><dd>免費</dd></div>
         <div><dt>準備</dt><dd>電腦，沒有顯示卡也能跑</dd></div>
         <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+        <div><dt>實測</dt><dd>還沒有實際裝過<small>步驟照官方說明和程式碼核對</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>它會寫錯，也會多寫，人名和數字要再聽一次</dd></div>
       </dl>
       <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
@@ -61,6 +88,7 @@
 <li><a href="#install">怎麼裝</a></li>
 <li><a href="#use">實際怎麼用</a></li>
 <li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
 <li><a href="#say">一句話結論</a></li>
 </ol>
 </nav>
@@ -83,7 +111,7 @@
 </figcaption>
 </figure>
 <section>
-<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">這是什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=50s" data-t="50">影片 <time>0:50</time></a></div>
+<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">Whisper 是什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=50s" data-t="50">影片 <time>0:50</time></a></div>
 <p>Whisper 是 OpenAI 公開的語音辨識工具。把錄音檔交給它，它會寫成逐字稿。程式和模型都免費（MIT 授權），裝好後在你自己的電腦上跑，錄音不用上傳。</p>
 <ol class="flow three">
 <li><b>聽打</b>把說話變成文字，中文也可以。</li>
@@ -93,7 +121,7 @@
 <p>12 月 28 日在 GitHub 上查，約 11.7 萬顆星。</p>
 </section>
 <section>
-<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">適合誰</h2>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 Whisper？</h2>
 <ul>
 <li>常整理會議紀錄或訪談的人。</li>
 <li>想把課程錄音變成文字，方便複習的人。</li>
@@ -102,7 +130,7 @@
 <p>只是偶爾轉一小段，內容也不怕別人看到，用現成的線上工具就夠了。</p>
 </section>
 <section>
-<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=188s" data-t="188">影片 <time>3:08</time></a></div>
+<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">Whisper 怎麼裝？</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=188s" data-t="188">影片 <time>3:08</time></a></div>
 <p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
 <p>下面是 Windows 的步驟，從頭到尾做一次就好。</p>
 <ol class="steps">
@@ -139,7 +167,7 @@
 </div>
 </section>
 <section>
-<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=273s" data-t="273">影片 <time>4:33</time></a></div>
+<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">Whisper 怎麼用？</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=273s" data-t="273">影片 <time>4:33</time></a></div>
 <ol class="steps">
 <li>把錄音檔放進一個資料夾，檔名改成簡單的英文，例如 <code>meeting.mp3</code>。</li>
 <li>用檔案總管打開那個資料夾，在上面的網址列輸入 cmd，按 Enter。</li>
@@ -152,7 +180,15 @@
 <li>跑完，同一個資料夾會多出五個檔案。<code>meeting.txt</code> 是逐字稿，<code>meeting.srt</code> 是有時間的字幕檔。</li>
 </ol>
 <h3>電腦跑不動，換小一點的模型</h3>
-<p>沒有獨立顯示卡也能跑，只是比較慢。在指令後面加上 <code>--model small</code> 會輕鬆很多，下載也只要約 460 MB。</p>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">turbo</th><th scope="col">small</th></tr></thead>
+<tbody>
+<tr><th scope="row">怎麼打</th><td class="good">不用加，沒寫就是它</td><td>後面加 <code>--model small</code></td></tr>
+<tr><th scope="row">下載</th><td>約 1.5 GB</td><td class="good">約 460 MB</td></tr>
+<tr><th scope="row">顯示卡</th><td>要約 6 GB 記憶體</td><td class="good">約 2 GB 就夠</td></tr>
+<tr><th scope="row">適合</th><td>有獨立顯示卡，或願意等</td><td>一般筆電，先試試看</td></tr>
+</tbody>
+</table>
 <figure class="chart">
 <figcaption>每種模型大約要多少顯示卡記憶體<small>沒有指定就是用 turbo。它比 large 快很多，準確度只差一點。</small></figcaption>
 <div class="bar plain" style="--zero:0%;--w:10%"><span>tiny</span><div><i></i></div><b>約 1 GB</b></div>
@@ -165,14 +201,22 @@
 <p class="tip"><strong>有 NVIDIA 顯示卡：</strong>照上面裝好的版本只用處理器跑。想更快，先執行 <code>pip uninstall torch</code>，再到 <a href="https://pytorch.org/get-started/locally/">PyTorch 官網</a>選 Windows、Pip 和 CUDA，貼上它給的那一行。</p>
 </section>
 <section>
-<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=506s" data-t="506">影片 <time>8:26</time></a></div>
+<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=506s" data-t="506">影片 <time>8:26</time></a></div>
 <ul class="care">
 <li><b>它會寫錯，也會多寫</b>官方提醒，它可能寫出錄音裡沒有的話。人名、數字和重要的決定，要對照錄音再聽一次。</li>
-<li><b>可能跑出簡體字</b>它的中文不分繁體和簡體。在指令後面加上 <code>--initial_prompt "以下是普通話的句子。"</code>，比較容易寫成繁體，但不保證每次有效。</li>
-<li><b>不會標出是誰說的</b>逐字稿只有內容和時間，誰說的要自己補。</li>
 <li><b>要翻成英文，不要用 turbo</b>turbo 沒有學過翻譯。改成 <code>--model medium --task translate</code>。</li>
 <li><b>錄音前先問過對方</b>官方也提醒，不要拿沒經過同意的錄音來轉。</li>
 </ul>
+</section>
+<section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>錄音會被傳到網路上嗎？</dt><dd>不會。安裝和第一次下載模型要連網，錄音從頭到尾都留在自己的電腦。</dd></div>
+<div><dt>沒有顯示卡可以用嗎？</dt><dd>可以，只是比較慢。換成 small 模型會輕鬆很多。</dd></div>
+<div><dt>跑出簡體字怎麼辦？</dt><dd>它的中文不分繁體和簡體。在指令後面加上 <code>--initial_prompt "以下是普通話的句子。"</code>，比較容易寫成繁體，但不保證每次有效。</dd></div>
+<div><dt>會分辨是誰說的嗎？</dt><dd>不會。逐字稿只有內容和時間，誰說的要自己補。</dd></div>
+<div><dt>怎麼變成會議紀錄？</dt><dd>它只負責聽打。把 <code>meeting.txt</code> 的內容貼給你常用的 AI，請它整理重點和待辦。貼上去，內容就離開你的電腦了，有客戶資料要先拿掉。</dd></div>
+</dl>
 </section>
 <section>
 <div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=BvcSDzJdJ04&amp;t=579s" data-t="579">影片 <time>9:39</time></a></div>
@@ -186,11 +230,11 @@
 <div>
 <article class="card">
 <a class="pic" href="mineru-pdf-to-markdown" tabindex="-1" aria-hidden="true"><img src="../assets/covers/mineru.svg" width="1200" height="675" alt=""><span class="clip">影片 10:28</span></a>
-<div class="txt"><p class="meta">2026-12-29 · GitHub 熱門工具</p><h3><a href="mineru-pdf-to-markdown"><span>MinerU：</span><span>PDF 先轉乾淨，</span><span>再拿去問 AI</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-29 · GitHub 熱門工具</p><h3><a href="mineru-pdf-to-markdown"><span>MinerU 是什麼？</span><span>PDF、掃描檔</span><span>免費轉成文字，</span><span>再拿去問 AI</span></a></h3></div>
 </article>
 <article class="card">
 <a class="pic" href="horizon-ai-news-radar" tabindex="-1" aria-hidden="true"><img src="../assets/covers/horizon.svg" width="1200" height="675" alt=""><span class="clip">影片 9:16</span></a>
-<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon 是什麼？</span><span>用 AI 做自己的</span><span>每日新聞簡報</span></a></h3></div>
 </article>
 </div>
 </div></aside>

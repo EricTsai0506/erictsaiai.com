@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Horizon：用 AI 做自己的每日新聞簡報，怎麼裝、怎麼用｜Eric Tsai AI</title>
+<title>Horizon 是什麼？用 AI 做自己的每日新聞簡報｜Eric Tsai AI</title>
 <meta name="description" content="用 Horizon 把 RSS、Hacker News、Reddit、GitHub 等來源交給 AI 篩選，做成每天一份的新聞簡報。附安裝指令、實際用法和費用提醒。">
 <meta name="theme-color" content="#06161f">
 <link rel="canonical" href="https://erictsaiai.com/posts/horizon-ai-news-radar">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Eric Tsai AI">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="Horizon：用 AI 做自己的每日新聞簡報，怎麼裝、怎麼用">
+<meta property="og:title" content="Horizon 是什麼？用 AI 做自己的每日新聞簡報">
 <meta property="og:description" content="用 Horizon 把 RSS、Hacker News、Reddit、GitHub 等來源交給 AI 篩選，做成每天一份的新聞簡報。附安裝指令、實際用法和費用提醒。">
 <meta property="og:url" content="https://erictsaiai.com/posts/horizon-ai-news-radar">
 <meta property="og:image" content="https://erictsaiai.com/assets/share/horizon.jpg">
@@ -23,6 +23,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -39,12 +64,14 @@
   <div class="wrap">
     <div>
       <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-28">2026-12-28</time> · 約 5 分鐘讀完 · <a href="#video">影片 9:16</a></p>
-      <h1><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></h1>
+      <h1><span>Horizon 是什麼？</span><span>用 AI 做自己的</span><span>每日新聞簡報</span></h1>
       <p class="lead">它每天幫你看完十種來源，替每則消息打分數，早上只留下值得看的。</p>
       <dl class="facts">
         <div><dt>花費</dt><dd>工具免費，AI 用量另外付費</dd></div>
         <div><dt>準備</dt><dd>電腦，和一組 AI 服務的金鑰</dd></div>
         <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span>要申請金鑰</dd></div>
+        <div><dt>實測</dt><dd>24 則新聞，約 90 秒挑出 6 則<small>用 Claude Haiku 5.5，那次約 0.01 美元</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>金鑰等於密碼，不要外流。AI 會寫錯，重要的事要看原文</dd></div>
       </dl>
       <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
@@ -61,6 +88,7 @@
 <li><a href="#install">怎麼裝</a></li>
 <li><a href="#use">實際怎麼用</a></li>
 <li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
 <li><a href="#say">一句話結論</a></li>
 </ol>
 </nav>
@@ -83,7 +111,7 @@
 </figcaption>
 </figure>
 <section>
-<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">這是什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=37s" data-t="37">影片 <time>0:37</time></a></div>
+<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">Horizon 是什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=37s" data-t="37">影片 <time>0:37</time></a></div>
 <p>Horizon 是放在 GitHub 上的免費工具，誰都可以拿去用（MIT 授權）。你告訴它關心什麼主題，它會做四件事：</p>
 <ol class="flow">
 <li><b>收消息</b>從 RSS（網站的更新清單）、Hacker News、Reddit、GitHub 等十種來源收。</li>
@@ -95,7 +123,7 @@
 <p class="tip">先看<a href="https://thysrael.github.io/Horizon/">官方示範頁</a>就知道成品長怎樣。12 月 28 日那份從 31 則挑出 8 則，每則都有分數。</p>
 </section>
 <section>
-<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">適合誰</h2>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 Horizon？</h2>
 <ul>
 <li>每天要翻很多網站和群組，才跟得上業界消息的人。</li>
 <li>想固定追一個主題的人，例如 AI 工具或財經新聞。</li>
@@ -104,10 +132,19 @@
 <p>只是偶爾看看新聞的話，用手機的新聞 App 就夠了。</p>
 </section>
 <section>
-<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=152s" data-t="152">影片 <time>2:32</time></a></div>
+<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">Horizon 怎麼裝？</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=152s" data-t="152">影片 <time>2:32</time></a></div>
 <p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
-<p>兩種方法選一種。已經在用 Claude Code 的人，選方法一最省事。</p>
-<h3>方法一：請 AI 助理幫你裝</h3>
+<h3>先選一種裝法</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">請 AI 助理裝</th><th scope="col">自己裝</th></tr></thead>
+<tbody>
+<tr><th scope="row">要先有</th><td>Claude Code、Node.js、Python</td><td>git、uv</td></tr>
+<tr><th scope="row">怎麼做</th><td class="good">貼一行指令、一段話</td><td>打 4 行指令</td></tr>
+<tr><th scope="row">試過嗎</th><td>還沒有</td><td class="good">有，最後一行除外</td></tr>
+<tr><th scope="row">適合</th><td>已經在用 Claude Code</td><td>沒有 Claude Code</td></tr>
+</tbody>
+</table>
+<h3>請 AI 助理裝</h3>
 <ol class="steps">
 <li>電腦要有 <a href="https://nodejs.org/zh-tw/download">Node.js</a> 22.20 以上和 <a href="https://www.python.org/downloads/">Python</a> 3.11.5 以上。</li>
 <li>打開終端機（Windows 按開始鍵，輸入 cmd；Mac 找「終端機」），執行這一行：
@@ -121,7 +158,7 @@
 <pre><code id="c2">用 Horizon 技能，在這個資料夾安裝並設定好 Horizon，再幫我做一份繁體中文的新聞簡報，主題是 AI 工具和開源專案。</code></pre>
 </figure></li>
 </ol>
-<h3>方法二：自己裝</h3>
+<h3>自己裝</h3>
 <p>先裝好 <a href="https://git-scm.com/downloads">git</a> 和 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>（管理 Python 的工具），再一行一行執行：</p>
 <figure class="cmd">
 <figcaption><b>下載並設定</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c3">複製</button></figcaption>
@@ -142,7 +179,7 @@
 </div>
 </section>
 <section>
-<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=205s" data-t="205">影片 <time>3:25</time></a></div>
+<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">Horizon 怎麼用？</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=205s" data-t="205">影片 <time>3:25</time></a></div>
 <ol class="steps">
 <li>在 Horizon 的資料夾裡跑一次，它會收最近 24 小時的消息。
 <figure class="cmd">
@@ -152,7 +189,6 @@
 </figure></li>
 <li>打開 <code>data/summaries/</code> 資料夾，今天的簡報就在裡面。</li>
 <li>太多或太少，就調分數門檻：<code>data/config.json</code> 裡 <code>tech-news</code> 底下的 <code>threshold</code>，數字越小留得越多。</li>
-<li>用順了，再請 AI 助理設定每天自動跑，送到 Email、Slack 或 Discord。</li>
 </ol>
 <h3>我實際跑一次的結果</h3>
 <ol class="flow three">
@@ -168,18 +204,26 @@
 </figure>
 </section>
 <section>
-<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=449s" data-t="449">影片 <time>7:29</time></a></div>
+<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=449s" data-t="449">影片 <time>7:29</time></a></div>
 <ul class="care">
-<li><b>工具免費，AI 要另外付費</b>它要用 AI 讀文章，用量由你選的 AI 服務計費。我用 Claude Haiku 5.5 跑那 24 則，大約 0.01 美元；換別的模型，價錢會差很多。符合資格的 ChatGPT Plus、Pro 用戶可以改用帳號登入。</li>
+<li><b>工具免費，AI 要另外付費</b>它要用 AI 讀文章，用量由你選的 AI 服務計費，換別的模型，價錢會差很多。符合資格的 ChatGPT Plus、Pro 用戶可以改用帳號登入。</li>
 <li><b>金鑰不要外流</b>金鑰等於 AI 服務的密碼，只放在 <code>.env</code>，不要貼到聊天室，也不要上傳到 GitHub。</li>
-<li><b>繁體中文要自己指定</b>內建的中文（<code>zh</code>）是簡體。語言改填 <code>zh-TW</code>，我跑出來的內文是繁體中文，只有大標題、日期這些固定文字是英文。偶爾會留下 <code>[tool-2-1]</code> 這種記號，不用理它。</li>
 <li><b>摘要只適合掃過一遍</b>AI 會寫錯，重要的事請點原文確認。</li>
 </ul>
 </section>
 <section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>不會寫程式可以用嗎？</dt><dd>可以，但要照著貼指令，還要申請一組 AI 金鑰，算比較難的工具。已經在用 Claude Code 的話，請它幫你裝最省事。</dd></div>
+<div><dt>簡報會是繁體中文嗎？</dt><dd>要自己指定。內建的中文（<code>zh</code>）是簡體，語言改填 <code>zh-TW</code>，我跑出來的內文就是繁體中文，只有大標題、日期這些固定文字是英文。偶爾會留下 <code>[tool-2-1]</code> 這種記號，不用理它。</dd></div>
+<div><dt>簡報是空的怎麼辦？</dt><dd>分數門檻太高了。官方範例是 7 分，我那天一則都沒過，降到 6 分才有東西看。改的地方在上面的第 3 步。</dd></div>
+<div><dt>可以每天自動跑嗎？</dt><dd>可以，也能送到 Email、Slack 或 Discord，但我還沒有試過。先手動跑幾次，滿意了再請 AI 助理設定。</dd></div>
+</dl>
+</section>
+<section>
 <div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=TiJhjExYV0I&amp;t=513s" data-t="513">影片 <time>8:33</time></a></div>
-<p class="say">先看官方示範頁，喜歡再裝。裝好先跑一次，滿意了才設定每天自動跑。</p>
-<p class="fine" style="margin-top:26px">2026-12-28 更新：補上實際跑過的結果。我用方法二安裝，設定檔請 Claude Code 寫；方法一、設定精靈和每天自動跑還沒試過。指令和規格照同一天的官方文件核對。來源：<a href="https://github.com/Thysrael/Horizon">Horizon 的 GitHub</a>、<a href="https://thysrael.github.io/Horizon/configuration">設定說明</a>、<a href="https://reporadar.spreix.com/reports/daily/2026-12-27">RepoRadar 12/27 日榜</a>。</p>
+<p class="say"><span>先看官方示範頁，</span><span>喜歡再裝。</span><span>裝好先跑一次，</span><span>滿意了才設定每天自動跑。</span></p>
+<p class="fine" style="margin-top:26px">2026-12-28 更新：補上實際跑過的結果。我用「自己裝」那一種，設定檔請 Claude Code 寫；「請 AI 助理裝」、設定精靈和每天自動跑還沒試過。指令和規格照同一天的官方文件核對。來源：<a href="https://github.com/Thysrael/Horizon">Horizon 的 GitHub</a>、<a href="https://thysrael.github.io/Horizon/configuration">設定說明</a>、<a href="https://reporadar.spreix.com/reports/daily/2026-12-27">RepoRadar 12/27 日榜</a>。</p>
 </section>
 </article>
 </div>
@@ -188,11 +232,11 @@
 <div>
 <article class="card">
 <a class="pic" href="whisper-speech-to-text" tabindex="-1" aria-hidden="true"><img src="../assets/covers/whisper.svg" width="1200" height="675" alt=""><span class="clip">影片 10:36</span></a>
-<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper 怎麼用？</span><span>會議錄音</span><span>免費變成逐字稿，</span><span>不用上傳雲端</span></a></h3></div>
 </article>
 <article class="card">
 <a class="pic" href="github-agent-skills-top10" tabindex="-1" aria-hidden="true"><img src="../assets/covers/skills-top10.svg" width="1200" height="675" alt=""></a>
-<div class="txt"><p class="meta">2026-12-27 · GitHub 熱門工具</p><h3><a href="github-agent-skills-top10"><span>10 個 GitHub 熱門</span> <span>AI 技能：</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-27 · GitHub 熱門工具</p><h3><a href="github-agent-skills-top10"><span>Claude Code</span> <span>技能要裝哪些？</span><span>10 個熱門技能</span><span>怎麼挑、怎麼裝</span></a></h3></div>
 </article>
 </div>
 </div></aside>

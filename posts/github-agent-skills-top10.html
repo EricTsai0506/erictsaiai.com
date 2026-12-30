@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用｜Eric Tsai AI</title>
+<title>Claude Code 技能要裝哪些？10 個熱門技能怎麼挑、怎麼裝｜Eric Tsai AI</title>
 <meta name="description" content="10 個 GitHub 熱門 AI 技能整理：superpowers、impeccable、hyperframes 等，附連結、安裝指令、適合誰用和費用提醒。">
 <meta name="theme-color" content="#06161f">
 <link rel="canonical" href="https://erictsaiai.com/posts/github-agent-skills-top10">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Eric Tsai AI">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="10 個 GitHub 熱門 AI 技能：怎麼裝、怎麼用">
+<meta property="og:title" content="Claude Code 技能要裝哪些？10 個熱門技能怎麼挑、怎麼裝">
 <meta property="og:description" content="10 個 GitHub 熱門 AI 技能整理：superpowers、impeccable、hyperframes 等，附連結、安裝指令、適合誰用和費用提醒。">
 <meta property="og:url" content="https://erictsaiai.com/posts/github-agent-skills-top10">
 <meta property="og:image" content="https://erictsaiai.com/assets/share/skills-top10.jpg">
@@ -23,6 +23,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到內容</a>
@@ -38,13 +63,15 @@
 <header class="top">
   <div class="wrap">
     <div>
-      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-27">2026-12-27</time> · 約 6 分鐘讀完</p>
-      <h1><span>10 個 GitHub 熱門</span> <span>AI 技能：</span><span>怎麼裝、怎麼用</span></h1>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2026-12-27">2026-12-27</time> · 約 7 分鐘讀完</p>
+      <h1><span>Claude Code</span> <span>技能要裝哪些？</span><span>10 個熱門技能</span><span>怎麼挑、怎麼裝</span></h1>
       <p class="lead">技能就像工具，不用一次全裝，先挑一樣最常用得到的。</p>
       <dl class="facts">
         <div><dt>花費</dt><dd>技能免費，Claude Code 要付費</dd></div>
         <div><dt>準備</dt><dd>電腦，先裝好 Claude Code</dd></div>
         <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+        <div><dt>實測</dt><dd>還沒有逐一裝過<small>指令照各專案的官方說明核對</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>技能會用 AI 助理的權限，在你的電腦上做事。先看作者是誰</dd></div>
       </dl>
       <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
     </div>
@@ -60,12 +87,13 @@
 <li><a href="#install">怎麼裝</a></li>
 <li><a href="#use">實際怎麼用</a></li>
 <li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
 <li><a href="#say">一句話結論</a></li>
 </ol>
 </nav>
 <article class="post">
 <section>
-<h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">這是什麼</h2>
+<h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">AI 技能是什麼？</h2>
 <p>Claude Code 這類 AI 助理可以加裝「技能（Skills）」，裝了就多會一件事。下面 10 個在 GitHub 上都有 3 萬顆以上的星星，按用途分成四類。點名字可以看原作者的說明。</p>
 <h3>做事更有條理</h3>
 <ul class="shelf">
@@ -92,7 +120,7 @@
 <p class="fine">星星數是 2026-12-28 早上在 GitHub 查的，四捨五入。</p>
 </section>
 <section>
-<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">適合誰</h2>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 AI 技能？</h2>
 <p>已經在用 Claude Code 做網站、寫程式或做影片的人。還沒用過的話，先照<a href="https://code.claude.com/docs/zh-TW/quickstart">官方快速入門</a>裝好 Claude Code，再回來看。</p>
 <p>不用全裝，挑一兩個符合需求的就好：</p>
 <dl class="pick">
@@ -103,14 +131,23 @@
 </dl>
 </section>
 <section>
-<h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">怎麼裝</h2>
+<h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">AI 技能怎麼裝？</h2>
 <p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
 <h3>先準備好</h3>
 <ol class="steps">
 <li>打開終端機。Windows 按開始鍵，輸入 cmd，開「命令提示字元」；Mac 按 Command＋空白鍵，輸入「終端機」。</li>
 <li>輸入 <code>node --version</code>，確認 Node.js 是 22.20 以上。沒有的話，到 <a href="https://nodejs.org/zh-tw/download">Node.js 官網</a>下載。</li>
-<li>從下面挑一個，按「複製」貼上執行。藍色標籤的貼到終端機，黃色標籤的貼到 Claude Code 的對話裡，一次一行。</li>
+<li>從下面挑一個，按「複製」貼上執行，一次一行。</li>
 </ol>
+<h3>看標籤，決定貼在哪裡</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">終端機</th><th scope="col">Claude Code</th></tr></thead>
+<tbody>
+<tr><th scope="row">標籤</th><td>藍色「在終端機執行」</td><td>黃色「在 Claude Code 裡輸入」</td></tr>
+<tr><th scope="row">開頭</th><td><code>npx</code> 或 <code>claude</code></td><td><code>/plugin</code></td></tr>
+<tr><th scope="row">怎麼開</th><td>照上面第 1 步</td><td>在終端機輸入 <code>claude</code></td></tr>
+</tbody>
+</table>
 <h3>做事更有條理</h3>
 <figure class="cmd" id="i-superpowers">
 <figcaption><b>superpowers</b><span class="where cc">在 Claude Code 裡輸入</span><button type="button" class="copy" data-copy="c1">複製</button></figcaption>
@@ -168,7 +205,7 @@
 </div>
 </section>
 <section>
-<h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">實際怎麼用</h2>
+<h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">AI 技能怎麼用？</h2>
 <p>以 impeccable 為例，裝好後重新開啟 Claude Code：</p>
 <ol class="steps">
 <li>輸入 <code>/impeccable init</code>，它會看過你的專案，再問幾個問題，例如網站給誰看。</li>
@@ -177,18 +214,26 @@
 </ol>
 </section>
 <section>
-<h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼</h2>
+<h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2>
 <ul class="care">
 <li><b>先看作者是誰</b>技能會用 AI 助理的權限在你的電腦上做事，安裝前先看作者和說明。公司電腦請先問過資訊人員。</li>
 <li><b>不要加 --all</b>用 <code>npx skills add</code> 時加上 <code>--all</code>，會把全部技能裝到所有 AI 工具。</li>
 <li><b>有些很花時間和額度</b>security-audit 官方估計中型專案要 1 到 2.5 小時、約 17 到 51 美元；lemo-opuscar 做一支影片大約 30 到 60 分鐘。</li>
-<li><b>一次裝一個</b>用順了再加，出問題才知道是哪一個造成的。</li>
 </ul>
+</section>
+<section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>要全部裝嗎？</dt><dd>不用。一次裝一個，用順了再加，出問題才知道是哪一個造成的。</dd></div>
+<div><dt>不會寫程式可以用嗎？</dt><dd>可以。安裝是貼一兩行指令，裝好以後用講的，例如請它重做首頁最上面那一塊。</dd></div>
+<div><dt>不用 Claude Code，可以裝嗎？</dt><dd>可以，但指令不一樣。<code>npx skills add</code> 也支援 Codex、Cursor 等很多種 AI 工具。這篇的指令都照 Claude Code 寫，其他工具請看各專案的說明。</dd></div>
+<div><dt>不想用了，怎麼移除？</dt><dd>看當初的指令。有 <code>plugin</code> 的，在 Claude Code 輸入 <code>/plugin</code>，按 Tab 換到 Installed，選那一個，再選 Uninstall。有 <code>npx skills add</code> 的，在終端機執行 <code>npx skills remove</code>。其他的看各專案的說明。</dd></div>
+</dl>
 </section>
 <section>
 <h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2>
 <p class="say">先裝一個最貼近你工作的技能，用一週再決定要不要加下一個。</p>
-<p class="fine" style="margin-top:26px">2026-12-28 更新：補上每個工具的連結和星星數、另外要裝的東西，以及時間和費用提醒。指令已照各專案的官方說明重新核對。</p>
+<p class="fine" style="margin-top:26px">2026-12-28 更新：補上每個工具的連結和星星數、另外要裝的東西，以及時間和費用提醒。指令已照各專案的官方說明重新核對。2026-12-30 更新：補上怎麼移除和其他 AI 工具，來源：<a href="https://code.claude.com/docs/zh-TW/plugins/install">Claude Code 的外掛說明</a>、<a href="https://github.com/vercel-labs/skills">skills 指令的 GitHub</a>。</p>
 </section>
 </article>
 </div>
@@ -197,11 +242,11 @@
 <div>
 <article class="card">
 <a class="pic" href="horizon-ai-news-radar" tabindex="-1" aria-hidden="true"><img src="../assets/covers/horizon.svg" width="1200" height="675" alt=""><span class="clip">影片 9:16</span></a>
-<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon：</span><span>用 AI 做自己的</span><span>每日新聞簡報，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="horizon-ai-news-radar"><span>Horizon 是什麼？</span><span>用 AI 做自己的</span><span>每日新聞簡報</span></a></h3></div>
 </article>
 <article class="card">
 <a class="pic" href="whisper-speech-to-text" tabindex="-1" aria-hidden="true"><img src="../assets/covers/whisper.svg" width="1200" height="675" alt=""><span class="clip">影片 10:36</span></a>
-<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper：</span><span>把會議錄音</span><span>變成逐字稿，</span><span>怎麼裝、怎麼用</span></a></h3></div>
+<div class="txt"><p class="meta">2026-12-28 · GitHub 熱門工具</p><h3><a href="whisper-speech-to-text"><span>Whisper 怎麼用？</span><span>會議錄音</span><span>免費變成逐字稿，</span><span>不用上傳雲端</span></a></h3></div>
 </article>
 </div>
 </div></aside>
