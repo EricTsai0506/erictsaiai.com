@@ -12,6 +12,7 @@ Eric Tsai 的個人網站：教人如何應用 AI。用白話整理 GitHub 熱�
 - 影片：YouTube「小白AI日常」的長影片。`_redirects` 是影片說明欄用的短網址，`/v/作者-專案` 會轉到那一篇，還沒寫的先到教學文章清單。由 Cloudflare 讀，新增文章時多加一行
 - 隱私權政策：`privacy.html`，每一頁的頁尾都有連結。網站多用一個外部服務（統計、留言、表單、廣告），同一天要改這一頁
 - 找不到頁面：`404.html`
+- 給搜尋引擎看的：`sitemap.xml`（所有頁面的清單，新增文章時多加一行）、`robots.txt`（告訴搜尋引擎清單在哪裡）。首頁 `<head>` 裡的 `google-site-verification` 是 Google Search Console 的驗證，要留著
 - 部署：推到 `main`，Cloudflare Pages 就會自動更新網站。專案叫 `erictsaiai-com`，沒有建置指令，整個資料夾直接上線
 - 備份：GitHub Pages 也還開著，內容一樣（短網址除外），所以 `CNAME` 要留著
 
