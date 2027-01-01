@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinetic 是什麼？一句話變成動畫，還能請 AI 做整支短片｜Eric Tsai AI</title>
+<meta name="description" content="Cinetic 是免費開源的動畫技能，加裝在 Claude Code、Codex 上，寫一段需求就能請 AI 做短片。先教免安裝的網頁小工具，再教怎麼裝，附繁體中文需求範本、中文會遇到的問題、配樂授權提醒和影片。">
+<meta name="theme-color" content="#06161f">
+<link rel="canonical" href="https://erictsaiai.com/posts/cinetic-ai-motion-video">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eric Tsai AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Cinetic 是什麼？一句話變成動畫，還能請 AI 做整支短片">
+<meta property="og:description" content="Cinetic 是免費開源的動畫技能，加裝在 Claude Code、Codex 上，寫一段需求就能請 AI 做短片。先教免安裝的網頁小工具，再教怎麼裝，附繁體中文需求範本、中文會遇到的問題、配樂授權提醒和影片。">
+<meta property="og:url" content="https://erictsaiai.com/posts/cinetic-ai-motion-video">
+<meta property="og:image" content="https://erictsaiai.com/assets/share/cinetic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <a class="logo" href="../"><img src="../assets/logo.svg" width="38" height="38" alt="">Eric Tsai AI</a>
+  <nav>
+    <a href="../">首頁</a>
+    <a href="../#posts" aria-current="true">教學文章</a>
+    <a href="../#market">市場報告</a>
+  </nav>
+</header>
+<main id="main">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2027-01-01">2027-01-01</time> · 約 7 分鐘讀完 · <a href="#video">影片 8:38</a></p>
+      <h1><span>Cinetic 是什麼？</span><span>一句話變成動畫，</span><span>還能請 AI</span> <span>做整支短片</span></h1>
+      <p class="lead">不會剪輯、不會寫程式也沒關係。先在瀏覽器裡讓自己的一句話動起來，覺得好玩，再請 AI 助手做一整支。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>工具免費，AI 用量另外付費</dd></div>
+        <div><dt>準備</dt><dd>瀏覽器就能先玩；做整支短片，要有 Claude Code 或 Codex</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+        <div><dt>實測</dt><dd>還沒在自己的電腦裝過<small>照 2027-01-01 的官方說明整理</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>配樂各有各的授權，放到網路上以前要先查</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
+    </div>
+    <p class="poster"><img src="../assets/covers/cinetic.svg" width="1200" height="675" alt="冬天晚上的廟口，放映機吃進一張只寫了一句話的紙條，光打到布幕上，變成一碗冒著煙、湯圓跳起來的紅豆湯，大人、小孩和貓坐在紅色塑膠椅上看"></p>
+  </div>
+  <div class="pavement"></div>
+</header>
+<div class="wrap cols">
+<nav class="toc" aria-label="這篇的段落">
+<ol>
+<li><a href="#video">影片教學</a></li>
+<li><a href="#what">這是什麼</a></li>
+<li><a href="#who">適合誰</a></li>
+<li><a href="#install">怎麼裝</a></li>
+<li><a href="#use">實際怎麼用</a></li>
+<li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
+<li><a href="#say">一句話結論</a></li>
+</ol>
+</nav>
+<article class="post">
+<figure class="film" id="video" data-id="fgPw6iaookg">
+<div class="screen"><a href="https://www.youtube.com/watch?v=fgPw6iaookg" data-t="0"><img src="../assets/video/leonxlnx-cinetic.jpg" width="1280" height="720" alt="影片封面：AI 幫你剪片，Cinetic 上手教學"><span class="play">看影片教學 <small>8:38</small></span></a></div>
+<figcaption>
+<p><b>邊看邊做</b>影片和這篇講同一個工具，點時間就從那一段開始播。</p>
+<ol class="marks">
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=37s" data-t="37"><time>0:37</time>這是什麼</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=101s" data-t="101"><time>1:41</time>事前準備</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=157s" data-t="157"><time>2:37</time>安裝</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=233s" data-t="233"><time>3:53</time>第一次使用</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=299s" data-t="299"><time>4:59</time>實用範例</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=353s" data-t="353"><time>5:53</time>進階技巧</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=425s" data-t="425"><time>7:05</time>注意事項</a></li>
+<li><a href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=473s" data-t="473"><time>7:53</time>總結</a></li>
+</ol>
+<p class="fine">影片在 YouTube 頻道<a href="https://www.youtube.com/@xiaobaotwdaily">小白AI日常</a>，旁白是 AI 語音。按了播放才會連到 YouTube。</p>
+</figcaption>
+</figure>
+<section>
+<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">Cinetic 是什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=37s" data-t="37">影片 <time>0:37</time></a></div>
+<p>Cinetic 是加裝在 AI 助手上的「技能」，專門做動畫短片。你寫一段需求，它帶著 Claude Code 或 Codex 寫腳本、畫動畫、配音樂。</p>
+<ol class="flow three">
+<li><b>寫需求</b>給誰看、要講什麼、幾秒鐘。</li>
+<li><b>AI 動手做</b>用寫程式的方式，把畫面一格一格畫出來。</li>
+<li><b>拿到兩樣</b>影片，和做出它的程式碼。要改字，請 AI 改程式，不用重剪。</li>
+</ol>
+<p>它免費、開源（MIT 授權）。1 月 1 日在 GitHub 上查，約 1.7 萬顆星。成品長怎樣，可以看<a href="https://github.com/Leonxlnx/cinetic">它的 GitHub</a> 最上面那段動畫。</p>
+</section>
+<section>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 Cinetic？</h2>
+<ul>
+<li>開店、做小生意，想要一支十幾秒活動短片的人。</li>
+<li>要介紹新產品，或用動畫講清楚一個觀念的人。</li>
+<li>已經在用 Claude Code 或 Codex 的人。</li>
+</ul>
+<p>想剪的是自己拍的生活影片，用一般的剪輯軟體比較快。</p>
+</section>
+<section>
+<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">Cinetic 怎麼裝？</h2><a class="seek" href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=157s" data-t="157">影片 <time>2:37</time></a></div>
+<p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
+<h3>先選一種用法</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">瀏覽器小工具</th><th scope="col">交給 AI 助手</th></tr></thead>
+<tbody>
+<tr><th scope="row">做得到</th><td>一句話變成 2.5 秒動畫</td><td class="good">一整支短片</td></tr>
+<tr><th scope="row">準備</th><td class="good">有瀏覽器就好</td><td>Claude Code 或 Codex</td></tr>
+<tr><th scope="row">花費</th><td class="good">免費</td><td>照你的方案算 AI 用量</td></tr>
+<tr><th scope="row">聲音</th><td>沒有</td><td class="good">可以配樂、加音效</td></tr>
+</tbody>
+</table>
+<h3>兩種都要先下載</h3>
+<ol class="steps">
+<li>到<a href="https://github.com/Leonxlnx/cinetic/releases/latest">官方下載頁</a>，往下找到 Assets，按 <code>cinetic-studio.zip</code>。它只有 0.4 MB，旁邊的大檔案不用下載。</li>
+<li>解壓縮，找到直接放著 <code>SKILL.md</code> 的那個 <code>cinetic-studio</code> 資料夾。名字和裡面的東西都不要改。</li>
+</ol>
+<p>只想玩小工具，這樣就好了，直接看<a href="#use">怎麼用</a>。</p>
+<h3>交給 AI 助手，再多兩步</h3>
+<ol class="steps">
+<li>用 Claude Code 的話，把整個資料夾複製到 <code>C:\Users\你的名字\.claude\skills</code>，沒有 <code>skills</code> 就自己新增一個。重新打開 Claude Code，輸入 <code>/cinetic</code>，選單裡有 <code>cinetic-studio</code> 就裝好了。還沒有 Claude Code，先照<a href="https://code.claude.com/docs/zh-TW/quickstart">官方快速入門</a>裝。</li>
+<li>輸出影片還需要 Python、FFmpeg 和五個套件。不用自己找，把這段話貼給它：
+<figure class="cmd talk">
+<figcaption><b>請 AI 檢查電腦</b><span class="where cc">貼給 Claude Code</span><button type="button" class="copy" data-copy="c1">複製</button></figcaption>
+<pre><code id="c1">我裝了 cinetic-studio 這個技能，想在這台電腦輸出影片。
+請先檢查有沒有 Python 3.10 以上，和包含 libx264、ffprobe 的 FFmpeg。
+還要這五個 Python 套件：numpy、scipy、skia-python、uharfbuzz、opencv-python-headless。
+缺什麼，先告訴我從哪裡下載、多大，我說好再裝。
+Python 套件只裝在這支影片自己的環境裡。</code></pre>
+<p>五個套件在 Windows 上，下載約 110 MB。</p>
+</figure></li>
+</ol>
+<h3>也可以用指令裝</h3>
+<p>和上面的第 1 步選一種就好。</p>
+<figure class="cmd">
+<figcaption><b>在 Claude Code 裝成外掛</b><span class="where cc">在 Claude Code 裡輸入</span><button type="button" class="copy" data-copy="c2">複製</button></figcaption>
+<pre><code id="c2">/plugin marketplace add Leonxlnx/cinetic
+/plugin install cinetic@cinetic</code></pre>
+<p>一次貼一行。</p>
+</figure>
+<figure class="cmd">
+<figcaption><b>裝到 Codex</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c3">複製</button></figcaption>
+<pre><code id="c3">codex plugin marketplace add Leonxlnx/cinetic
+codex plugin add cinetic@cinetic</code></pre>
+</figure>
+<p class="tip"><strong>Mac：</strong>資料夾改放到 <code>~/.claude/skills</code>。有人回報，空格後面的字在 Mac 上會跑位，還沒修好。</p>
+<div class="sos">
+<h3>裝不起來？</h3>
+<p>複製這段話，把底線換成你打的指令和看到的訊息，貼給 ChatGPT、Claude 或 Gemini。電腦不是 Windows 11 也改一下；訊息裡有密碼或金鑰，先刪掉。</p>
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
+<pre><code id="c4">我是新手，第一次打指令，正在照這篇教學安裝 Cinetic：https://erictsaiai.com/posts/cinetic-ai-motion-video
+我的電腦是：Windows 11
+我輸入的指令：＿＿＿＿
+出現的訊息：＿＿＿＿
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure>
+</div>
+</section>
+<section>
+<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">Cinetic 怎麼用？</h2><a class="seek" href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=233s" data-t="233">影片 <time>3:53</time></a></div>
+<h3>先讓一句話動起來</h3>
+<p>這個小工具叫 Phrasing。畫面是英文，不用連網路，也不用 AI。</p>
+<ol class="steps">
+<li>打開 <code>cinetic-studio</code> 裡的 <code>assets</code>，按兩下 <code>phrasing.html</code>，它會用瀏覽器打開。</li>
+<li>找到 One line 那一格，把英文換成你的句子，用 <code>|</code> 分開，最多八組。例如：<br><b>冬天|來一碗|紅豆湯</b><br>這個符號在 Enter 上面，按著 Shift 打，要半形的才有用。</li>
+<li>按播放鍵，字會一組一組出現。Group starts 下面，每一組有一條，往右拖就晚一點出來。邊念邊調，字跟得上你的聲音就對了。</li>
+<li>Paper 可以換底色，Type size 換字的大小。滿意了，按最上面的 Save HTML，會拿到 <code>Cinetic-Phrase.html</code>，按兩下就會自己播。</li>
+</ol>
+<p class="tip"><strong>中文會多出空格：</strong>3.1 版會在每一組中間加一個空格，有人回報了，還沒修好。先不要打標點，讓空格剛好當停頓。</p>
+<h3>存成影片</h3>
+<p>Save HTML 存的是網頁，不是影片。要放到 LINE 或 IG，用 Windows 11 內建的錄影：按 Windows 鍵＋Shift＋R，框住動畫再按開始，錄好的就是 MP4。</p>
+<h3>再請 AI 做一整支</h3>
+<p>新增一個資料夾，名字用英文。打開它，在網址列輸入 <code>cmd</code> 按 Enter，再輸入 <code>claude</code>。接著貼上這一段，換成你的內容：</p>
+<figure class="cmd talk">
+<figcaption><b>做短片的需求</b><span class="where cc">貼給 Claude Code</span><button type="button" class="copy" data-copy="c5">複製</button></figcaption>
+<pre><code id="c5">/cinetic-studio 幫我做一支 15 秒的直式短片，1080×1920，給手機上的人看。
+內容：冬天到了，巷口的店開始賣紅豆湯，一碗 50 元，每天下午兩點開始。
+畫面上的字全部用繁體中文，字型用 Noto Sans TC。電腦裡沒有，就先問我能不能下載。
+不要聲音，只看畫面就要懂。
+先給我看三張草圖和每一句的文字，我說好再輸出影片。
+檔案和資料夾的名字都用英文。</code></pre>
+<p>沒寫尺寸，它會做 1920×1080 的橫式；沒說不要聲音，它會自己去找配樂。先看草圖，是因為這時候改字最快。</p>
+</figure>
+<p>拿到能播的影片和程式碼，就成功了。之後想改，用講的就好，例如「50 元改成 55 元，其他不要動，再輸出一次」。</p>
+<p class="tip"><strong>和影片不一樣的地方：</strong>影片教你打 <code>$cinetic-studio</code>，在 Claude Code 要改成斜線開頭。裝成外掛的，打 <code>/cinetic:cinetic-studio</code>；Codex 照影片的打。</p>
+</section>
+<section>
+<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=425s" data-t="425">影片 <time>7:05</time></a></div>
+<ul class="care">
+<li><b>配樂和音效要另外看授權</b>它找來的每一段聲音各有規定，該寫出處的要寫。怕麻煩，就在需求裡寫「不要聲音」。</li>
+<li><b>AI 會在你的電腦執行程式</b>它問你同不同意時，先看它要做什麼。看不懂，就請它用白話說一次。</li>
+<li><b>AI 用量沒有官方數字</b>第一次先做 10 到 15 秒，看看用掉多少，再做長的。</li>
+<li><b>中文可能會卡住</b>看到 <code>Each group must cover its words exactly once</code>，是中文沒有空格，它分不開。請 AI 在每一組中間放很窄的空格（U+200A），有人這樣解決。</li>
+<li><b>輸出後自己念一遍</b>它檢查字會不會跑太快時，會跳過中文。價錢和日期也要再對一次。</li>
+</ul>
+</section>
+<section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>Cinetic 要錢嗎？</dt><dd>Cinetic 不用錢，工作上也能用。請 AI 助手做整支，花費照你的 Claude Code 或 Codex 方案算；只玩小工具就不用。</dd></div>
+<div><dt>沒有顯示卡可以用嗎？</dt><dd>官方列的需求是 Python 和 FFmpeg，沒有要求顯示卡。輸出一支要多久，我還沒有試過。</dd></div>
+<div><dt>我的內容會傳出去嗎？</dt><dd>小工具不用連網路，打的字和放進去的錄音都留在電腦。交給 AI 助手做，需求和你給它看的檔案會傳給 AI 公司，還沒公開的消息先不要放。</dd></div>
+</dl>
+</section>
+<section>
+<div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=fgPw6iaookg&amp;t=473s" data-t="473">影片 <time>7:53</time></a></div>
+<p class="say"><span>先讓自己的一句話動起來，</span><span>好玩再請 AI 做整支。</span><span>配樂記得查授權。</span></p>
+<p class="fine" style="margin-top:26px">這篇照 2027-01-01 的官方說明整理，版本是 Cinetic 3.1.0。我還沒有裝過，小工具的按鈕和檔名是從官方的原始碼看來的。來源：<a href="https://github.com/Leonxlnx/cinetic">Cinetic 的 GitHub</a>、<a href="https://github.com/Leonxlnx/cinetic/blob/main/docs/studio.md">官方操作指南</a>、<a href="https://github.com/Leonxlnx/cinetic/blob/main/skills/cinetic-studio/references/tools.md">小工具的說明</a>、<a href="https://github.com/Leonxlnx/cinetic/issues/25">中文空格的回報</a>、<a href="https://code.claude.com/docs/en/skills">Claude Code 的技能說明</a>、<a href="https://support.microsoft.com/en-us/surface/accessories/cover-keyboard/take-a-screenshot-or-record-your-screen-on-surface">微軟的錄影說明</a>。</p>
+</section>
+</article>
+</div>
+<aside class="more"><div class="wrap">
+<h2>接著看</h2>
+<div>
+<article class="card">
+<a class="pic" href="anarlog-meeting-notes" tabindex="-1" aria-hidden="true"><img src="../assets/covers/anarlog.svg" width="1200" height="675" alt=""><span class="clip">影片 8:16</span></a>
+<div class="txt"><p class="meta">2026-12-31 · GitHub 熱門工具</p><h3><a href="anarlog-meeting-notes"><span>anarlog 怎麼用？</span><span>開會不用機器人，</span><span>Windows 實測</span><span>轉中文很慢</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="mineru-pdf-to-markdown" tabindex="-1" aria-hidden="true"><img src="../assets/covers/mineru.svg" width="1200" height="675" alt=""><span class="clip">影片 10:28</span></a>
+<div class="txt"><p class="meta">2026-12-29 · GitHub 熱門工具</p><h3><a href="mineru-pdf-to-markdown"><span>MinerU 是什麼？</span><span>PDF、掃描檔</span><span>免費轉成文字，</span><span>再拿去問 AI</span></a></h3></div>
+</article>
+</div>
+</div></aside>
+</main>
+<footer>
+  <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
+  <div class="wrap">
+    <p>© 2026 Eric Tsai · erictsaiai.com<br>本站不是證券投資顧問事業，市場內容不是投資建議。</p>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#real">實測</a><a href="../#news">本週 AI 新功能</a><a href="../#market">市場報告</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a><a href="../privacy">隱私權政策</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=4"></script>
+</body>
+</html>
