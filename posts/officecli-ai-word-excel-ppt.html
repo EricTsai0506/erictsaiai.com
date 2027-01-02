@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OfficeCLI 是什麼？請 AI 做簡報、改 Word，檔案還能繼續改｜Eric Tsai AI</title>
+<meta name="description" content="OfficeCLI 是免費開源的工具，讓 Claude Code 這類 AI 助手直接做出和修改 Word、Excel、PowerPoint 檔。附 Windows 安裝步驟、繁體中文需求範本、防毒警告和存檔提醒、怎麼移除，還有影片。">
+<meta name="theme-color" content="#06161f">
+<link rel="canonical" href="https://erictsaiai.com/posts/officecli-ai-word-excel-ppt">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eric Tsai AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="OfficeCLI 是什麼？請 AI 做簡報、改 Word，檔案還能繼續改">
+<meta property="og:description" content="OfficeCLI 是免費開源的工具，讓 Claude Code 這類 AI 助手直接做出和修改 Word、Excel、PowerPoint 檔。附 Windows 安裝步驟、繁體中文需求範本、防毒警告和存檔提醒、怎麼移除，還有影片。">
+<meta property="og:url" content="https://erictsaiai.com/posts/officecli-ai-word-excel-ppt">
+<meta property="og:image" content="https://erictsaiai.com/assets/share/officecli.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <a class="logo" href="../"><img src="../assets/logo.svg" width="38" height="38" alt="">Eric Tsai AI</a>
+  <nav>
+    <a href="../">首頁</a>
+    <a href="../#posts" aria-current="true">教學文章</a>
+    <a href="../#market">市場報告</a>
+  </nav>
+</header>
+<main id="main">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2027-01-02">2027-01-02</time> · 約 6 分鐘讀完 · <a href="#video">影片 10:38</a></p>
+      <h1><span>OfficeCLI 是什麼？</span><span>請 AI 做簡報、</span><span>改 Word，</span><span>檔案還能繼續改</span></h1>
+      <p class="lead">聊天的 AI 常常只給你一段文字，簡報還是要自己排。它讓 AI 直接做出 PowerPoint、Word、Excel 檔，打開就能接著改。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>工具免費，AI 用量另外付費</dd></div>
+        <div><dt>準備</dt><dd>要有 Claude Code 這類 AI 助手；不用裝 Office</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i></i><i class="off"></i></span>照著貼指令</dd></div>
+        <div><dt>實測</dt><dd>還沒在自己的電腦裝過<small>照 2027-01-02 的官方說明整理</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>有人的 Windows 防毒擋過安裝指令，看到警告就先停</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>安裝要在電腦上做</span></p>
+    </div>
+    <p class="poster"><img src="../assets/covers/officecli.svg" width="1200" height="675" alt="清晨的早餐店，客人在櫃台前開口點餐，機器人廚師用鍋鏟把一張簡報翻到半空中，鐵板上還煎著一份報告和一張表格"></p>
+  </div>
+  <div class="pavement"></div>
+</header>
+<div class="wrap cols">
+<nav class="toc" aria-label="這篇的段落">
+<ol>
+<li><a href="#video">影片教學</a></li>
+<li><a href="#what">這是什麼</a></li>
+<li><a href="#who">適合誰</a></li>
+<li><a href="#install">怎麼裝</a></li>
+<li><a href="#use">實際怎麼用</a></li>
+<li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
+<li><a href="#say">一句話結論</a></li>
+</ol>
+</nav>
+<article class="post">
+<figure class="film" id="video" data-id="AatNCHOdXJI">
+<div class="screen"><a href="https://www.youtube.com/watch?v=AatNCHOdXJI" data-t="0"><img src="../assets/video/iofficeai-officecli.jpg" width="1280" height="720" alt="影片封面：用說的做簡報，Word、Excel 也行"><span class="play">看影片教學 <small>10:38</small></span></a></div>
+<figcaption>
+<p><b>邊看邊做</b>影片和這篇講同一個工具，點時間就從那一段開始播。</p>
+<ol class="marks">
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=50s" data-t="50"><time>0:50</time>我適合用嗎？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=120s" data-t="120"><time>2:00</time>要花多少錢？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=167s" data-t="167"><time>2:47</time>怎麼裝最簡單？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=227s" data-t="227"><time>3:47</time>第一句話怎麼寫？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=350s" data-t="350"><time>5:50</time>舊報告怎麼改？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=420s" data-t="420"><time>7:00</time>表格怎麼交給AI？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=512s" data-t="512"><time>8:32</time>有哪些地方要小心？</a></li>
+<li><a href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=581s" data-t="581"><time>9:41</time>重點整理</a></li>
+</ol>
+<p class="fine">影片在 YouTube 頻道<a href="https://www.youtube.com/@xiaobaotwdaily">小白AI日常</a>，旁白是 AI 語音。按了播放才會連到 YouTube。</p>
+</figcaption>
+</figure>
+<section>
+<div class="hd"><h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">OfficeCLI 是什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=50s" data-t="50">影片 <time>0:50</time></a></div>
+<p>OfficeCLI 是給 AI 助手用的 Office 工具。你用白話說要什麼，AI 就用它做出 Word、Excel、PowerPoint 檔，也能修改你原本的檔案。</p>
+<ol class="flow three">
+<li><b>說需求</b>做什麼、給誰看、要幾頁。</li>
+<li><b>AI 動手做</b>一頁一頁放上文字、表格和圖表。</li>
+<li><b>看過再修</b>它能把檔案變成圖片，讓 AI 檢查字有沒有超出去。</li>
+</ol>
+<p>它免費、開源（Apache-2.0 授權）。1 月 2 日在 GitHub 上查，約 3.4 萬顆星。做出來長怎樣，可以看<a href="https://github.com/iOfficeAI/OfficeCLI">官方的範例動畫</a>。</p>
+</section>
+<section>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 OfficeCLI？</h2>
+<ul>
+<li>常要交簡報、報告的上班族和學生。</li>
+<li>每個月要整理銷售、庫存表格的店家。</li>
+<li>已經在用 Claude Code、Codex、Cursor 或 GitHub Copilot 的人。</li>
+</ul>
+<p>它要靠能操作你電腦的 AI 助手。平常只用網頁版聊天的話，裝了也用不到。</p>
+</section>
+<section>
+<div class="hd"><h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">OfficeCLI 怎麼裝？</h2><a class="seek" href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=167s" data-t="167">影片 <time>2:47</time></a></div>
+<p class="first"><a href="../start#window"><img src="../assets/steps/window.svg" width="30" height="30" alt="">第一次打指令？先看怎麼打開指令視窗</a></p>
+<p class="tip"><strong>先看這裡：</strong>2026 年 8 月有人回報，Windows 的防毒把下面的安裝指令當成木馬。官方說是誤判，我沒有辦法確認，所以自己還沒有裝。你的電腦也跳出警告，就先不要裝，更不要為了它關掉防毒。<a href="https://github.com/iOfficeAI/OfficeCLI/issues/302">看那則回報</a></p>
+<h3>先選一種用法</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">加到 AI 助手</th><th scope="col">AionUi 軟體</th></tr></thead>
+<tbody>
+<tr><th scope="row">安裝</th><td>貼一行指令</td><td class="good">下載安裝檔，不用指令</td></tr>
+<tr><th scope="row">用誰的 AI</th><td class="good">你現在的助手</td><td>填 API 金鑰，或接現在的助手</td></tr>
+<tr><th scope="row">花費</th><td>照你原本的方案</td><td>填金鑰的話，照用量付費</td></tr>
+<tr><th scope="row">適合</th><td>已經有 AI 助手的人</td><td>不想碰指令的人</td></tr>
+</tbody>
+</table>
+<p><a href="https://github.com/iOfficeAI/AionUi/releases">AionUi</a> 是同一個團隊做的桌面軟體，裡面已經有 OfficeCLI。下面教第一種，用的是 Windows。</p>
+<ol class="steps">
+<li>按開始鍵，輸入 PowerShell，打開它，貼上這一行：
+<figure class="cmd">
+<figcaption><b>安裝 OfficeCLI</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c1">複製</button></figcaption>
+<pre><code id="c1">irm https://raw.githubusercontent.com/iOfficeAI/OfficeCLI/main/install.ps1 | iex</code></pre>
+<p>會下載約 34 MB，裝在你自己的資料夾，不用另外裝 Office。</p>
+</figure></li>
+<li>看到 <code>OfficeCLI installed successfully!</code>，把視窗關掉重開，再執行這一行。出現版本號碼，就裝好了：
+<figure class="cmd">
+<figcaption><b>看看裝好了沒</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c2">複製</button></figcaption>
+<pre><code id="c2">officecli --version</code></pre>
+</figure></li>
+<li>把 AI 助手也關掉重開。安裝的時候，它已經放了一份「寫給 AI 看的說明書」進去，所以指令不用背。</li>
+</ol>
+<p>影片教的另一種裝法，是把 <code>curl -fsSL https://officecli.ai/SKILL.md</code> 貼給 AI 助手，請它自己裝。它問你能不能執行，先看清楚再答應。</p>
+<p class="tip"><strong>Mac：</strong>打開「終端機」，第 1 步換成 <code>curl -fsSL https://raw.githubusercontent.com/iOfficeAI/OfficeCLI/main/install.sh | bash</code>，其他一樣。</p>
+<div class="sos">
+<h3>裝不起來？</h3>
+<p>複製這段話，把底線換成你打的指令和看到的訊息，貼給 ChatGPT、Claude 或 Gemini。電腦不是 Windows 11 也改一下；訊息裡有密碼或金鑰，先刪掉。</p>
+<figure class="cmd talk">
+<figcaption><b>求救的話</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c3">複製</button></figcaption>
+<pre><code id="c3">我是新手，第一次打指令，正在照這篇教學安裝 OfficeCLI：https://erictsaiai.com/posts/officecli-ai-word-excel-ppt
+我的電腦是：Windows 11
+我輸入的指令：＿＿＿＿
+出現的訊息：＿＿＿＿
+請用白話告訴我哪裡出錯，一次只給我一個步驟，等我說好了再給下一步。要刪檔案或改系統設定時，先說會影響什麼。</code></pre>
+</figure>
+</div>
+</section>
+<section>
+<div class="hd"><h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">OfficeCLI 怎麼用？</h2><a class="seek" href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=227s" data-t="227">影片 <time>3:47</time></a></div>
+<h3>先做一份三頁的簡報</h3>
+<p>新增一個資料夾，名字用英文。打開它，在網址列輸入 <code>cmd</code> 按 Enter，再輸入 <code>claude</code>。用別的 AI 助手，就在那裡打開這個資料夾。接著貼上這一段，換成你的內容：</p>
+<figure class="cmd talk">
+<figcaption><b>做簡報的需求</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c4">複製</button></figcaption>
+<pre><code id="c4">用 officecli 幫我做一份 3 頁的 PowerPoint，檔名 deck.pptx。
+給誰看：早餐店的員工，上班前一分鐘看完。
+第 1 頁：一月新品「鮪魚蛋餅」，1 月 15 日開賣。
+第 2 頁：一份 45 元，裡面有鮪魚、蛋和玉米。
+第 3 頁：客人點餐時要提醒的三件事，你先幫我想。
+文字用繁體中文，字型用微軟正黑體，每頁不超過 40 個字。
+做完檢查有沒有字超出去或疊在一起，修好再存檔、關閉檔案。</code></pre>
+<p>給誰看、幾頁、每頁放什麼都講清楚，AI 就不用亂猜。</p>
+</figure>
+<p>資料夾裡多了 <code>deck.pptx</code>，打開來，點一下文字可以改，就成功了。哪裡不順眼，直接說第幾頁要改什麼。</p>
+<h3>邊改邊看</h3>
+<p>想看著它改，就另外開一個視窗，在同一個資料夾執行：</p>
+<figure class="cmd">
+<figcaption><b>打開即時預覽</b><span class="where">在終端機執行</span><button type="button" class="copy" data-copy="c5">複製</button></figcaption>
+<pre><code id="c5">officecli watch deck.pptx</code></pre>
+<p>瀏覽器沒有自己打開，就把它印出來的 http://localhost 網址貼過去。看完按 Ctrl＋C 關掉。</p>
+</figure>
+<h3>改舊的報告</h3>
+<p>先複製一份當備份，放進同一個資料夾。第一次只請它讀，不要改：</p>
+<figure class="cmd talk">
+<figcaption><b>先讀再改</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c6">複製</button></figcaption>
+<pre><code id="c6">用 officecli 讀 report.docx，先不要改。
+列出每一層標題、還沒寫完的地方，還有字型大小不一樣的段落。</code></pre>
+</figure>
+<p>看過清單，再說「第一層標題統一用微軟正黑體 16 級，其他不要動，改完存檔、關閉檔案」。一次改一件事，改錯了才好找。</p>
+<p>整理表格也一樣，講清楚三件事：資料在哪個工作表、要比較什麼、要哪種圖表。每個月都要做的報表，可以看影片 7:00 的範本做法。</p>
+</section>
+<section>
+<div class="hd"><h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2><a class="seek" href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=512s" data-t="512">影片 <time>8:32</time></a></div>
+<ul class="care">
+<li><b>打開以前，先請 AI 存檔</b>它改完會先放在記憶體裡，過幾秒才寫進檔案。太早打開或寄出去，可能還是舊的。</li>
+<li><b>要改的檔案先關掉</b>正在 PowerPoint 或 Word 裡開著，它可能寫不進去。</li>
+<li><b>AI 助手看得到檔案內容</b>OfficeCLI 在你的電腦上跑，AI 助手多半在雲端。客戶資料、薪資表，先用假資料練習。</li>
+<li><b>它會自己更新</b>每天檢查一次，有新版就自動下載。不想要，就執行 <code>officecli config autoUpdate false</code>。</li>
+<li><b>漂亮不等於正確</b>金額和日期，一定要對照原始資料。</li>
+</ul>
+</section>
+<section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>OfficeCLI 要錢嗎？</dt><dd>不用，工作上也能用。AI 助手的費用照你原本的方案算，做一份會用掉多少，官方說明裡沒有寫。</dd></div>
+<div><dt>電腦沒有裝 Office 可以嗎？</dt><dd>可以，做檔案、改檔案、看預覽都不用。你想自己接著改，才需要 PowerPoint、Word，或其他能打開這些檔案的軟體。</dd></div>
+<div><dt>很舊的 .doc 檔可以改嗎？</dt><dd>它直接支援的是 .docx、.xlsx、.pptx，.doc 要另外加外掛。先用 Word 打開，另存成 .docx 比較快。</dd></div>
+<div><dt>不想用了，怎麼移除？</dt><dd>在檔案總管的網址列輸入 <code>%LOCALAPPDATA%</code>，刪掉裡面的 OfficeCLI 資料夾。再到 <code>C:\Users\你的名字\.claude\skills</code>，刪掉 officecli；別的 AI 助手也會有一份。這是照它的安裝程式寫的，我沒有試過。</dd></div>
+</dl>
+</section>
+<section>
+<div class="hd"><h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2><a class="seek" href="https://www.youtube.com/watch?v=AatNCHOdXJI&amp;t=581s" data-t="581">影片 <time>9:41</time></a></div>
+<p class="say"><span>想要能自己改的簡報，</span><span>它的方向很對。</span><span>安裝時看到防毒警告，就先停。</span></p>
+<p class="fine" style="margin-top:26px">這篇照 2027-01-02 的官方說明整理，版本是 OfficeCLI 1.0.169。我還沒有裝過：有人回報防毒警告，是不是誤判我沒有辦法確認，就先沒有下載。程式放在哪裡、怎麼更新，是從官方公開的安裝程式和原始碼看來的。來源：<a href="https://github.com/iOfficeAI/OfficeCLI">OfficeCLI 的 GitHub</a>、<a href="https://github.com/iOfficeAI/OfficeCLI/blob/main/install.ps1">Windows 的安裝程式</a>、<a href="https://github.com/iOfficeAI/OfficeCLI/issues/302">防毒警告的回報</a>、<a href="https://github.com/iOfficeAI/OfficeCLI/wiki/command-open">什麼時候會存檔</a>、<a href="https://github.com/iOfficeAI/OfficeCLI/wiki/command-watch">即時預覽的說明</a>、<a href="https://github.com/iOfficeAI/OfficeCLI/blob/main/SKILL.md">寫給 AI 看的說明書</a>、<a href="https://github.com/iOfficeAI/AionUi">AionUi 的 GitHub</a>。</p>
+</section>
+</article>
+</div>
+<aside class="more"><div class="wrap">
+<h2>接著看</h2>
+<div>
+<article class="card">
+<a class="pic" href="cinetic-ai-motion-video" tabindex="-1" aria-hidden="true"><img src="../assets/covers/cinetic.svg" width="1200" height="675" alt=""><span class="clip">影片 8:38</span></a>
+<div class="txt"><p class="meta">2027-01-01 · GitHub 熱門工具</p><h3><a href="cinetic-ai-motion-video"><span>Cinetic 是什麼？</span><span>一句話變成動畫，</span><span>還能請 AI</span> <span>做整支短片</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="anarlog-meeting-notes" tabindex="-1" aria-hidden="true"><img src="../assets/covers/anarlog.svg" width="1200" height="675" alt=""><span class="clip">影片 8:16</span></a>
+<div class="txt"><p class="meta">2026-12-31 · GitHub 熱門工具</p><h3><a href="anarlog-meeting-notes"><span>anarlog 怎麼用？</span><span>開會不用機器人，</span><span>Windows 實測</span><span>轉中文很慢</span></a></h3></div>
+</article>
+</div>
+</div></aside>
+</main>
+<footer>
+  <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
+  <div class="wrap">
+    <p>© 2026 Eric Tsai · erictsaiai.com<br>本站不是證券投資顧問事業，市場內容不是投資建議。</p>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#real">實測</a><a href="../#news">本週 AI 新功能</a><a href="../#market">市場報告</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a><a href="../privacy">隱私權政策</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=4"></script>
+</body>
+</html>
