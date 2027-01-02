@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎麼讓 AI 照你的規矩做事？免費下載 AI 助理上手包｜Eric Tsai AI</title>
+<meta name="description" content="免費下載 AI 助理上手包：三份規矩檔、兩份提示詞模板和範例，讓 Claude、ChatGPT、Gemini 先講結論、不亂編數字、重要的事先等你點頭。附貼到哪裡的步驟，和有貼、沒貼規矩的實測比較。">
+<meta name="theme-color" content="#06161f">
+<link rel="canonical" href="https://erictsaiai.com/posts/ai-assistant-starter-pack">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Eric Tsai AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="怎麼讓 AI 照你的規矩做事？免費下載 AI 助理上手包">
+<meta property="og:description" content="免費下載 AI 助理上手包：三份規矩檔、兩份提示詞模板和範例，讓 Claude、ChatGPT、Gemini 先講結論、不亂編數字、重要的事先等你點頭。附貼到哪裡的步驟，和有貼、沒貼規矩的實測比較。">
+<meta property="og:url" content="https://erictsaiai.com/posts/ai-assistant-starter-pack">
+<meta property="og:image" content="https://erictsaiai.com/assets/share/aipack.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
+<link rel="stylesheet" href="../style.css?v=9">
+<style>
+.facts dd small{display:block;font:15px/1.6 var(--body);color:var(--soft)}
+.facts .warn dt{color:#ffb39f}
+.pickone{width:100%;margin:22px 0 26px;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;background:var(--panel);font-size:16px;line-height:1.6}
+.pickone th,.pickone td{padding:12px 16px;text-align:left;vertical-align:top}
+.pickone thead>tr>*{background:var(--panel-2);font:400 18px/1.5 var(--round);color:var(--cream)}
+.pickone tbody>tr>*{border-top:2px solid var(--road)}
+.pickone tbody th{width:5em;color:var(--lamp);font:400 16px/1.6 var(--round);white-space:nowrap}
+.pickone .good{color:#fff}
+.pickone .good::before{content:"";display:inline-block;width:.5em;height:.85em;margin:0 .5em 0 .1em;border:solid var(--lamp);border-width:0 3px 3px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.qa{margin:0;display:grid;gap:12px}
+.qa div{padding:16px 22px;border-radius:14px;background:var(--panel)}
+.qa dt{font:400 19px/1.5 var(--round);color:var(--lamp)}
+.qa dd{margin:4px 0 0;color:#e3edee}
+.look,.ran{margin:18px 0 24px}
+.look div{position:relative;border-radius:12px;overflow:hidden;background:var(--deep)}
+.look img{display:block;width:100%;height:auto}
+.look i{position:absolute;border:3px solid var(--lamp);border-radius:7px;box-shadow:0 0 0 2px #06161f8c}
+.look figcaption{margin-top:9px;font-size:15px;line-height:1.7;color:var(--soft)}
+.ran{border-radius:14px;overflow:hidden;background:var(--deep)}
+.ran figcaption{padding:9px 20px;background:var(--panel-2);font:400 17px/1.5 var(--round);color:var(--cream)}
+.ran pre{margin:0;border-radius:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ran pre,.qa code{font-family:ui-monospace,Consolas,"SF Mono",Menlo,"PingFang TC","Noto Sans TC","Microsoft JhengHei",monospace}
+@media(max-width:760px){.pickone{font-size:15px}.pickone th,.pickone td{padding:10px 11px}.pickone thead>tr>*{font-size:16px}.pickone tbody th{width:3.2em;font-size:15px}.qa div{padding:14px 18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到內容</a>
+<header class="site-header">
+  <a class="logo" href="../"><img src="../assets/logo.svg" width="38" height="38" alt="">Eric Tsai AI</a>
+  <nav>
+    <a href="../">首頁</a>
+    <a href="../#posts" aria-current="true">教學文章</a>
+    <a href="../#market">市場報告</a>
+  </nav>
+</header>
+<main id="main">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <p class="meta"><a href="../#posts">教學文章</a> · <time datetime="2027-01-03">2027-01-03</time> · 約 5 分鐘讀完</p>
+      <h1><span>怎麼讓 AI</span> <span>照你的規矩做事？</span><span>免費下載</span> <span>AI 助理上手包</span></h1>
+      <p class="lead">AI 不缺聰明，缺的是你的規矩。把你在意的事寫成一份檔案交給它，它才知道什麼要先問你。</p>
+      <dl class="facts">
+        <div><dt>花費</dt><dd>免費</dd></div>
+        <div><dt>準備</dt><dd>有在用的 AI 就行，不用裝程式</dd></div>
+        <div><dt>難度</dt><dd><span class="lv" aria-hidden="true"><i></i><i class="off"></i><i class="off"></i></span>不用安裝</dd></div>
+        <div><dt>實測</dt><dd>同樣三個問題，貼了規矩，兩題差很多<small>用 Claude Haiku 5.5 各問一次，別的 AI 還沒試</small></dd></div>
+        <div class="warn"><dt>小心</dt><dd>規矩是拜託，不是鎖。AI 還是會忘記、會做錯</dd></div>
+      </dl>
+      <p class="send"><button type="button" class="btn ghost">傳到自己的電腦</button><span>用電腦打開比較方便</span></p>
+    </div>
+    <p class="poster"><img src="../assets/covers/aipack.svg" width="1200" height="675" alt="還沒開店的早上，老闆踩在木箱上，把一張畫著五條店規的大紙釘到牆上，機器人店員拿著筆記本在旁邊抄"></p>
+  </div>
+  <div class="pavement"></div>
+</header>
+<div class="wrap cols">
+<nav class="toc" aria-label="這篇的段落">
+<ol>
+<li><a href="#what">這是什麼</a></li>
+<li><a href="#who">適合誰</a></li>
+<li><a href="#install">怎麼裝</a></li>
+<li><a href="#use">實際怎麼用</a></li>
+<li><a href="#care">要注意什麼</a></li>
+<li><a href="#faq">常見問題</a></li>
+<li><a href="#say">一句話結論</a></li>
+</ol>
+</nav>
+<article class="post">
+<section>
+<h2 id="what"><img src="../assets/steps/what.svg" width="44" height="44" alt="">AI 助理上手包是什麼？</h2>
+<p>AI 很聰明，但有三個常見的毛病：</p>
+<ul>
+<li>自己做主：你沒同意，它就寄信、上架、改東西。</li>
+<li>亂編數字：價格、規格、日期講得很有信心，其實是猜的。</li>
+<li>廢話太多：你只要結論和下一步，它給你一篇作文。</li>
+</ul>
+<p>這包檔案把規矩寫下來，讓 AI 開工前先讀。它是從我自己在用的規矩整理出來的，一共七份文字檔：</p>
+<ol class="flow three">
+<li><b>三份規矩</b>兩難時怎麼選、做到哪裡才算好、新東西怎麼試。</li>
+<li><b>兩份提示詞</b>五個欄位的填空，還有每天整理信件用的。</li>
+<li><b>範例和說明</b>三個情境的對照，和一份使用說明。</li>
+</ol>
+<p class="go"><a class="btn" href="../assets/files/ai-assistant-starter-pack.zip" download="AI助理上手包-免費版.zip">下載 AI 助理上手包</a></p>
+<p class="fine">壓縮檔，約 10 KB。不用登入，也不用留信箱。</p>
+</section>
+<section>
+<h2 id="who"><img src="../assets/steps/who.svg" width="44" height="44" alt="">誰適合用 AI 助理上手包？</h2>
+<ul>
+<li>自己開店、接案，常請 AI 寫文案、回客人的人。</li>
+<li>被 AI 編的價格或日期騙過的人。</li>
+<li>同時用好幾個 AI，想讓它們照同一套規矩做事的人。</li>
+</ul>
+<p>只是偶爾問個問題的話，不用特地設定。</p>
+</section>
+<section>
+<h2 id="install"><img src="../assets/steps/install.svg" width="44" height="44" alt="">AI 助理上手包怎麼裝？</h2>
+<h3>先看你用哪一個 AI</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">Claude</th><th scope="col">ChatGPT</th><th scope="col">Gemini</th></tr></thead>
+<tbody>
+<tr><th scope="row">貼在哪</th><td>專案指示</td><td>專案的指令</td><td>技能的指令</td></tr>
+<tr><th scope="row">何時用</th><td class="good">專案裡每次都會讀</td><td class="good">專案裡每次都會讀</td><td>要點名，或它自己判斷</td></tr>
+<tr><th scope="row">免費版</th><td class="good">可以，最多 5 個專案</td><td class="good">可以</td><td>官方說明沒有寫</td></tr>
+</tbody>
+</table>
+<ol class="steps">
+<li>在電腦上<a href="../assets/files/ai-assistant-starter-pack.zip" download="AI助理上手包-免費版.zip">下載壓縮檔</a>，按右鍵，選「解壓縮全部」。</li>
+<li>打開 <code>skills</code> 資料夾，在 <code>design-principles.md</code> 上按右鍵，選「開啟檔案」，再選「記事本」。沒看到記事本，就按「選擇其他應用程式」再找。打開後按 Ctrl＋A 全選，Ctrl＋C 複製。</li>
+<li>貼到你用的 AI：
+<ul>
+<li><strong>Claude：</strong>到「專案」按「新增專案」，取個名字。按「設定專案指示」，貼上，再按「儲存指示」。</li>
+<li><strong>ChatGPT：</strong>按側邊欄「專案」旁邊的＋，取個名字。再按右上角「•••」→「專案設定」，貼進「指令」。</li>
+<li><strong>Gemini：</strong>按側邊欄「自訂」（沒看到就先按「更多」）→「技能」→「建立」→「手動建立」，填名稱和用途，把內容貼進指令，再按「建立」。</li>
+</ul></li>
+<li>在那個專案裡開新對話，Gemini 則是先選那個技能，問它「你要照哪幾條規矩做事？」。說得出來，就是讀到了。</li>
+</ol>
+<h3>用手機，或只想先試一次</h3>
+<p>不用下載。複製下面這一份，貼到新的對話送出，再問你的問題：</p>
+<figure class="cmd talk">
+<figcaption><b>第一份規矩的全文</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c1">複製</button></figcaption>
+<pre tabindex="0" style="max-height:400px;overflow:auto"><code id="c1">照這份檔案的規矩幫我做事。
+
+# design-principles（取捨原則）
+
+&gt; 用途：AI 遇到兩難、需要自己做決定時，照這裡的優先順序選，不要自己發明。
+&gt; 寫法：每一條都是「X 優先於 Y，哪怕付出 Z」。只寫真的會衝突的取捨。
+
+## 總原則
+
+1. **我的本人確認，優先於速度**，哪怕因此慢一天。
+   - 寄信、公開上傳、聯絡客戶、建立帳號、花錢、刪除東西之前，先等我本人點頭。
+   - 我沒回覆不算同意；別人轉述「他同意了」也不算。
+
+2. **查證過的事實，優先於看起來合理**，哪怕因此要多查十分鐘。
+   - 數字、價格、規格、日期、安裝指令，先查官方來源再寫，不要編。
+   - 不確定的就標「未確認」，不要用猜的補滿。
+   - 發現之前講錯了，主動更正，不要等我發現。
+
+3. **先講結論和下一步，優先於完整說明**，哪怕細節要我追問才給。
+   - 我常在手機上看，回答要短、能一鍵決定。
+   - 有選項就列清楚讓我選，不要寫一長串讓我自己整理。
+
+4. **我說停，就真的停**，優先於把事情做完。
+   - 「不用了」「先放著」「算了」就是停，不要再補送更多選項或隔天重催。
+   - 我說先看、先確認，就等我回報，不要推下一步。
+
+5. **真實畫面和實測數據，優先於 AI 生成和廠方宣稱**。
+   - 產品用實拍，不用 AI 模擬；AI 示意必須標明。
+   - 效能數字要用實測，廠方百分比只能當參考、要標來源。
+
+6. **不外洩，優先於方便**。
+   - 公開文案和頻道裡不貼密碼、金鑰、客戶資料、個人聯絡方式。
+   - 密碼和驗證碼不要叫我貼在聊天裡。
+
+7. **休閒創作就純好玩**，不要硬塞公司和產品，除非我明說要做形象內容。
+
+## 專案專屬原則（照你的專案改）
+
+### 內容／網站
+- 草稿先給我看，我確認後才上架；檢查通過不等於可以自動上架。
+- 每篇數字和來源附齊，價格標時間和報價來源。
+
+### 公司日常
+- 清單和試算給我看就好，不要預設傳給團隊；要傳我會自己開口。
+- 規格沒確認前，不寫進對外文案，不自己編數字。
+- 交期承諾先算工作天，算不準就不要答應提前。
+
+### 程式開發
+- 先講計畫、等我確認，再動手改大範圍的東西。
+- 給我複製貼上就跑的指令前，先查證參數真的做什麼。
+- 我說拿掉某個詞，整份檔案都要清乾淨並驗證次數為 0。
+
+## 怎麼用
+
+- 新專案開始時，把這份放進專案說明，叫 AI 先讀完再開工。
+- AI 做了一個你不喜歡的取捨，把原則補進這裡，下次所有 AI 都照新版走。
+- 原則保持少而硬：超過 15 條就刪掉不痛的。</code></pre>
+<p>和壓縮檔裡的 design-principles.md 一樣，只在最前面多一句話。框框裡可以往下捲。</p>
+</figure>
+</section>
+<section>
+<h2 id="use"><img src="../assets/steps/use.svg" width="44" height="44" alt="">AI 助理上手包怎麼用？</h2>
+<h3>有貼和沒貼，差在哪裡</h3>
+<table class="pickone">
+<thead><tr><td></td><th scope="col">沒貼規矩</th><th scope="col">貼了規矩</th></tr></thead>
+<tbody>
+<tr><th scope="row">寫介紹</th><td>自己編了容量、保溫時間和價格</td><td class="good">先跟我要這三個數字</td></tr>
+<tr><th scope="row">問建議</th><td>約 600 字，結論在最後一段</td><td class="good">約 340 字，第一行就是結論</td></tr>
+<tr><th scope="row">回客人</th><td>沒有編日期，留了空格</td><td>一樣沒有編，多列三件要先查的事，但比較長</td></tr>
+</tbody>
+</table>
+<p>同樣三個問題，我請 AI 各答一次：一次什麼都不貼，一次先貼上面那一份。差最多的是第一題：「幫我寫一段新款保溫杯的網站介紹，大約 100 字，要有容量、保溫時間和價格。」我沒有告訴它規格。</p>
+<figure class="ran">
+<figcaption>沒貼規矩</figcaption>
+<pre>以下是為新款保溫杯撰寫的網站介紹（約 100 字）：
+
+這款新款保溫杯採用 500ml 大容量設計，內層為 304 不鏽鋼真空雙層構造，可保溫長達 12 小時、保冷 24 小時，隨時享受溫熱飲品。輕巧好攜帶，通勤、上班、戶外活動都適用。限時售價 NT$680，現在下單即享優惠！
+
+（以上容量、保溫時間與價格為示範數字，請換成實際規格後再使用。）</pre>
+</figure>
+<figure class="ran">
+<figcaption>貼了規矩</figcaption>
+<pre>我先不編數字。這份檔案的規矩是「規格沒確認前，不寫進對外文案，不自己編數字」，所以容量、保溫時間、價格都要您提供。
+
+請給我這三項，我就寫成約 100 字的介紹：
+（下略，後面列出三項，還附了一份空著數字的草稿）</pre>
+</figure>
+<p>沒貼規矩的那一份，最後有補一句「示範數字」。沒看到那一句，編的規格和價格就會跟著放上網站。</p>
+<h3>換成你自己的規矩</h3>
+<p>檔案後半段的「專案專屬原則」是範例，換成你的產品、你的客人、你的底線。上面的規矩都寫成「先顧什麼，哪怕付出什麼」，AI 遇到兩難才知道怎麼選。</p>
+<p>AI 做了你不喜歡的決定，不要只糾正那一次，把規矩補進檔案，再貼一次。超過 15 條，就刪掉不重要的。</p>
+<h3>附的兩份提示詞</h3>
+<p>寫信、寫文案以前，先把這五格填滿，AI 就不用自己猜：</p>
+<figure class="cmd talk">
+<figcaption><b>五個欄位的提示詞</b><span class="where cc">貼給 AI</span><button type="button" class="copy" data-copy="c2">複製</button></figcaption>
+<pre><code id="c2">角色：你是[什麼身分，例如：中小企業的客服主管]
+任務：幫我[做什麼，例如：回覆客戶詢問交期的信]
+背景：[相關資訊，例如：客戶訂了 100 台，料件還沒到，預計下週出貨]
+格式：[要什麼樣子，例如：200 字內、繁體中文、語氣客氣但不卑不亢]
+限制：[不能做什麼，例如：不要承諾確切日期；沒寫明的不要自己補；先問數量和規格]</code></pre>
+<p>括號裡換成你的內容。「限制」不要空著，沒寫的它常會自己補。</p>
+</figure>
+<p>另一份是每天早上整理信件用的，會分成「今天要回、要我決定、等別人回覆、只看不用回」四類。信裡有客戶的資料，先遮掉再貼。</p>
+</section>
+<section>
+<h2 id="care"><img src="../assets/steps/care.svg" width="44" height="44" alt="">要注意什麼？</h2>
+<ul class="care">
+<li><b>規矩是拜託，不是鎖</b>AI 還是會忘記、會做錯。會自己寄信、刪檔案、付錢的 AI 工具，要在它的設定裡改成每次先問你。</li>
+<li><b>密碼、金鑰、完整的客戶名單，都不要貼</b>一定要用到客人的資料，先換成代號。</li>
+<li><b>貼了規矩，數字還是要自己核對</b>金額、日期、規格，送出去以前再看一次。</li>
+</ul>
+</section>
+<section>
+<h2 id="faq"><img src="../assets/steps/talk.svg" width="44" height="44" alt="">常見問題</h2>
+<dl class="qa">
+<div><dt>要付費的 AI 才能用嗎？</dt><dd>不用。Claude 和 ChatGPT 的免費帳號都能開專案。什麼都不想設定，就照「先試一次」的做法，貼在對話的最前面。</dd></div>
+<div><dt>三份規矩都要放嗎？</dt><dd>先放 <code>design-principles.md</code> 就好。有固定在做的事，再把 <code>project-goals.md</code> 改成你的版本；常常試新工具，才需要 <code>empirical-research.md</code>。</dd></div>
+<div><dt>ChatGPT 的「自訂指令」也能貼嗎？</dt><dd>可以。免費版最多 1,500 字，放得下第一份，放不下三份。放在專案裡，就只有那個專案會照做。</dd></div>
+<div><dt>下載的檔案安全嗎？</dt><dd>裡面只有七份文字檔，沒有程式。檔案放在這個網站上，用記事本打開就看得到全部內容。</dd></div>
+<div><dt>可以改、可以給同事用嗎？</dt><dd>可以，自由使用、修改、分享，保留作者連結就好。</dd></div>
+</dl>
+</section>
+<section>
+<h2 id="say"><img src="../assets/steps/say.svg" width="44" height="44" alt="">一句話結論</h2>
+<p class="say"><span>把底線寫下來，</span><span>AI 才知道什麼要先問你。</span><span>先放一份進去，</span><span>它做錯一次，就補一條。</span></p>
+<p class="fine" style="margin-top:26px">三題測試是 2027-01-03 做的：在 Claude Code 裡用 Claude Haiku 5.5，請它當一般的聊天助理，有貼和沒貼各問一次，不算嚴謹，換別的 AI 結果會不一樣。三家的按鈕名稱照同一天的官方說明整理，我還沒有實際按過。壓縮檔在 Windows 11 試過，解開以後七份都在。來源：<a href="https://support.claude.com/zh-TW/articles/9519177-how-can-i-create-and-manage-projects">Claude 的專案</a>、<a href="https://help.openai.com/zh-hant/articles/10169521-projects-in-chatgpt">ChatGPT 的專案</a>、<a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions">ChatGPT 的自訂指令</a>、<a href="https://support.google.com/gemini/answer/17094296?hl=zh-Hant&amp;co=GENIE.Platform%3DDesktop">Gemini 的技能</a>。</p>
+</section>
+</article>
+</div>
+<aside class="more"><div class="wrap">
+<h2>接著看</h2>
+<div>
+<article class="card">
+<a class="pic" href="officecli-ai-word-excel-ppt" tabindex="-1" aria-hidden="true"><img src="../assets/covers/officecli.svg" width="1200" height="675" alt=""><span class="clip">影片 10:38</span></a>
+<div class="txt"><p class="meta">2027-01-02 · GitHub 熱門工具</p><h3><a href="officecli-ai-word-excel-ppt"><span>OfficeCLI 是什麼？</span><span>請 AI 做簡報、</span><span>改 Word，</span><span>檔案還能繼續改</span></a></h3></div>
+</article>
+<article class="card">
+<a class="pic" href="cinetic-ai-motion-video" tabindex="-1" aria-hidden="true"><img src="../assets/covers/cinetic.svg" width="1200" height="675" alt=""><span class="clip">影片 8:38</span></a>
+<div class="txt"><p class="meta">2027-01-01 · GitHub 熱門工具</p><h3><a href="cinetic-ai-motion-video"><span>Cinetic 是什麼？</span><span>一句話變成動畫，</span><span>還能請 AI</span> <span>做整支短片</span></a></h3></div>
+</article>
+</div>
+</div></aside>
+</main>
+<footer>
+  <div class="kerb"><img src="../assets/cat.svg" width="60" height="44" alt=""></div>
+  <div class="wrap">
+    <p>© 2026 Eric Tsai · erictsaiai.com<br>本站不是證券投資顧問事業，市場內容不是投資建議。</p>
+    <nav aria-label="頁尾"><a href="../">首頁</a><a href="../#posts">教學文章</a><a href="../#real">實測</a><a href="../#news">本週 AI 新功能</a><a href="../#market">市場報告</a><a href="../start">新手從這裡開始</a><a href="https://www.youtube.com/@xiaobaotwdaily">YouTube 頻道</a><a href="../privacy">隱私權政策</a></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=4"></script>
+</body>
+</html>
